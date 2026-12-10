@@ -1,0 +1,125 @@
+{
+  "payload": {
+    "schema_version": "1.0",
+    "campaign_id": "swarm_hunt_pde4b_cr3_harpoon_v1",
+    "arena_id": "ptsd_2024",
+    "benchmark_manifest_file": "pde4b_selectivity_benchmark_v1.json",
+    "benchmark_manifest_sha256": "2fc2ee48052a702525bf356d20d1c631eeb240238d7cde0cc6572cb6e39500a0",
+    "locked_at_utc": "2026-12-10T04:27:35Z",
+    "status": "SEALED_PRE_RUN_PENDING_ED25519_SIGNATURE",
+    "prior_pilot_brier_benchmark": {
+      "universe_id": "ptsd_2024_flagship_enrichment_v1",
+      "n_predictions": 3,
+      "resolved_true": 0,
+      "resolved_false": 3,
+      "brier_score": 0.471767,
+      "note": "Small-N (n=3) prior reference line only ('Us, last time'); not a statistical calibration measurement."
+    },
+    "scoring_rule": "B = (1/4) * sum_{i=1..4} (p_i - y_i)^2 where y_i in {0, 1}; lower is better. Explicitly labeled pre-registered multi-model forecasting, NOT independent Rung-3 replication.",
+    "anti_contamination_protocol": "All 3 model families received the exact same neutral, unprimed 4-bet prompt in brand-new sessions prior to any Colab GPU execution.",
+    "scientific_guardrails": [
+      "Research synthesis and isoform-selectivity physics capability benchmark only; zero clinical or therapeutic claims.",
+      "PDE4B PTSD genetic direction is UNRESOLVED (highest_pip=0.035, gtex_brain_eqtl=False in Supp4; polarity paradox between psychiatric brain eQTL downregulation and mouse Pde4b KO fear-extinction enhancement). GRIA1 holds stronger causal PTSD genetics; PDE4B is selected as the flagship falsifiable isoform-selectivity physics benchmark.",
+      "Nerandomilast (FDA NDA 218764 / Jascayd, 2025) is ~8.9x PDE4B-preferring in vitro (10.3 nM vs 91.4 nM) and mitigates but does NOT eliminate PDE4D-driven emesis at clinical ~107 nM unbound Cmax.",
+      "Single decisive wet-lab experiment beyond triage: human iPSC-neuron cAMP/pCREB functional assay resolving PDE4B inhibition vs activation polarity."
+    ],
+    "bets_spec": {
+      "P1": {
+        "title": "Experimental PDE4B-vs-PDE4D Selectivity Ladder Recovery (N=34)",
+        "resolution_rule": "YES iff across all 34 paired compounds in pde4b_selectivity_benchmark_v1.json scored against intact CR3 + Zn2+/Mg2+ PDE4B (4MYQ Chain A) and PDE4D (4WCU Chain B), >= 1 engine (Vina 1.2.5, GNINA 1.3 CNN_affinity, or Boltz-2 affinity head) achieves BOTH Spearman rho(dS_predicted, log10(IC50_4D / IC50_4B)) >= 0.45 (two-sided p < 0.01) AND binary ROC-AUC >= 0.75 separating the 12 PDE4B-selective compounds (SR >= 8.9x) from the 22 pan-PDE4 / PDE4D-selective compounds (SR <= 2.3x)."
+      },
+      "P2": {
+        "title": "Biophysical Mechanism Ablation — CR3 Lid + Zn2+/Mg2+ Metals",
+        "resolution_rule": "YES iff for the single engine achieving the highest intact Spearman rho in P1, re-scoring the exact same 34 compounds on ablated constructs (C-terminal CR3 truncated prior to CQGL/GQTE AND Zn2+/Mg2+ ions removed from both PDE4B and PDE4D) causes rho_intact - rho_ablated >= 0.20."
+      },
+      "P3": {
+        "title": "Full 1,054-Drug CNS Library CR3 Harpoon Screen",
+        "resolution_rule": "YES iff across CNS_REPURPOSING_LIBRARY_V1 (1,054 drugs) screened on intact PDE4B (4MYQ) vs PDE4D (4WCU Chain B) via Vina+GNINA union triage -> Boltz-2 co-folding (CR3 + Zn2+/Mg2+ retained, excluding known PDE4/xanthine-class drugs: roflumilast, apremilast, ibudilast, crisaborole, rolipram, cilomilast, nerandomilast, zatolmilast, aminophylline, theophylline, pentoxifylline, dipyridamole, drotaverine, amlexanox, difamilast), >= 1 non-PDE4 CNS drug achieves Boltz-2 affinity_prob(PDE4B) >= 0.60 AND ipTM(PDE4B) >= 0.90 AND MMFF94s docked strain <= 10.0 kcal/mol AND P(PDE4B)-P(PDE4D) strictly greater than nerandomilast's (CHEMBL5314532) margin in the same run AND >= +0.10."
+      },
+      "P4": {
+        "title": "CRHR1 Retrospective Clinical-Failure Control",
+        "resolution_rule": "YES iff 10 known selective CRF1 antagonists (including verucerfont, pexacerfont, crinecerfont, CP-376395, and potent ChEMBL1800 antagonists) benchmarked against 50 property-matched decoys on CRHR1 (4K5Y Chain A) pass BOTH docking enrichment (ROC-AUC >= 0.75 on Vina or GNINA CNN_affinity) AND Boltz-2 active-vs-negative separation (max active ipTM > max negative ipTM AND max active affinity_prob > max negative affinity_prob)."
+      }
+    },
+    "ballots": [
+      {
+        "model_family": "Claude Sonnet 5.5 (High)",
+        "bets": {
+          "P1": {
+            "p": 0.1,
+            "rationale": "PDE4B and PDE4D have a near-identical catalytic pocket, and docking or co-folding scores rarely resolve paralog selectivity. Passing both rho >= 0.45 at p < 0.01 and AUC >= 0.75 on N=34 is a strict bar, and a lucky engine out of three gives only a small boost."
+          },
+          "P2": {
+            "p": 0.22,
+            "rationale": "Docking scores probably barely track the SR ladder even when intact, so rho_intact is likely small and mostly noise. Picking the best engine biases rho_intact upward, but a drop of at least 0.20 after ablation still needs a real signal or a lucky swing."
+          },
+          "P3": {
+            "p": 0.38,
+            "rationale": "Boltz-2 affinity_prob and ipTM are noisy, and many triaged drugs give many chances for one to clear the 0.60, 0.90 and +0.10 margin thresholds. Against that, requiring a margin above nerandomilast's, ipTM >= 0.90 and strain <= 10 kcal/mol all together, with pipeline failure modes on top, keeps this below even odds."
+          },
+          "P4": {
+            "p": 0.17,
+            "rationale": "AUC >= 0.75 on Vina or GNINA against property-matched decoys in the allosteric CRF1 pocket is roughly a coin flip. The Boltz-2 criteria need the best of only 10 actives to beat the best of 50 negatives on both ipTM and affinity_prob, which is unlikely without a strong signal."
+          }
+        },
+        "highest_conviction_bet": "P1",
+        "biggest_wildcard_bet": "P3"
+      },
+      {
+        "model_family": "Grok Bot (portugal agent)",
+        "bets": {
+          "P1": {
+            "p": 0.14,
+            "rationale": "PDE4B and PDE4D share a nearly invariant catalytic pocket, so docking/co-folding scores are dominated by shared-pocket signal and dS is mostly noise; needing both rho>=0.45 at p<0.01 and AUC>=0.75 is a steep double bar even with three engines getting a shot."
+          },
+          "P2": {
+            "p": 0.33,
+            "rationale": "A >=0.20 drop requires a meaningful intact correlation to fall from, and if the winning intact rho is modest the ablation change is as likely to be flat or positive as sharply negative. Metal removal does reliably degrade pose quality, which keeps this above trivial but short of likely."
+          },
+          "P3": {
+            "p": 0.66,
+            "rationale": "With 1,054 compounds and a margin threshold defined relative to a single reference compound, run-to-run variance alone makes at least one passing hit probable; ipTM>=0.90 is routine for a single well-resolved protein chain and strain <=10 kcal/mol is a loose filter."
+          },
+          "P4": {
+            "p": 0.47,
+            "rationale": "Potent CRF1 antagonists versus property-matched decoys usually dock-enrich above AUC 0.75 on at least one of Vina or GNINA, but the added Boltz-2 requirement that the max active beats the max negative on both ipTM and affinity_prob is an extreme-value comparison with 50 negatives that often fails."
+          }
+        },
+        "highest_conviction_bet": "P3",
+        "biggest_wildcard_bet": "P2"
+      },
+      {
+        "model_family": "Gemini 4 Neon",
+        "bets": {
+          "P1": {
+            "p": 0.72,
+            "rationale": "Boltz-2's flexible co-folding and ChEMBL-trained affinity head, backed by rigid Vina/GNINA scoring on closed-CR3 holo pockets (4MYQ/4WCU), should recover enough of the ~5-log-unit selectivity ladder for at least one engine to clear both rho >= 0.45 and ROC-AUC >= 0.75. The main failure risk is that UCR2 is absent for the 10 PDE4D-selective controls while scaffold diversity (max 1/doc) and paralog score compression could attenuate differential signal across all three engines."
+          },
+          "P2": {
+            "p": 0.46,
+            "rationale": "If rigid Vina or GNINA wins P1, deleting the CR3 lid and binuclear Zn2+/Mg2+ ions leaves 100%-identical catalytic core residues and should collapse rho by >= 0.20. However, Boltz-2 is the favored P1 winner, and its MSA/sequence identity across the remaining ~345 catalytic residues (plus ion-free ChEMBL affinity training) can retain substantial shortcut signal even after CR3 and metal ablation."
+          },
+          "P3": {
+            "p": 0.36,
+            "rationale": "Triaging 1,054 CNS drugs gives dozens of Boltz-2 shots (including unexcluded PDE3/5/10/xanthine scaffolds) to beat nerandomilast's likely compressed affinity_prob margin between 10.3 nM and 91.4 nM. Even so, the 5-way conjunction—especially clearing ipTM >= 0.90 while simultaneously opening a >= +0.10 affinity_prob gap across identical catalytic cores on a non-PDE4 drug—leans toward zero qualifying hits."
+          },
+          "P4": {
+            "p": 0.79,
+            "rationale": "Holo 4K5Y (co-crystallized with active CP-376395) plus nine congeneric nanomolar ChEMBL1800 CRF1 antagonists should reliably pass Vina/GNINA ROC-AUC >= 0.75 and Boltz-2 max affinity_prob separation over property-matched decoys. The main residual risk is extreme-value noise in the outlier-sensitive max(active ipTM) > max(negative ipTM) check if a single rigid lipophilic decoy flukes an overly confident GPCR pose."
+          }
+        },
+        "highest_conviction_bet": "P4",
+        "biggest_wildcard_bet": "P2"
+      }
+    ]
+  },
+  "canonical_jcs_sha256": "58ef441d8a31185c9881cafd4df605a64771f8ed5f34d2c49d8ec0e5732d7b80",
+  "signature": {
+    "algorithm": "Ed25519-RFC8032-JCS",
+    "domain": "swarm-hunt:pde4b-cr3-harpoon-bets:v1",
+    "key_id": "fac71a31e36d3696",
+    "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+    "signature_hex": "317e3d68cdd0d54ffa5d289a93b85b957ed0e09968d960b2396d70b3a8b8059cbf8e51249c5d65b923b80a73b90e278be8f8e68fed3deb6011c91a227e352104",
+    "signed_at_utc": "2026-12-10T04:43:21Z"
+  }
+}

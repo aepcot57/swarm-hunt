@@ -1,0 +1,3 @@
+PubMed / NCBI E-utilities & PMC BioC License Notice
+Timestamp UTC: 2026-12-09T22:53:35.2891695Z
+User notified to review terms at https://pubmed.ncbi.nlm.nih.gov/disclaimer/ and https://www.ncbi.nlm.nih.gov/home/about/policies/ and to check individual paper licenses.

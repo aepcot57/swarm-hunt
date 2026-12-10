@@ -1,0 +1,101 @@
+Swarm Hunt — Open Research Synthesis Licensing & Upstream Attributions
+
+1. Derived Data & Evidence Board Outputs (`arenas/`, `site/data/`):
+   Swarm Hunt compilations, schemas, and evidence board outputs are released
+   under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+   https://creativecommons.org/licenses/by-sa/4.0/
+
+   LICENCE DECISION RECORD (2026-12-09 — Option 2 chosen; see PROVENANCE.md):
+   Broad DepMap `isEssential` (25Q2+ Non-Commercial terms) was completely
+   removed from all API queries, triage code, verifier checks, and board
+   outputs on 2026-12-09 and replaced with CC0 gnomAD v4 LOF constraint
+   (LOEUF < 0.35) + CC BY 4.0 IMPC/MGI mouse developmental lethality
+   (`TIER_C_CONSTRAINT_LIABILITY`). Combined board outputs therefore carry
+   NO Non-Commercial restriction and are cleanly licensed under CC BY-SA 4.0.
+
+   Upstream sources, licenses, and required notices (derived & modified outputs):
+
+   - ChEMBL (https://www.ebi.ac.uk/chembl/, release ChEMBL_37):
+     Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).
+     Swarm Hunt derived outputs are published under CC BY-SA 4.0 to satisfy
+     ShareAlike. Molecular properties and structure mappings are derived from
+     ChEMBL_37.
+
+   - Open Targets Platform (https://platform.opentargets.org/):
+     Open Targets-produced annotations are CC0 1.0. Third-party datasets
+     surfaced through the Open Targets API retain their respective permissive
+     upstream owner terms itemized separately below. Broad DepMap is NOT
+     queried or redistributed.
+
+   - gnomAD v4 (https://gnomad.broadinstitute.org/):
+     CC0 1.0 Public Domain Dedication (LOF constraint LOEUF metrics surfaced via
+     Open Targets; used with IMPC mouse lethality for TIER_C_CONSTRAINT_LIABILITY).
+
+   - GTEx Portal (https://gtexportal.org/, dbGaP phs000424):
+     Open-access summary tissue expression TPMs (filtered and summarized by
+     adult brain region). Attribution: Genotype-Tissue Expression (GTEx) Project.
+
+   - AlphaFold Protein Structure Database v6 (https://alphafold.ebi.ac.uk/):
+     CC BY 4.0 (Google DeepMind / EMBL-EBI). Summary pLDDT and structural
+     coverage statistics are derived from AlphaFold DB v6.
+
+   - UniProtKB (https://www.uniprot.org/):
+     CC BY 4.0 (UniProt Consortium). Domain and transmembrane boundaries are
+     derived from UniProtKB entries.
+
+   - IMPC / MGI (https://www.mousephenotype.org/):
+     CC BY 4.0. Mouse knockout phenotype labels are filtered/summarized for
+     nervous-system, behavior, and lethality flags.
+
+   - RCSB PDB (https://www.rcsb.org/):
+     CC0 1.0 Public Domain Dedication.
+
+   - B3DB — Blood-Brain Barrier Database (https://github.com/theochem/B3DB;
+     Meng et al., Scientific Data 2021):
+     CC0 1.0. Note: B3DB is compiled from 50 literature sources with known
+     inter-source conflicts; conflicting classifications are flagged on dossiers.
+
+   - ClinicalTrials.gov API v2 (https://clinicaltrials.gov/):
+     US Government Public Domain. NOTICE: Data displayed in Swarm Hunt were
+     modified and derived from ClinicalTrials.gov (filtered by condition and
+     intervention, deduplicated, and summarized from a dated snapshot).
+
+   - openFDA Drug Labels & FAERS (https://open.fda.gov/):
+     CC0 1.0. NOTICE: Do not rely on openFDA to make decisions regarding medical
+     care. FAERS spontaneous adverse-event counts do not establish causation,
+     incidence, or comparative safety. Controlled-substance mentions are parsed
+     from FDA label text and are not an authoritative DEA schedule registry.
+
+   - Europe PMC Open Access Subset (https://europepmc.org/):
+     Queried and filtered strictly to SA-compatible open licenses (CC0, CC BY,
+     CC BY-SA). Articles carrying CC BY-NC, CC BY-ND, or unknown licenses are
+     excluded and never quoted or redistributed in CC BY-SA 4.0 outputs.
+
+   - Nievergelt et al. (2024) Supplementary Data 4 (Nature Genetics 56:792-808,
+     DOI: 10.1038/s41588-024-01707-9):
+     US Government work (Public Domain in the United States). No Psychiatric
+     Genomics Consortium (PGC) GWAS summary statistics are hosted or
+     redistributed in this repository.
+
+2. Source Code (`src/`, `gpu_worker/`, `site/*.html|css|js`, `tests/`):
+   MIT License
+
+   Copyright (c) 2026 Swarm Hunt Contributors
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.

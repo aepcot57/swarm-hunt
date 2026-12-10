@@ -1,0 +1,30 @@
+{
+  "total_responses_hashed": 643,
+  "b3db_tsv_sha256": "e3818079a0ff0665ea480cad891bee34990d14856bd62e6e50ed015168ebb512",
+  "by_namespace": {
+    "chembl": {
+      "responses_hashed": 39,
+      "aggregate_sha256": "1203a630a77263034701c1096914bf21929157ad0651b25f105fbdfc499233a8"
+    },
+    "ctgov_v2": {
+      "responses_hashed": 286,
+      "aggregate_sha256": "a4be78fdc872c10dee32cdeb457196ff8f4ade34bb5d5956fb8c52d063aa264b"
+    },
+    "europepmc_sa_v3": {
+      "responses_hashed": 3,
+      "aggregate_sha256": "9f333d0c155c3de4525c996c1e67e3302dcfa95d1dbdeea0d637e8fc6ad7f4c9"
+    },
+    "ncbi_pmc_sa_v1": {
+      "responses_hashed": 8,
+      "aggregate_sha256": "1d1748a361541720715dfb16c19919409d88ceb9a56cf5ba460c429a80828144"
+    },
+    "openfda_v2": {
+      "responses_hashed": 46,
+      "aggregate_sha256": "d80965cd08e336a8b1d75290d472c049b159f1612ac40c7e1d766199c228a560"
+    },
+    "opentargets": {
+      "responses_hashed": 261,
+      "aggregate_sha256": "f8bdcab95b8c253407d00a8623fc58813d978bbd77ed6484715b3976f98a62d5"
+    }
+  }
+}

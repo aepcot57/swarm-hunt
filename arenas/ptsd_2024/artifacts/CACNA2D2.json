@@ -1,0 +1,793 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:32Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:CACNA2D2",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "bb5d5489112157ebb845af5ec19658973892709381dc636bdae9142e1de82fee",
+    "committed_at_utc": "2026-12-09T01:32:32Z"
+  },
+  "reveal": {
+    "salt": "1a5e4298f4e6039aef45f1cc7a997a70",
+    "artifact_sha256": "65b51f76e508e91c889d62183ab8db612d6ed70313bacc814d9f5d7a24188486",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:CACNA2D2",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "CACNA2D2",
+      "approved_symbol": "CACNA2D2",
+      "approved_name": "calcium voltage-gated channel auxiliary subunit alpha2delta 2",
+      "matched_via_alias": null,
+      "locus": "18",
+      "band": "3p21.31",
+      "paper_score": 25,
+      "tier": 2,
+      "ensembl_id": "ENSG00000007402",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q9NY47"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Approved Drug",
+          "High-Quality Ligand",
+          "Druggable Family"
+        ],
+        "AB": [
+          "GO CC high conf",
+          "UniProt SigP or TMHMM",
+          "Human Protein Atlas loc"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 12,
+        "unique_molecules": 12,
+        "unique_parent_molecules": 10,
+        "late_stage_molecules": 11,
+        "molecules_with_ctgov_hits": 1,
+        "total_ctgov_study_links": 1,
+        "drug_intervention_ctgov_studies": 1
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL1059",
+          "name": "PREGABALIN",
+          "parent_chembl_id": "CHEMBL1059",
+          "parent_name": "PREGABALIN",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Voltage-gated calcium channel modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:label/2012/021446s028lbl.pdf",
+            "PubMed:21651903"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "N02BF02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1920"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 1,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT02884908",
+              "brief_title": "Pharmacogenetic Treatment With Anti-Glutaminergic Agents for Comorbid PTSD & AUD",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE3"
+              ],
+              "start_date": "2017-07-07",
+              "interventions": [
+                "DRUG:Pregabalin plus BBCET",
+                "OTHER:Placebo plus BBCET"
+              ],
+              "is_drug_intervention_match": true
+            }
+          ],
+          "europepmc_oa_hit_count": 2,
+          "europepmc_oa_sample": [
+            {
+              "pmid": "30596711",
+              "pmcid": "PMC6312257",
+              "title": "Effects of pregabalin on neurobehavior in an adult male rat model of PTSD.",
+              "pub_year": "2018",
+              "journal": "",
+              "license": "cc0"
+            },
+            {
+              "pmid": "33424664",
+              "pmcid": "PMC7786299",
+              "title": "Pharmacotherapy of Anxiety Disorders: Current and Emerging Treatment Options.",
+              "pub_year": "2020",
+              "journal": "",
+              "license": "cc by"
+            }
+          ],
+          "bbb_class": "BBB+",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Schedule V (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1008",
+          "name": "BEPRIDIL",
+          "parent_chembl_id": "CHEMBL1008",
+          "parent_name": "BEPRIDIL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "BLOCKER",
+          "mechanism_of_action": "Voltage-gated calcium channel blocker",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ISBN:9780702034718 PP. 256",
+            "PubMed:10792039"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "C08EA02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL940",
+          "name": "GABAPENTIN",
+          "parent_chembl_id": "CHEMBL940",
+          "parent_name": "GABAPENTIN",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Voltage-gated calcium channel modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:label/2012/022544s008lbl.pdf",
+            "ISBN:0-12-184453-6 PP. 124",
+            "PubMed:18299583",
+            "Wikipedia:Gabapentin"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "N02BF01"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1921"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 4,
+          "europepmc_oa_sample": [
+            {
+              "pmid": "40761981",
+              "pmcid": "PMC12321156",
+              "title": "Symptom Reduction and Deprescribing in a Patient With Treatment-Resistant Depression Using Sublingual Ketamine Troches: A Case Report.",
+              "pub_year": "2025",
+              "journal": "",
+              "license": "cc by"
+            },
+            {
+              "pmid": "31819037",
+              "pmcid": "PMC6901463",
+              "title": "Pharmacological prevention and early treatment of post-traumatic stress disorder and acute stress disorder: a systematic review and meta-analysis.",
+              "pub_year": "2019",
+              "journal": "",
+              "license": "cc by"
+            },
+            {
+              "pmid": "33424664",
+              "pmcid": "PMC7786299",
+              "title": "Pharmacotherapy of Anxiety Disorders: Current and Emerging Treatment Options.",
+              "pub_year": "2020",
+              "journal": "",
+              "license": "cc by"
+            }
+          ],
+          "bbb_class": "BBB+",
+          "log_bb": -0.19,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1628502",
+          "name": "GABAPENTIN ENACARBIL",
+          "parent_chembl_id": "CHEMBL1628502",
+          "parent_name": "GABAPENTIN ENACARBIL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Voltage-gated calcium channel modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:18299583",
+            "FDA:label/2013/022399s008lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1922"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2103836",
+          "name": "IMAGABALIN",
+          "parent_chembl_id": "CHEMBL2103836",
+          "parent_name": "IMAGABALIN",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Voltage-gated calcium channel modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Wikipedia:Imagabalin"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5507"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3545125",
+          "name": "MIROGABALIN",
+          "parent_chembl_id": "CHEMBL3545125",
+          "parent_name": "MIROGABALIN",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Voltage-gated calcium channel alpha2/delta subunit 2 modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:25231896",
+            "Wikipedia:Mirogabalin"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "N02BF03"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3545257",
+          "name": "MIROGABALIN BESYLATE",
+          "parent_chembl_id": "CHEMBL3545125",
+          "parent_name": "MIROGABALIN",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Voltage-gated calcium channel alpha2/delta subunit 2 modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:25231896",
+            "Wikipedia:Mirogabalin"
+          ],
+          "chembl_max_phase": "-1.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5441",
+            "5442"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL473159",
+          "name": "PHLOROGLUCINOL",
+          "parent_chembl_id": "CHEMBL473159",
+          "parent_name": "PHLOROGLUCINOL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "BLOCKER",
+          "mechanism_of_action": "Voltage-gated calcium channel blocker",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:31917916"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "A03AX12"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9384"
+          ],
+          "chembl_action_types": [
+            "BLOCKER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL404849",
+          "name": "SULOCTIDIL",
+          "parent_chembl_id": "CHEMBL404849",
+          "parent_name": "SULOCTIDIL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "BLOCKER",
+          "mechanism_of_action": "Voltage-gated calcium channel blocker",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:3023210",
+            "PubMed:8383582",
+            "PubMed:3036152",
+            "PubMed:3030204",
+            "PubMed:2464117"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": true,
+          "atc_classifications": [
+            "C04AX19"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "6306"
+          ],
+          "chembl_action_types": [
+            "BLOCKER"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "hepatotoxicity",
+              "country": "Worldwide",
+              "year": 1985,
+              "description": "Hepatotoxicity"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "hepatotoxicity",
+              "country": "Worldwide",
+              "year": 1985,
+              "description": "Hepatotoxicity"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "hepatotoxicity",
+              "country": "Worldwide",
+              "year": 1985,
+              "description": "hepatitis"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "hepatotoxicity",
+              "country": "Worldwide",
+              "year": 1985,
+              "description": "hepatitis"
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL363295",
+          "name": "TERODILINE",
+          "parent_chembl_id": "CHEMBL363295",
+          "parent_name": "TERODILINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "BLOCKER",
+          "mechanism_of_action": "Voltage-gated calcium channel blocker",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:9256331",
+            "PubMed:10886124",
+            "PubMed:7386218",
+            "PubMed:8824696",
+            "PubMed:7662454"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": true,
+          "atc_classifications": [
+            "G04BD05"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "cardiotoxicity",
+              "country": "Worldwide",
+              "year": 1991,
+              "description": "cardiac adverse reactions, including ventricular tachycardia, heart block and bradycardia"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "cardiotoxicity",
+              "country": "Worldwide",
+              "year": 1991,
+              "description": "Ventricular Tachycardia and Arrhythmia"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "cardiotoxicity",
+              "country": "Worldwide",
+              "year": 1991,
+              "description": "cardiac adverse reactions, including ventricular tachycardia, heart block and bradycardia"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "cardiotoxicity",
+              "country": "Worldwide",
+              "year": 1991,
+              "description": "Ventricular Tachycardia and Arrhythmia"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "cardiotoxicity",
+              "country": "Worldwide",
+              "year": 1991,
+              "description": "cardiac adverse reactions, including ventricular tachycardia, heart block and bradycardia"
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL539770",
+          "name": "TERODILINE HYDROCHLORIDE",
+          "parent_chembl_id": "CHEMBL363295",
+          "parent_name": "TERODILINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "BLOCKER",
+          "mechanism_of_action": "Voltage-gated calcium channel blocker",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:9256331",
+            "PubMed:10886124",
+            "PubMed:7386218",
+            "PubMed:8824696",
+            "PubMed:7662454"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": true,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "6309",
+            "6867"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "BLOCKER"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "cardiotoxicity",
+              "country": "Worldwide",
+              "year": 1991,
+              "description": "Ventricular Tachycardia and Arrhythmia"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "cardiotoxicity",
+              "country": "Worldwide",
+              "year": 1991,
+              "description": "Ventricular Tachycardia and Arrhythmia"
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL593430",
+          "name": "ATAGABALIN",
+          "parent_chembl_id": "CHEMBL593430",
+          "parent_name": "ATAGABALIN",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Voltage-gated calcium channel modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 26,
+          "binding_specificity_note": "Mapped via 26-subunit protein complex in Open Targets/ChEMBL — verify direct CACNA2D2 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:19694735",
+            "Wikipedia:Atagabalin"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5203"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

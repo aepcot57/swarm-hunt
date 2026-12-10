@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-12-09T17:37:28Z",
+  "gene": "SNRK",
+  "uniprot": "Q9NRH2",
+  "gpu_tier": "TIER_A_READY_TO_DOCK",
+  "severe_constraint_liability": false,
+  "gnomad_loeuf": 0.161,
+  "target_family": "SNF-related serine/threonine-protein kinase (AMPK family)",
+  "therapeutic_hypothesis": "Classic druggable serine/threonine kinase ATP-binding cleft; slice to catalytic kinase domain PLUS intramolecular regulatory UBA domain (matching crystal structure PDB 5YKS, residues 16-334) and test both DFG-in and DFG-out conformations.",
+  "pocket_strategy": "Protein kinase catalytic domain + hinge + stabilizing UBA domain (residues 11-340, matching PDB 5YKS); ATP-binding hinge cleft.",
+  "full_length_aa": 765,
+  "domain_slice": {
+    "label": "Kinase_UBA_11_340",
+    "start_residue": 11,
+    "end_residue": 340,
+    "slice_length_aa": 330,
+    "fasta_file": "SNRK_Kinase_UBA_11_340.fasta"
+  },
+  "structures": {
+    "experimental_pdb_ids": [
+      "5YKS"
+    ],
+    "alphafold_entry": "AF-Q9NRH2-F1",
+    "alphafold_mean_plddt": 57.09,
+    "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NRH2-F1-model_v6.cif"
+  },
+  "positive_control": {
+    "name": "Staurosporine (pan-kinase ATP-pocket anchor)",
+    "chembl_id": "CHEMBL388978",
+    "pubchem_cid": 44259,
+    "cas": "62996-74-1",
+    "smiles": "CN[C@@H]1C[C@H]2O[C@@](C)([C@@H]1OC)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4",
+    "role": "ChEMBL-verified pan-kinase ATP-pocket anchor (CHEMBL388978) for Gate-0 pocket calibration",
+    "chembl_pref_name": "STAUROSPORINE"
+  },
+  "boltz2_control_yaml": "SNRK_boltz2_control.yaml",
+  "triple_gate_protocol": {
+    "gate_0_calibration": "Enrichment Factor EF1% >= 3.0 on positive control + property-matched decoys before scoring library",
+    "gate_1_fast_consensus": "GNINA CNNscore >= 0.65 AND DiffDock confidence >= 0.0 within 4.0A centroid on CNS_REPURPOSING_LIBRARY_V1 -> top 30",
+    "gate_2_boltz2_cofold": "Boltz-2 (MIT) co-folding on domain slice -> ipTM >= 0.70, affinity_prob >= 0.60, MMFF94s ligand strain < 5.0 kcal/mol, >= 1 polar PLIF contact -> top 5",
+    "gate_3_openmm_md": "10 ns explicit-solvent OpenMM MD (Amber14/OpenFF) -> ligand RMSD < 2.5A + independent 2nd GPU blind rerun via crosscheck_core"
+  },
+  "wet_lab_assay": {
+    "assay_type": "Radiometric / ADP-Glo SNRK kinase enzymatic assay or KINOMEscan",
+    "providers": [
+      "Reaction Biology (HotSpot Kinase)",
+      "Eurofins KINOMEscan"
+    ],
+    "estimated_cost_usd_per_compound": "$350–$750 (IC50 curve)"
+  },
+  "label": "research synthesis, not medical advice"
+}

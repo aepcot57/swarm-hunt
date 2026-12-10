@@ -1,0 +1,73 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:55Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:HIST1H2AL",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "661e2e1d3bd5d6fc16b538c70abc81bec4c5fd9ec1b51049705ef42a8abe7418",
+    "committed_at_utc": "2026-12-09T01:32:55Z"
+  },
+  "reveal": {
+    "salt": "801be65e8d0b385331429f3d25031734",
+    "artifact_sha256": "ee1024854756875227900d8ab3de24a589a48090612e6f5a2d30949675323695",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:HIST1H2AL",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "HIST1H2AL",
+      "approved_symbol": "H2AC16",
+      "approved_name": "H2A clustered histone 16",
+      "matched_via_alias": "H2AC16",
+      "locus": "35",
+      "band": "6p22.1",
+      "paper_score": 19,
+      "tier": 2,
+      "ensembl_id": "ENSG00000276903",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P0C0S8"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {},
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

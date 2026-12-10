@@ -1,0 +1,2883 @@
+{
+  "generated_at_utc": "2026-12-09T17:37:27Z",
+  "arena_id": "ptsd_2024",
+  "positive_controls_required_first": [
+    {
+      "gene": "GRIA1",
+      "uniprot": "P42261",
+      "known_active": "PERAMPANEL",
+      "chembl_id": "CHEMBL1214124"
+    },
+    {
+      "gene": "SLC6A4",
+      "uniprot": "P31645",
+      "known_active": "SERTRALINE",
+      "chembl_id": "CHEMBL809"
+    },
+    {
+      "gene": "PDE4B",
+      "uniprot": "Q07343",
+      "known_active": "ROFLUMILAST",
+      "chembl_id": "CHEMBL193240"
+    }
+  ],
+  "total_jobs": 82,
+  "jobs": [
+    {
+      "job_id": "ptsd_2024:gpu:CAMKV",
+      "gene": "CAMKV",
+      "approved_symbol": "CAMKV",
+      "uniprot": "Q8NCB2",
+      "ensembl_id": "ENSG00000164076",
+      "paper_score": 25,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "decreased exploration in new environment"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8NCB2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8NCB2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8NCB2-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 70.62,
+        "sequence_length": 501
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PEBP1",
+      "gene": "PEBP1",
+      "approved_symbol": "PEBP1",
+      "uniprot": "P30086",
+      "ensembl_id": "ENSG00000089220",
+      "paper_score": 23,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [
+        "decreased exploration in new environment"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-P30086-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P30086-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P30086-F1-model_v6.cif",
+        "rcsb_pdb_count": 4,
+        "experimental_pdb_ids": [
+          "1BD9",
+          "1BEH",
+          "2L7W",
+          "2QYQ"
+        ],
+        "mean_plddt": 97.31,
+        "sequence_length": 187
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:GRM8",
+      "gene": "GRM8",
+      "approved_symbol": "GRM8",
+      "uniprot": "O00222",
+      "ensembl_id": "ENSG00000179603",
+      "paper_score": 22,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Metabotropic glutamate receptor",
+      "ptsd_relevant_mouse_hits": [
+        "increased anxiety-related response",
+        "decreased exploration in new environment"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-O00222-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-O00222-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-O00222-F1-model_v6.cif",
+        "rcsb_pdb_count": 12,
+        "experimental_pdb_ids": [
+          "6BSZ",
+          "6BT5",
+          "6E5V",
+          "9MB9",
+          "9MBA",
+          "9MBB",
+          "9MBC",
+          "9MBD"
+        ],
+        "mean_plddt": 84.06,
+        "sequence_length": 908
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PLEKHM1",
+      "gene": "PLEKHM1",
+      "approved_symbol": "PLEKHM1",
+      "uniprot": "Q9Y4G2",
+      "ensembl_id": "ENSG00000225190",
+      "paper_score": 32,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9Y4G2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y4G2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y4G2-F1-model_v6.cif",
+        "rcsb_pdb_count": 5,
+        "experimental_pdb_ids": [
+          "5DPR",
+          "5DPS",
+          "5DPT",
+          "5DPW",
+          "8JC5"
+        ],
+        "mean_plddt": 65.81,
+        "sequence_length": 1056
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:FES",
+      "gene": "FES",
+      "approved_symbol": "FES",
+      "uniprot": "P07332",
+      "ensembl_id": "ENSG00000182511",
+      "paper_score": 24,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Tyrosine protein kinase Fer family",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P07332-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P07332-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P07332-F1-model_v6.cif",
+        "rcsb_pdb_count": 12,
+        "experimental_pdb_ids": [
+          "1WQU",
+          "2DCR",
+          "3BKB",
+          "3CBL",
+          "3CD3",
+          "4DYL",
+          "4E93",
+          "6JMF"
+        ],
+        "mean_plddt": 89.38,
+        "sequence_length": 822
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:RHOT1",
+      "gene": "RHOT1",
+      "approved_symbol": "RHOT1",
+      "uniprot": "Q8IXI2",
+      "ensembl_id": "ENSG00000126858",
+      "paper_score": 24,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8IXI2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8IXI2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8IXI2-F1-model_v6.cif",
+        "rcsb_pdb_count": 8,
+        "experimental_pdb_ids": [
+          "5KSO",
+          "5KSP",
+          "5KSY",
+          "5KSZ",
+          "5KTY",
+          "5KU1",
+          "6D71",
+          "9E2P"
+        ],
+        "mean_plddt": 92.44,
+        "sequence_length": 618
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:TAOK3",
+      "gene": "TAOK3",
+      "approved_symbol": "TAOK3",
+      "uniprot": "Q9H2K8",
+      "ensembl_id": "ENSG00000135090",
+      "paper_score": 24,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "STE protein kinase TAO subfamily",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9H2K8-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9H2K8-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9H2K8-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "6BDN"
+        ],
+        "mean_plddt": 80.62,
+        "sequence_length": 898
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:UTP6",
+      "gene": "UTP6",
+      "approved_symbol": "UTP6",
+      "uniprot": "Q9NYH9",
+      "ensembl_id": "ENSG00000108651",
+      "paper_score": 24,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9NYH9-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NYH9-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NYH9-F1-model_v6.cif",
+        "rcsb_pdb_count": 3,
+        "experimental_pdb_ids": [
+          "7MQ8",
+          "7MQ9",
+          "7MQA"
+        ],
+        "mean_plddt": 82.75,
+        "sequence_length": 597
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:BTN2A1",
+      "gene": "BTN2A1",
+      "approved_symbol": "BTN2A1",
+      "uniprot": "Q7KYR7",
+      "ensembl_id": "ENSG00000112763",
+      "paper_score": 23,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q7KYR7-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q7KYR7-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q7KYR7-F1-model_v6.cif",
+        "rcsb_pdb_count": 33,
+        "experimental_pdb_ids": [
+          "8DFW",
+          "8DFX",
+          "8DFY",
+          "8IGT",
+          "8JYC",
+          "8JYE",
+          "8VC7",
+          "8ZA9"
+        ],
+        "mean_plddt": 84.88,
+        "sequence_length": 527
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:GMPPB",
+      "gene": "GMPPB",
+      "approved_symbol": "GMPPB",
+      "uniprot": "Q9Y5P6",
+      "ensembl_id": "ENSG00000173540",
+      "paper_score": 23,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9Y5P6-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y5P6-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y5P6-F1-model_v6.cif",
+        "rcsb_pdb_count": 3,
+        "experimental_pdb_ids": [
+          "7D72",
+          "7D73",
+          "7D74"
+        ],
+        "mean_plddt": 96.31,
+        "sequence_length": 360
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:IP6K1",
+      "gene": "IP6K1",
+      "approved_symbol": "IP6K1",
+      "uniprot": "Q92551",
+      "ensembl_id": "ENSG00000176095",
+      "paper_score": 23,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Transferase",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q92551-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q92551-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q92551-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 74.56,
+        "sequence_length": 441
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:KHK",
+      "gene": "KHK",
+      "approved_symbol": "KHK",
+      "uniprot": "P50053",
+      "ensembl_id": "ENSG00000138030",
+      "paper_score": 23,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Transferase",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P50053-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P50053-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P50053-F1-model_v6.cif",
+        "rcsb_pdb_count": 38,
+        "experimental_pdb_ids": [
+          "2HLZ",
+          "2HQQ",
+          "2HW1",
+          "3B3L",
+          "3NBV",
+          "3NBW",
+          "3NC2",
+          "3NC9"
+        ],
+        "mean_plddt": 97.31,
+        "sequence_length": 298
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:MAPRE3",
+      "gene": "MAPRE3",
+      "approved_symbol": "MAPRE3",
+      "uniprot": "Q9UPY8",
+      "ensembl_id": "ENSG00000084764",
+      "paper_score": 23,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9UPY8-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UPY8-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UPY8-F1-model_v6.cif",
+        "rcsb_pdb_count": 9,
+        "experimental_pdb_ids": [
+          "1WYO",
+          "3CO1",
+          "3JAK",
+          "3JAL",
+          "3JAR",
+          "3TQ7",
+          "7SJ9",
+          "9F3R"
+        ],
+        "mean_plddt": 79.0,
+        "sequence_length": 281
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SRPK2",
+      "gene": "SRPK2",
+      "approved_symbol": "SRPK2",
+      "uniprot": "P78362",
+      "ensembl_id": "ENSG00000135250",
+      "paper_score": 23,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "CMGC protein kinase SRPK family",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P78362-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P78362-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P78362-F1-model_v6.cif",
+        "rcsb_pdb_count": 3,
+        "experimental_pdb_ids": [
+          "2X7G",
+          "5MYV",
+          "7ZKX"
+        ],
+        "mean_plddt": 71.88,
+        "sequence_length": 688
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:NCOA5",
+      "gene": "NCOA5",
+      "approved_symbol": "NCOA5",
+      "uniprot": "Q9HCD5",
+      "ensembl_id": "ENSG00000124160",
+      "paper_score": 22,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9HCD5-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9HCD5-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9HCD5-F1-model_v6.cif",
+        "rcsb_pdb_count": 4,
+        "experimental_pdb_ids": [
+          "1V95",
+          "2J7X",
+          "2J7Y",
+          "4ZI1"
+        ],
+        "mean_plddt": 58.88,
+        "sequence_length": 579
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:RBM5",
+      "gene": "RBM5",
+      "approved_symbol": "RBM5",
+      "uniprot": "P52756",
+      "ensembl_id": "ENSG00000003756",
+      "paper_score": 22,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P52756-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P52756-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P52756-F1-model_v6.cif",
+        "rcsb_pdb_count": 12,
+        "experimental_pdb_ids": [
+          "2LK0",
+          "2LK1",
+          "2LKZ",
+          "5MF9",
+          "5MFY",
+          "7PCV",
+          "7PDV",
+          "9ZE0"
+        ],
+        "mean_plddt": 62.38,
+        "sequence_length": 815
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:BTN3A3",
+      "gene": "BTN3A3",
+      "approved_symbol": "BTN3A3",
+      "uniprot": "O00478",
+      "ensembl_id": "ENSG00000111801",
+      "paper_score": 21,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-O00478-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-O00478-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-O00478-F1-model_v6.cif",
+        "rcsb_pdb_count": 9,
+        "experimental_pdb_ids": [
+          "4F8T",
+          "5ZZ3",
+          "6J0G",
+          "6J0K",
+          "6J0L",
+          "8ZJY",
+          "8ZJZ",
+          "8ZYR"
+        ],
+        "mean_plddt": 82.81,
+        "sequence_length": 584
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:INPP5B",
+      "gene": "INPP5B",
+      "approved_symbol": "INPP5B",
+      "uniprot": "P32019",
+      "ensembl_id": "ENSG00000204084",
+      "paper_score": 21,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Phosphatase",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P32019-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P32019-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P32019-F1-model_v6.cif",
+        "rcsb_pdb_count": 5,
+        "experimental_pdb_ids": [
+          "3MTC",
+          "3N9V",
+          "4CML",
+          "5A7I",
+          "5A7J"
+        ],
+        "mean_plddt": 79.19,
+        "sequence_length": 993
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PFDN1",
+      "gene": "PFDN1",
+      "approved_symbol": "PFDN1",
+      "uniprot": "O60925",
+      "ensembl_id": "ENSG00000113068",
+      "paper_score": 21,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-O60925-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-O60925-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-O60925-F1-model_v6.cif",
+        "rcsb_pdb_count": 6,
+        "experimental_pdb_ids": [
+          "6NR8",
+          "6NR9",
+          "6NRB",
+          "6NRC",
+          "6NRD",
+          "7WU7"
+        ],
+        "mean_plddt": 93.06,
+        "sequence_length": 122
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ARHGAP15",
+      "gene": "ARHGAP15",
+      "approved_symbol": "ARHGAP15",
+      "uniprot": "Q53QZ3",
+      "ensembl_id": "ENSG00000075884",
+      "paper_score": 17,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q53QZ3-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q53QZ3-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q53QZ3-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "3BYI"
+        ],
+        "mean_plddt": 76.06,
+        "sequence_length": 475
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SNRK",
+      "gene": "SNRK",
+      "approved_symbol": "SNRK",
+      "uniprot": "Q9NRH2",
+      "ensembl_id": "ENSG00000163788",
+      "paper_score": 9,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "CAMK protein kinase group",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9NRH2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NRH2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NRH2-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "5YKS"
+        ],
+        "mean_plddt": 57.09,
+        "sequence_length": 765
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ANO10",
+      "gene": "ANO10",
+      "approved_symbol": "ANO10",
+      "uniprot": "Q9NW15",
+      "ensembl_id": "ENSG00000160746",
+      "paper_score": 7,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9NW15-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NW15-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NW15-F1-model_v6.cif",
+        "rcsb_pdb_count": 5,
+        "experimental_pdb_ids": [
+          "5OC9",
+          "6R65",
+          "6R7X",
+          "6R7Y",
+          "6R7Z"
+        ],
+        "mean_plddt": 86.12,
+        "sequence_length": 660
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:LSM4",
+      "gene": "LSM4",
+      "approved_symbol": "LSM4",
+      "uniprot": "Q9Y4Z0",
+      "ensembl_id": "ENSG00000130520",
+      "paper_score": 5,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9Y4Z0-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y4Z0-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y4Z0-F1-model_v6.cif",
+        "rcsb_pdb_count": 21,
+        "experimental_pdb_ids": [
+          "3JCR",
+          "5O9Z",
+          "6AH0",
+          "6AHD",
+          "6QW6",
+          "6QX9",
+          "7ABG",
+          "8H6E"
+        ],
+        "mean_plddt": 75.69,
+        "sequence_length": 139
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:DIMT1",
+      "gene": "DIMT1",
+      "approved_symbol": "DIMT1",
+      "uniprot": "Q9UNQ2",
+      "ensembl_id": "ENSG00000086189",
+      "paper_score": 4,
+      "gpu_tier": "TIER_A_READY_TO_DOCK",
+      "min_vram_gb": 12,
+      "pipeline_stage": "triple_gate_dock_cofold_md",
+      "target_class": "Transferase",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9UNQ2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UNQ2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UNQ2-F1-model_v6.cif",
+        "rcsb_pdb_count": 5,
+        "experimental_pdb_ids": [
+          "1ZQ9",
+          "6W6C",
+          "6W6F",
+          "7MQA",
+          "7WTS"
+        ],
+        "mean_plddt": 92.0,
+        "sequence_length": 313
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:RNF123",
+      "gene": "RNF123",
+      "approved_symbol": "RNF123",
+      "uniprot": "Q5XPI4",
+      "ensembl_id": "ENSG00000164068",
+      "paper_score": 31,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "hyperactivity"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q5XPI4-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q5XPI4-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q5XPI4-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "2MA6"
+        ],
+        "mean_plddt": 81.12,
+        "sequence_length": 1314
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SEMA3F",
+      "gene": "SEMA3F",
+      "approved_symbol": "SEMA3F",
+      "uniprot": "Q13275",
+      "ensembl_id": "ENSG00000001617",
+      "paper_score": 28,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "decreased exploration in new environment",
+        "increased startle reflex"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q13275-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q13275-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q13275-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 83.75,
+        "sequence_length": 785
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:EFNA5",
+      "gene": "EFNA5",
+      "approved_symbol": "EFNA5",
+      "uniprot": "P52803",
+      "ensembl_id": "ENSG00000184349",
+      "paper_score": 24,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "decreased locomotor activity",
+        "hyperactivity",
+        "increased anxiety-related response"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-P52803-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P52803-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P52803-F1-model_v6.cif",
+        "rcsb_pdb_count": 6,
+        "experimental_pdb_ids": [
+          "2X11",
+          "3MX0",
+          "4BK5",
+          "4BKA",
+          "4L0P",
+          "4M4R"
+        ],
+        "mean_plddt": 78.5,
+        "sequence_length": 228
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:FAM120A",
+      "gene": "FAM120A",
+      "approved_symbol": "FAM120A",
+      "uniprot": "Q9NZB2",
+      "ensembl_id": "ENSG00000048828",
+      "paper_score": 24,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [
+        "hyperactivity",
+        "increased exploration in new environment"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9NZB2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NZB2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NZB2-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 67.31,
+        "sequence_length": 1118
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:NSF",
+      "gene": "NSF",
+      "approved_symbol": "NSF",
+      "uniprot": "P46459",
+      "ensembl_id": "ENSG00000073969",
+      "paper_score": 24,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Vesicle fusion pores",
+      "ptsd_relevant_mouse_hits": [
+        "increased anxiety-related response",
+        "reduced long-term depression"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-P46459-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P46459-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P46459-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "6KZQ"
+        ],
+        "mean_plddt": 85.62,
+        "sequence_length": 744
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PCLO",
+      "gene": "PCLO",
+      "approved_symbol": "PCLO",
+      "uniprot": "Q9Y6V0",
+      "ensembl_id": "ENSG00000186472",
+      "paper_score": 24,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "increased synaptic depression"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9Y6V0-3-F1",
+        "alphafold_is_isoform": true,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y6V0-3-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y6V0-3-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "1UJD"
+        ],
+        "mean_plddt": 66.12,
+        "sequence_length": 356
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:CLP1",
+      "gene": "CLP1",
+      "approved_symbol": "CLP1",
+      "uniprot": "Q92989",
+      "ensembl_id": "ENSG00000172409",
+      "paper_score": 23,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "decreased locomotor activity"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q92989-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q92989-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q92989-F1-model_v6.cif",
+        "rcsb_pdb_count": 2,
+        "experimental_pdb_ids": [
+          "8HMY",
+          "8HMZ"
+        ],
+        "mean_plddt": 93.81,
+        "sequence_length": 425
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ASCC3",
+      "gene": "ASCC3",
+      "approved_symbol": "ASCC3",
+      "uniprot": "Q8N3C0",
+      "ensembl_id": "ENSG00000112249",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "increased startle reflex"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8N3C0-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8N3C0-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8N3C0-F1-model_v6.cif",
+        "rcsb_pdb_count": 2,
+        "experimental_pdb_ids": [
+          "6YXQ",
+          "8ALZ"
+        ],
+        "mean_plddt": 79.75,
+        "sequence_length": 2202
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SDK1",
+      "gene": "SDK1",
+      "approved_symbol": "SDK1",
+      "uniprot": "Q7Z5N4",
+      "ensembl_id": "ENSG00000146555",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "hyperactivity"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q7Z5N4-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q7Z5N4-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q7Z5N4-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 72.19,
+        "sequence_length": 2213
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:MDGA2",
+      "gene": "MDGA2",
+      "approved_symbol": "MDGA2",
+      "uniprot": "Q7Z553",
+      "ensembl_id": "ENSG00000139915",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [
+        "decreased locomotor activity"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q7Z553-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q7Z553-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q7Z553-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 84.81,
+        "sequence_length": 956
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PGPEP1",
+      "gene": "PGPEP1",
+      "approved_symbol": "PGPEP1",
+      "uniprot": "Q9NXJ5",
+      "ensembl_id": "ENSG00000130517",
+      "paper_score": 4,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Hydrolase",
+      "ptsd_relevant_mouse_hits": [
+        "increased startle reflex"
+      ],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9NXJ5-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NXJ5-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NXJ5-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 93.88,
+        "sequence_length": 209
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:WNT3",
+      "gene": "WNT3",
+      "approved_symbol": "WNT3",
+      "uniprot": "P56703",
+      "ensembl_id": "ENSG00000108379",
+      "paper_score": 32,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Secreted protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P56703-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P56703-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P56703-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "6AHY"
+        ],
+        "mean_plddt": 88.25,
+        "sequence_length": 355
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ARHGAP27",
+      "gene": "ARHGAP27",
+      "approved_symbol": "ARHGAP27",
+      "uniprot": "Q6ZUM4",
+      "ensembl_id": "ENSG00000159314",
+      "paper_score": 29,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q6ZUM4-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q6ZUM4-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q6ZUM4-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "3PP2"
+        ],
+        "mean_plddt": 65.75,
+        "sequence_length": 889
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SPPL2C",
+      "gene": "SPPL2C",
+      "approved_symbol": "SPPL2C",
+      "uniprot": "Q8IUH8",
+      "ensembl_id": "ENSG00000185294",
+      "paper_score": 29,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8IUH8-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8IUH8-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8IUH8-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 67.06,
+        "sequence_length": 684
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SUDS3",
+      "gene": "SUDS3",
+      "approved_symbol": "SUDS3",
+      "uniprot": "Q9H7L9",
+      "ensembl_id": "ENSG00000111707",
+      "paper_score": 29,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9H7L9-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9H7L9-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9H7L9-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "9A8Q"
+        ],
+        "mean_plddt": 78.0,
+        "sequence_length": 328
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:TRAF3",
+      "gene": "TRAF3",
+      "approved_symbol": "TRAF3",
+      "uniprot": "Q13114",
+      "ensembl_id": "ENSG00000131323",
+      "paper_score": 27,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q13114-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q13114-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q13114-F1-model_v6.cif",
+        "rcsb_pdb_count": 10,
+        "experimental_pdb_ids": [
+          "1FLK",
+          "1FLL",
+          "1KZZ",
+          "1L0A",
+          "1RF3",
+          "1ZMS",
+          "2ECY",
+          "2GKW"
+        ],
+        "mean_plddt": 87.88,
+        "sequence_length": 568
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:LRFN5",
+      "gene": "LRFN5",
+      "approved_symbol": "LRFN5",
+      "uniprot": "Q96NI6",
+      "ensembl_id": "ENSG00000165379",
+      "paper_score": 25,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q96NI6-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q96NI6-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q96NI6-F1-model_v6.cif",
+        "rcsb_pdb_count": 4,
+        "experimental_pdb_ids": [
+          "5XNP",
+          "5XNQ",
+          "5XWS",
+          "5XWT"
+        ],
+        "mean_plddt": 73.94,
+        "sequence_length": 719
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:TRAIP",
+      "gene": "TRAIP",
+      "approved_symbol": "TRAIP",
+      "uniprot": "Q9BWF2",
+      "ensembl_id": "ENSG00000183763",
+      "paper_score": 25,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9BWF2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9BWF2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9BWF2-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "4ZTD"
+        ],
+        "mean_plddt": 74.94,
+        "sequence_length": 469
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PGBD1",
+      "gene": "PGBD1",
+      "approved_symbol": "PGBD1",
+      "uniprot": "Q96JS3",
+      "ensembl_id": "ENSG00000137338",
+      "paper_score": 24,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q96JS3-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q96JS3-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q96JS3-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 65.81,
+        "sequence_length": 809
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:TSNARE1",
+      "gene": "TSNARE1",
+      "approved_symbol": "TSNARE1",
+      "uniprot": "Q96NA8",
+      "ensembl_id": "ENSG00000171045",
+      "paper_score": 24,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q96NA8-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q96NA8-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q96NA8-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 67.75,
+        "sequence_length": 513
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ZKSCAN8",
+      "gene": "ZKSCAN8",
+      "approved_symbol": "ZKSCAN8",
+      "uniprot": "Q15776",
+      "ensembl_id": "ENSG00000198315",
+      "paper_score": 24,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q15776-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q15776-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q15776-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 64.88,
+        "sequence_length": 578
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:CTNND1",
+      "gene": "CTNND1",
+      "approved_symbol": "CTNND1",
+      "uniprot": "O60716",
+      "ensembl_id": "ENSG00000198561",
+      "paper_score": 23,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-O60716-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-O60716-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-O60716-F1-model_v6.cif",
+        "rcsb_pdb_count": 2,
+        "experimental_pdb_ids": [
+          "3L6X",
+          "3L6Y"
+        ],
+        "mean_plddt": 65.06,
+        "sequence_length": 968
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:DCC",
+      "gene": "DCC",
+      "approved_symbol": "DCC",
+      "uniprot": "P43146",
+      "ensembl_id": "ENSG00000187323",
+      "paper_score": 23,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P43146-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P43146-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P43146-F1-model_v6.cif",
+        "rcsb_pdb_count": 9,
+        "experimental_pdb_ids": [
+          "2ED7",
+          "2ED8",
+          "2ED9",
+          "2EDB",
+          "2EDD",
+          "2EDE",
+          "3AU4",
+          "4URT"
+        ],
+        "mean_plddt": 68.19,
+        "sequence_length": 1447
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:FBXL17",
+      "gene": "FBXL17",
+      "approved_symbol": "FBXL17",
+      "uniprot": "Q9UF56",
+      "ensembl_id": "ENSG00000145743",
+      "paper_score": 23,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9UF56-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UF56-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UF56-F1-model_v6.cif",
+        "rcsb_pdb_count": 6,
+        "experimental_pdb_ids": [
+          "6W66",
+          "6WCQ",
+          "8UAH",
+          "8UBT",
+          "8UBU",
+          "8UBV"
+        ],
+        "mean_plddt": 68.44,
+        "sequence_length": 701
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:HIST1H4L",
+      "gene": "HIST1H4L",
+      "approved_symbol": "H4C13",
+      "uniprot": "P62805",
+      "ensembl_id": "ENSG00000275126",
+      "paper_score": 23,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Other nuclear protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P62805-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P62805-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P62805-F1-model_v6.cif",
+        "rcsb_pdb_count": 688,
+        "experimental_pdb_ids": [
+          "10GJ",
+          "10GK",
+          "10GL",
+          "10GM",
+          "10GN",
+          "10GO",
+          "10XZ",
+          "10YA"
+        ],
+        "mean_plddt": 89.81,
+        "sequence_length": 103
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SGCD",
+      "gene": "SGCD",
+      "approved_symbol": "SGCD",
+      "uniprot": "Q92629",
+      "ensembl_id": "ENSG00000170624",
+      "paper_score": 23,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q92629-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q92629-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q92629-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 81.31,
+        "sequence_length": 289
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:SORCS3",
+      "gene": "SORCS3",
+      "approved_symbol": "SORCS3",
+      "uniprot": "Q9UPU3",
+      "ensembl_id": "ENSG00000156395",
+      "paper_score": 23,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9UPU3-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UPU3-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UPU3-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 74.69,
+        "sequence_length": 1222
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ANAPC4",
+      "gene": "ANAPC4",
+      "approved_symbol": "ANAPC4",
+      "uniprot": "Q9UJX5",
+      "ensembl_id": "ENSG00000053900",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9UJX5-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UJX5-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UJX5-F1-model_v6.cif",
+        "rcsb_pdb_count": 21,
+        "experimental_pdb_ids": [
+          "4UI9",
+          "5A31",
+          "5BPW",
+          "5G04",
+          "5G05",
+          "5KHR",
+          "5KHU",
+          "5L9T"
+        ],
+        "mean_plddt": 80.94,
+        "sequence_length": 808
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:KMT2E",
+      "gene": "KMT2E",
+      "approved_symbol": "KMT2E",
+      "uniprot": "Q8IZD2",
+      "ensembl_id": "ENSG00000005483",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Protein methyltransferase",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8IZD2-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8IZD2-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8IZD2-F1-model_v6.cif",
+        "rcsb_pdb_count": 3,
+        "experimental_pdb_ids": [
+          "2LV9",
+          "4L58",
+          "5HT6"
+        ],
+        "mean_plddt": 43.97,
+        "sequence_length": 1858
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:OR2B2",
+      "gene": "OR2B2",
+      "approved_symbol": "OR2B2",
+      "uniprot": "Q9GZK3",
+      "ensembl_id": "ENSG00000168131",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9GZK3-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9GZK3-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9GZK3-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 79.81,
+        "sequence_length": 357
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PLCL2",
+      "gene": "PLCL2",
+      "approved_symbol": "PLCL2",
+      "uniprot": "Q9UPR0",
+      "ensembl_id": "ENSG00000154822",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9UPR0-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UPR0-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UPR0-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 80.56,
+        "sequence_length": 1127
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:TMEM106B",
+      "gene": "TMEM106B",
+      "approved_symbol": "TMEM106B",
+      "uniprot": "Q9NUM4",
+      "ensembl_id": "ENSG00000106460",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9NUM4-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NUM4-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NUM4-F1-model_v6.cif",
+        "rcsb_pdb_count": 29,
+        "experimental_pdb_ids": [
+          "7QVC",
+          "7QVF",
+          "7QWG",
+          "7QWL",
+          "7QWM",
+          "7SAQ",
+          "7SAR",
+          "7SAS"
+        ],
+        "mean_plddt": 75.88,
+        "sequence_length": 274
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:TRIM27",
+      "gene": "TRIM27",
+      "approved_symbol": "TRIM27",
+      "uniprot": "P14373",
+      "ensembl_id": "ENSG00000204713",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Transferase",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P14373-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P14373-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P14373-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 88.31,
+        "sequence_length": 513
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ZSCAN31",
+      "gene": "ZSCAN31",
+      "approved_symbol": "ZSCAN31",
+      "uniprot": "Q96LW9",
+      "ensembl_id": "ENSG00000235109",
+      "paper_score": 22,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q96LW9-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q96LW9-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q96LW9-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 68.0,
+        "sequence_length": 406
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:AMIGO3",
+      "gene": "AMIGO3",
+      "approved_symbol": "AMIGO3",
+      "uniprot": "Q86WK7",
+      "ensembl_id": "ENSG00000176020",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q86WK7-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q86WK7-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q86WK7-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 73.5,
+        "sequence_length": 504
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:HEMK1",
+      "gene": "HEMK1",
+      "approved_symbol": "HEMK1",
+      "uniprot": "Q9Y5R4",
+      "ensembl_id": "ENSG00000114735",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9Y5R4-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y5R4-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y5R4-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 87.88,
+        "sequence_length": 338
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:HIST1H2BN",
+      "gene": "HIST1H2BN",
+      "approved_symbol": "H2BC15",
+      "uniprot": "Q99877",
+      "ensembl_id": "ENSG00000233822",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q99877-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q99877-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q99877-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "8OL1"
+        ],
+        "mean_plddt": 87.88,
+        "sequence_length": 126
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:HIST1H3I",
+      "gene": "HIST1H3I",
+      "approved_symbol": "H3C11",
+      "uniprot": "P68431",
+      "ensembl_id": "ENSG00000275379",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P68431-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P68431-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P68431-F1-model_v6.cif",
+        "rcsb_pdb_count": 581,
+        "experimental_pdb_ids": [
+          "11AF",
+          "1CS9",
+          "1CT6",
+          "1O9S",
+          "1PEG",
+          "1Q3L",
+          "21ME",
+          "24OJ"
+        ],
+        "mean_plddt": 86.06,
+        "sequence_length": 136
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:MAD1L1",
+      "gene": "MAD1L1",
+      "approved_symbol": "MAD1L1",
+      "uniprot": "Q9Y6D9",
+      "ensembl_id": "ENSG00000002822",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9Y6D9-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y6D9-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y6D9-F1-model_v6.cif",
+        "rcsb_pdb_count": 5,
+        "experimental_pdb_ids": [
+          "1GO4",
+          "4DZO",
+          "7B1F",
+          "7B1H",
+          "7B1J"
+        ],
+        "mean_plddt": 81.19,
+        "sequence_length": 718
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:MANEAL",
+      "gene": "MANEAL",
+      "approved_symbol": "MANEAL",
+      "uniprot": "Q5VSG8",
+      "ensembl_id": "ENSG00000185090",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q5VSG8-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q5VSG8-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q5VSG8-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 86.56,
+        "sequence_length": 457
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:MON1A",
+      "gene": "MON1A",
+      "approved_symbol": "MON1A",
+      "uniprot": "Q86VX9",
+      "ensembl_id": "ENSG00000164077",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q86VX9-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q86VX9-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q86VX9-F1-model_v6.cif",
+        "rcsb_pdb_count": 2,
+        "experimental_pdb_ids": [
+          "9L0D",
+          "9LOL"
+        ],
+        "mean_plddt": 72.38,
+        "sequence_length": 652
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:RASSF1",
+      "gene": "RASSF1",
+      "approved_symbol": "RASSF1",
+      "uniprot": "Q9NS23",
+      "ensembl_id": "ENSG00000068028",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9NS23-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NS23-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9NS23-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "2KZU"
+        ],
+        "mean_plddt": 71.69,
+        "sequence_length": 344
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ZKSCAN3",
+      "gene": "ZKSCAN3",
+      "approved_symbol": "ZKSCAN3",
+      "uniprot": "Q9BRR0",
+      "ensembl_id": "ENSG00000189298",
+      "paper_score": 21,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9BRR0-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9BRR0-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9BRR0-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 59.41,
+        "sequence_length": 538
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:GALNT16",
+      "gene": "GALNT16",
+      "approved_symbol": "GALNT16",
+      "uniprot": "Q8N428",
+      "ensembl_id": "ENSG00000100626",
+      "paper_score": 20,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8N428-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8N428-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8N428-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 89.12,
+        "sequence_length": 558
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:IGSF1",
+      "gene": "IGSF1",
+      "approved_symbol": "IGSF1",
+      "uniprot": "Q8N6C5",
+      "ensembl_id": "ENSG00000147255",
+      "paper_score": 20,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8N6C5-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8N6C5-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8N6C5-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 73.19,
+        "sequence_length": 1336
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:OLFM1",
+      "gene": "OLFM1",
+      "approved_symbol": "OLFM1",
+      "uniprot": "Q99784",
+      "ensembl_id": "ENSG00000130558",
+      "paper_score": 20,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q99784-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q99784-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q99784-F1-model_v6.cif",
+        "rcsb_pdb_count": 2,
+        "experimental_pdb_ids": [
+          "4XAT",
+          "6QHJ"
+        ],
+        "mean_plddt": 80.25,
+        "sequence_length": 485
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:PCYT1B",
+      "gene": "PCYT1B",
+      "approved_symbol": "PCYT1B",
+      "uniprot": "Q9Y5K3",
+      "ensembl_id": "ENSG00000102230",
+      "paper_score": 20,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9Y5K3-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y5K3-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y5K3-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 75.75,
+        "sequence_length": 369
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:THSD7B",
+      "gene": "THSD7B",
+      "approved_symbol": "THSD7B",
+      "uniprot": "Q9C0I4",
+      "ensembl_id": "ENSG00000144229",
+      "paper_score": 20,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9C0I4-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9C0I4-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9C0I4-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 67.06,
+        "sequence_length": 1606
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ABT1",
+      "gene": "ABT1",
+      "approved_symbol": "ABT1",
+      "uniprot": "Q9ULW3",
+      "ensembl_id": "ENSG00000146109",
+      "paper_score": 19,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9ULW3-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9ULW3-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9ULW3-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 77.0,
+        "sequence_length": 272
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:C10orf11",
+      "gene": "C10orf11",
+      "approved_symbol": "LRMDA",
+      "uniprot": "Q9H2I8",
+      "ensembl_id": "ENSG00000148655",
+      "paper_score": 19,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9H2I8-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9H2I8-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9H2I8-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 78.0,
+        "sequence_length": 198
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:HIST1H1B",
+      "gene": "HIST1H1B",
+      "approved_symbol": "H1-5",
+      "uniprot": "P16401",
+      "ensembl_id": "ENSG00000184357",
+      "paper_score": 19,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P16401-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P16401-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P16401-F1-model_v6.cif",
+        "rcsb_pdb_count": 1,
+        "experimental_pdb_ids": [
+          "2RHI"
+        ],
+        "mean_plddt": 63.94,
+        "sequence_length": 226
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:HIST1H2AL",
+      "gene": "HIST1H2AL",
+      "approved_symbol": "H2AC16",
+      "uniprot": "P0C0S8",
+      "ensembl_id": "ENSG00000276903",
+      "paper_score": 19,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-P0C0S8-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P0C0S8-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P0C0S8-F1-model_v6.cif",
+        "rcsb_pdb_count": 85,
+        "experimental_pdb_ids": [
+          "10GJ",
+          "10GK",
+          "10GL",
+          "10GM",
+          "10GN",
+          "10GO",
+          "10XZ",
+          "10YA"
+        ],
+        "mean_plddt": 91.12,
+        "sequence_length": 130
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:TANK",
+      "gene": "TANK",
+      "approved_symbol": "TANK",
+      "uniprot": "Q92844",
+      "ensembl_id": "ENSG00000136560",
+      "paper_score": 19,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q92844-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q92844-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q92844-F1-model_v6.cif",
+        "rcsb_pdb_count": 3,
+        "experimental_pdb_ids": [
+          "1KZZ",
+          "1L0A",
+          "5H10"
+        ],
+        "mean_plddt": 59.5,
+        "sequence_length": 425
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:UBD",
+      "gene": "UBD",
+      "approved_symbol": "UBD",
+      "uniprot": "O15205",
+      "ensembl_id": "ENSG00000213886",
+      "paper_score": 19,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-O15205-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-O15205-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-O15205-F1-model_v6.cif",
+        "rcsb_pdb_count": 8,
+        "experimental_pdb_ids": [
+          "28MJ",
+          "28MK",
+          "28MQ",
+          "2MBE",
+          "6GF1",
+          "6GF2",
+          "7PYV",
+          "9E8O"
+        ],
+        "mean_plddt": 85.0,
+        "sequence_length": 165
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:ZNF322",
+      "gene": "ZNF322",
+      "approved_symbol": "ZNF322",
+      "uniprot": "Q6U7Q0",
+      "ensembl_id": "ENSG00000181315",
+      "paper_score": 19,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q6U7Q0-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q6U7Q0-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q6U7Q0-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 76.25,
+        "sequence_length": 402
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:OR2J2",
+      "gene": "OR2J2",
+      "approved_symbol": "OR2J2",
+      "uniprot": "O76002",
+      "ensembl_id": "ENSG00000204700",
+      "paper_score": 17,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-O76002-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-O76002-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-O76002-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 89.31,
+        "sequence_length": 312
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:CNTNAP5",
+      "gene": "CNTNAP5",
+      "approved_symbol": "CNTNAP5",
+      "uniprot": "Q8WYK1",
+      "ensembl_id": "ENSG00000155052",
+      "paper_score": 7,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": null,
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q8WYK1-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q8WYK1-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8WYK1-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 84.0,
+        "sequence_length": 1306
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    },
+    {
+      "job_id": "ptsd_2024:gpu:IPO11",
+      "gene": "IPO11",
+      "approved_symbol": "IPO11",
+      "uniprot": "Q9UI26",
+      "ensembl_id": "ENSG00000086200",
+      "paper_score": 5,
+      "gpu_tier": "TIER_B_BOLTZ_GAP",
+      "min_vram_gb": 24,
+      "pipeline_stage": "boltz2_domain_and_pocket_refinement",
+      "target_class": "Unclassified protein",
+      "ptsd_relevant_mouse_hits": [],
+      "structure_source": {
+        "alphafold_entry": "AF-Q9UI26-F1",
+        "alphafold_is_isoform": false,
+        "alphafold_pdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UI26-F1-model_v6.pdb",
+        "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UI26-F1-model_v6.cif",
+        "rcsb_pdb_count": 0,
+        "experimental_pdb_ids": [],
+        "mean_plddt": 93.44,
+        "sequence_length": 975
+      },
+      "ligand_library": "CNS_REPURPOSING_LIBRARY_V1",
+      "docking_tools": [
+        "gnina",
+        "diffdock",
+        "boltz2",
+        "openmm"
+      ],
+      "consensus_rule": "Gate 0 EF1% >= 3.0 -> Gate 1 GNINA+DiffDock (<4A) -> Gate 2 Boltz-2 (ipTM >= 0.70, strain < 5 kcal/mol, polar PLIF) -> Gate 3 10ns OpenMM MD (RMSD < 2.5A) + independent 2nd GPU verification."
+    }
+  ]
+}

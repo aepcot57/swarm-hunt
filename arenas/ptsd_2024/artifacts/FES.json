@@ -1,0 +1,89 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:31Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:FES",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "16e8a5568406733b5e093d9384fa6d17e633038832564af2035b2fc0e543cdff",
+    "committed_at_utc": "2026-12-09T01:33:31Z"
+  },
+  "reveal": {
+    "salt": "da6a43f6ce2925693c09a69572964e42",
+    "artifact_sha256": "0c5ddc96813b468dfbdb908d63d9132185bf8420c0ad8b303ad0fce61a20ef7e",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:FES",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "FES",
+      "approved_symbol": "FES",
+      "approved_name": "FES proto-oncogene, tyrosine kinase",
+      "matched_via_alias": null,
+      "locus": "76",
+      "band": "15q26.1",
+      "paper_score": 24,
+      "tier": 2,
+      "ensembl_id": "ENSG00000182511",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P07332"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "Med-Quality Pocket",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc med conf",
+          "GO CC med conf"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

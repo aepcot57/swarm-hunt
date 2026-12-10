@@ -1,0 +1,7 @@
+{
+  "algorithm": "Ed25519-RFC8032",
+  "owner_id": "swarm-hunt-house",
+  "agent_id": "swarm-hunt-house-v1",
+  "key_id": "fac71a31e36d3696",
+  "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648"
+}

@@ -1,0 +1,133 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:24Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:SERPING1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "a39917a3b6af3a80435913afa4dc17d051be3e227ed9c4e73087954e4308165e",
+    "committed_at_utc": "2026-12-09T01:33:24Z"
+  },
+  "reveal": {
+    "salt": "e8f1ae50a69776577c3bf4b04cd64ee5",
+    "artifact_sha256": "ac7d6cf564ace58bfb068c4c40d9f918e073b5f05e31de5552ea4d6a80ea4998",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:SERPING1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "SERPING1",
+      "approved_symbol": "SERPING1",
+      "approved_name": "serpin family G member 1",
+      "matched_via_alias": null,
+      "locus": "62",
+      "band": "11q12.1",
+      "paper_score": 24,
+      "tier": 2,
+      "ensembl_id": "ENSG00000149131",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P05155"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC high conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Half-life Data"
+        ],
+        "OC": [
+          "Approved Drug"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 1,
+        "unique_molecules": 1,
+        "unique_parent_molecules": 1,
+        "late_stage_molecules": 1,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL2108350",
+          "name": "CONESTAT ALFA",
+          "parent_chembl_id": "CHEMBL2108350",
+          "parent_name": "CONESTAT ALFA",
+          "drug_type": "Protein",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "EXOGENOUS PROTEIN",
+          "mechanism_of_action": "Plasma protease C1 inhibitor exogenous protein",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "EMA:https://www.ema.europa.eu/en/documents/product-information/ruconest-epar-product-information_en.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "B06AC04"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9807"
+          ],
+          "chembl_action_types": [
+            "EXOGENOUS PROTEIN"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

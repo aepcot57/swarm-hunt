@@ -1,0 +1,78 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:THSD7B",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "4a94330dfd06d18c2de3539aefe74457139d7ea73079491321211309bc58a977",
+    "committed_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "reveal": {
+    "salt": "5aaf2b164ec50af61be6aae1923cf78a",
+    "artifact_sha256": "97ed04cbe59a54d9c9af9d0d4ece33701e5612de00a079d40d34763c03ddb8be",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:THSD7B",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "THSD7B",
+      "approved_symbol": "THSD7B",
+      "approved_name": "thrombospondin type 1 domain containing 7B",
+      "matched_via_alias": null,
+      "locus": "12",
+      "band": "2q22.1",
+      "paper_score": 20,
+      "tier": 1,
+      "ensembl_id": "ENSG00000144229",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q9C0I4"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "UniProt SigP or TMHMM",
+          "GO CC med conf"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

@@ -1,0 +1,1479 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:27Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:PDE4B",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "f29fb835ddb49c5e47300415ed4c3cd98763b8d634c198644118f42f8a8f6b03",
+    "committed_at_utc": "2026-12-09T01:32:27Z"
+  },
+  "reveal": {
+    "salt": "66962e61388633355b19574588c28030",
+    "artifact_sha256": "703a5a99b3aa59db2f7ca6652ccbcfd390d448d13cb7e8878102c3a70174c5b7",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:PDE4B",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "PDE4B",
+      "approved_symbol": "PDE4B",
+      "approved_name": "phosphodiesterase 4B",
+      "matched_via_alias": null,
+      "locus": "3",
+      "band": "1p31.3",
+      "paper_score": 20,
+      "tier": 1,
+      "ensembl_id": "ENSG00000184588",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q07343"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Approved Drug",
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "High-Quality Pocket",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC med conf"
+        ],
+        "PR": [
+          "Literature",
+          "Database Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [
+        {
+          "id": "GSK-256066",
+          "is_high_quality": true,
+          "mechanism": [
+            "inhibitor"
+          ]
+        }
+      ],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 28,
+        "unique_molecules": 28,
+        "unique_parent_molecules": 25,
+        "late_stage_molecules": 19,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL1370561",
+          "name": "AMINOPHYLLINE",
+          "parent_chembl_id": "CHEMBL190",
+          "parent_name": "THEOPHYLLINE ANHYDROUS",
+          "drug_type": "Protein",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=25b2fdbe-2f18-4153-835a-7a67bff83ef8",
+            "Wikipedia:Theophylline#Mechanisms_of_action",
+            "PubMed:3588607",
+            "PubMed:12954362",
+            "PubMed:14992338"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "R03DA05",
+            "R03DA55"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1066",
+            "1135",
+            "1212"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1096",
+          "name": "AMLEXANOX",
+          "parent_chembl_id": "CHEMBL1096",
+          "parent_name": "AMLEXANOX",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ISBN:978-4-431-99361-2 PP. 188",
+            "PubMed:2433225",
+            "PubMed:22668622"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "A01AD07",
+            "R03DX01"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1060"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL514800",
+          "name": "APREMILAST",
+          "parent_chembl_id": "CHEMBL514800",
+          "parent_name": "APREMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=3acf6751-827d-11e2-9e96-0800200c9a66#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L04AA32"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "2264"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL511115",
+          "name": "CILOMILAST",
+          "parent_chembl_id": "CHEMBL511115",
+          "parent_name": "CILOMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:16842388",
+            "PubMed:9435206"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8015"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL484785",
+          "name": "CRISABOROLE",
+          "parent_chembl_id": "CHEMBL484785",
+          "parent_name": "CRISABOROLE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:26461821",
+            "PubMed:19303290"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "D11AH06"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5821"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3989968",
+          "name": "DIFAMILAST",
+          "parent_chembl_id": "CHEMBL3989968",
+          "parent_name": "DIFAMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:27189825",
+            "PubMed:30386231"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7867"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL932",
+          "name": "DIPYRIDAMOLE",
+          "parent_chembl_id": "CHEMBL932",
+          "parent_name": "DIPYRIDAMOLE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "3',5'-cyclic phosphodiesterase inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 23,
+          "binding_specificity_note": "Mapped via 23-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "UniProt:Q99808#section_comments",
+            "DailyMed:setid=ae7585ec-1280-40fe-b888-613b8a0e6ef6",
+            "Wikipedia:Dipyridamole#Mechanism_and_effects",
+            "PubMed:15672122"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "B01AC07"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "671",
+            "2260"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": 0.0,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL551978",
+          "name": "DROTAVERINE",
+          "parent_chembl_id": "CHEMBL551978",
+          "parent_name": "DROTAVERINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Other:https://www.ijrcog.org/index.php/ijrcog/article/view/1221",
+            "Patent:RU-2605826-C1",
+            "Patent:WO-2012159964-A1"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "A03AD02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7497"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1752",
+          "name": "DYPHYLLINE",
+          "parent_chembl_id": "CHEMBL1752",
+          "parent_name": "DYPHYLLINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:21683458",
+            "DailyMed:archiveid=55650"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "R03DA01",
+            "R03DA51"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1061",
+            "1382"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4594287",
+          "name": "ENSIFENTRINE",
+          "parent_chembl_id": "CHEMBL4594287",
+          "parent_name": "ENSIFENTRINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Other:https://erj.ersjournals.com/content/54/suppl_63/OA265"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9523",
+            "9528"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1493",
+          "name": "FLAVOXATE",
+          "parent_chembl_id": "CHEMBL1493",
+          "parent_name": "FLAVOXATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:167667",
+            "PubMed:6329116"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G04BD02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200875",
+          "name": "FLAVOXATE HYDROCHLORIDE",
+          "parent_chembl_id": "CHEMBL1493",
+          "parent_name": "FLAVOXATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:167667",
+            "PubMed:6329116"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1065",
+            "1227",
+            "1572"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL19449",
+          "name": "IBUDILAST",
+          "parent_chembl_id": "CHEMBL19449",
+          "parent_name": "IBUDILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:12172709",
+            "PubMed:16674936",
+            "PubMed:8035322"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "R03DC04"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7569",
+            "7572",
+            "7583",
+            "7584"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200434",
+          "name": "OXTRIPHYLLINE",
+          "parent_chembl_id": "CHEMBL190",
+          "parent_name": "THEOPHYLLINE ANHYDROUS",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=25b2fdbe-2f18-4153-835a-7a67bff83ef8",
+            "Wikipedia:Theophylline#Mechanisms_of_action",
+            "PubMed:3588607",
+            "PubMed:12954362",
+            "PubMed:14992338"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "R03DA02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "2388",
+            "2389",
+            "2390"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL628",
+          "name": "PENTOXIFYLLINE",
+          "parent_chembl_id": "CHEMBL628",
+          "parent_name": "PENTOXIFYLLINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "3',5'-cyclic phosphodiesterase inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 23,
+          "binding_specificity_note": "Mapped via 23-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:label/2012/018631s039lbl.pdf",
+            "PubMed:19997047",
+            "PubMed:11692087",
+            "PubMed:18568240",
+            "Wikipedia:Pentoxifylline"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "C04AD03"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1211",
+            "1571"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL193240",
+          "name": "ROFLUMILAST",
+          "parent_chembl_id": "CHEMBL193240",
+          "parent_name": "ROFLUMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:22735051",
+            "DailyMed:setid=95519b97-d0a6-4c9f-baf0-bc5da08296c7#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "D05AX06",
+            "R03DX07"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1062"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 2,
+          "europepmc_oa_sample": [
+            {
+              "pmid": "40561515",
+              "pmcid": "PMC12221291",
+              "title": "Gender-Based Susceptibility to Mental Health Issues in Adolescents During the COVID-19 Pandemic: Descriptive Study.",
+              "pub_year": "2025",
+              "journal": "Asian Pac Isl Nurs J",
+              "license": "cc by",
+              "license_verified_via": "ncbi_pmc_jats_xml"
+            },
+            {
+              "pmid": "40535373",
+              "pmcid": "PMC12173962",
+              "title": "Mental Health Consequences of the July Revolution in Bangladesh: A Study on Depression and Post-traumatic Stress Disorder Among Survivors of Violence and Persecution.",
+              "pub_year": "2025",
+              "journal": "Cureus",
+              "license": "cc by",
+              "license_verified_via": "ncbi_pmc_jats_xml"
+            }
+          ],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL332750",
+          "name": "TETOMILAST",
+          "parent_chembl_id": "CHEMBL332750",
+          "parent_name": "TETOMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:17241861",
+            "PubMed:23043390",
+            "PubMed:18618633"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8016"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1355736",
+          "name": "THEOPHYLLINE",
+          "parent_chembl_id": "CHEMBL190",
+          "parent_name": "THEOPHYLLINE ANHYDROUS",
+          "drug_type": "Protein",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=25b2fdbe-2f18-4153-835a-7a67bff83ef8",
+            "Wikipedia:Theophylline#Mechanisms_of_action",
+            "PubMed:3588607",
+            "PubMed:12954362",
+            "PubMed:14992338"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "R03DA04",
+            "R03DA54",
+            "R03DA74"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1063",
+            "1136",
+            "1216"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": -0.3,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3113974",
+          "name": "TRANIMILAST",
+          "parent_chembl_id": "CHEMBL3113974",
+          "parent_name": "TRANIMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:27373438",
+            "PubMed:32197620"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8008"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297460",
+          "name": "DOVRAMILAST",
+          "parent_chembl_id": "CHEMBL4297460",
+          "parent_name": "DOVRAMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:26981575",
+            "PubMed:31211164"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8007"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL570015",
+          "name": "GSK-256066",
+          "parent_chembl_id": "CHEMBL570015",
+          "parent_name": "GSK-256066",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:21205924",
+            "PubMed:21205923",
+            "PubMed:32226383"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8009"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297287",
+          "name": "HT-0712",
+          "parent_chembl_id": "CHEMBL4297287",
+          "parent_name": "HT-0712",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:30386231",
+            "PubMed:24964813"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8010"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3989967",
+          "name": "LOTAMILAST",
+          "parent_chembl_id": "CHEMBL3989967",
+          "parent_name": "LOTAMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Other:https://www.dermavant.com/licensing-of-rvt-501/",
+            "PubMed:29068253"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8011"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL485629",
+          "name": "MK-0873",
+          "parent_chembl_id": "CHEMBL485629",
+          "parent_name": "MK-0873",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ClinicalTrials:NCT00132730",
+            "PubMed:18321743",
+            "PubMed:18835163"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8012"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297520",
+          "name": "OGLEMILAST",
+          "parent_chembl_id": "CHEMBL4297520",
+          "parent_name": "OGLEMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:30386231"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8013"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297527",
+          "name": "REVAMILAST",
+          "parent_chembl_id": "CHEMBL4297527",
+          "parent_name": "REVAMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:30386231"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9425"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL63",
+          "name": "ROLIPRAM",
+          "parent_chembl_id": "CHEMBL63",
+          "parent_name": "ROLIPRAM",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:23028463"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9151"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 1,
+          "europepmc_oa_sample": [
+            {
+              "pmid": "40453656",
+              "pmcid": "PMC12122473",
+              "title": "The regulation and mechanism of the cAMP-PKA pathway on PTSD-like behaviors exacerbated by alcohol exposure.",
+              "pub_year": "2025",
+              "journal": "Front Pharmacol",
+              "license": "cc by",
+              "license_verified_via": "ncbi_pmc_jats_xml"
+            }
+          ],
+          "bbb_class": "BBB+",
+          "log_bb": 0.61,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL217899",
+          "name": "TOFIMILAST",
+          "parent_chembl_id": "CHEMBL217899",
+          "parent_name": "TOFIMILAST",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Phosphodiesterase 4 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct PDE4B subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:32226383",
+            "PubMed:17228876"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8014"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

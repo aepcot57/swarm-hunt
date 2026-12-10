@@ -1,0 +1,138 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:23Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:TNKS",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "f067c63fb985e70ce56b59a6a0ac9a05e7b4e58d2060e54c031df5ae0278ac41",
+    "committed_at_utc": "2026-12-09T01:33:23Z"
+  },
+  "reveal": {
+    "salt": "e05e8c33150f594ed9f62f8b3d62a985",
+    "artifact_sha256": "cec9bcc3014b6df44f7aa6f78841e6dfb2e6eb3a668fd71577cd24cd2c807776",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:TNKS",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "TNKS",
+      "approved_symbol": "TNKS",
+      "approved_name": "tankyrase",
+      "matched_via_alias": null,
+      "locus": "50",
+      "band": "8p23.1",
+      "paper_score": 21,
+      "tier": 1,
+      "ensembl_id": "ENSG00000173273",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "O95271"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Advanced Clinical",
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc high conf"
+        ],
+        "PR": [
+          "UniProt Ubiquitination",
+          "Database Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 1,
+        "unique_molecules": 1,
+        "unique_parent_molecules": 1,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL3644587",
+          "name": "2X-121",
+          "parent_chembl_id": "CHEMBL3644587",
+          "parent_name": "2X-121",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Tankyrase 1/2 inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct TNKS subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:26513298",
+            "PubMed:32523090"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7823",
+            "7829",
+            "7830"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

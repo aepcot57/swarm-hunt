@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.0",
+  "arena_id": "ptsd_2024",
+  "updated_at_utc": "2026-12-10T02:49:16Z",
+  "anti_gaming_controls": [
+    "pre_registered_prediction_universe",
+    "per_class_base_rate_brier_skill_score",
+    "no_selective_resolution",
+    "pre_committed_resolution_source_and_adjudication"
+  ],
+  "universes": [
+    {
+      "arena_id": "ptsd_2024",
+      "universe_id": "ptsd_2024_prospective_trials_v1",
+      "prediction_class": "CLINICAL_TRIAL_FORECAST",
+      "title": "Prospective Phase 2/3 PTSD Interventional Drug Trial Forecasts (2027-2028 Readouts)",
+      "description": "Strictly prospective forecasts on ongoing/not-yet-recruiting Phase 2/3 PTSD drug trials on ClinicalTrials.gov with primary completion dates >= 2027-03 (outcomes do not yet exist).",
+      "base_rate_ref": 0.3,
+      "base_rate_rationale": "Historical Phase 2/3 CNS/psychiatric randomized trial primary-endpoint success base rate (~30%)",
+      "expected_prediction_ids": [
+        "pred_trial_nct06117306_mdma_mpe",
+        "pred_trial_nct06333990_quetiapine",
+        "pred_trial_nct06943404_bxcl501",
+        "pred_trial_nct07927192_meopa"
+      ],
+      "resolution_source": "ClinicalTrials.gov API v2 posted results section + peer-reviewed primary outcome publication",
+      "adjudication_rule": "TRUE iff primary outcome achieves statistical significance (two-sided p < 0.05 on pre-registered primary endpoint favoring active drug over control); FALSE if primary endpoint is null/negative or trial terminates for futility/safety; UNRESOLVED if terminated solely for non-scientific administrative/funding reasons without readout.",
+      "data_cutoff_utc": "2026-12-09T22:35:00Z",
+      "feature_model_cutoff_utc": "2026-12-09T22:35:00Z",
+      "leakage_policy": "PROSPECTIVE_ONLY (outcomes strictly postdate registration; primary completion >= 2027-03)",
+      "registered_at_utc": "2026-12-09T22:33:56Z",
+      "universe_sha256": "25c32ade9f3599a26a861418bddf4e10b8b44b6eda7768f74b6fb2be8eaaf38e",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-universe:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "340f3dec07b64252ae955c2225242b197cc8353dc41f367c0ed412bb11d3e5a3e2f5a6a0e47fc9eb9788b11e074dc44dfdf290f879d080f9fbc0de8881c44c02"
+      }
+    },
+    {
+      "arena_id": "ptsd_2024",
+      "universe_id": "ptsd_2024_flagship_enrichment_v1",
+      "prediction_class": "STRUCTURAL_ENRICHMENT",
+      "title": "Prospective Decoy-Controlled Docking & Boltz-2 Negative-Control Gate on Bake-Off Top 3 (SNRK, SRPK2, GRM8)",
+      "description": "Pre-registered forecasts for Charter v3.1 Section 4 structural enrichment gate (ROC-AUC >= 0.75 AND [EF1% >= 5.0 OR EF10% >= 3.0] over DUD-E/DEKOIS property-matched decoys + Boltz-2 separation above >=5 negative controls) on our un-locked Bake-Off Top 3 winners.",
+      "base_rate_ref": 0.5,
+      "base_rate_rationale": "Binary structural decoy-enrichment gate pass/fail base rate across CNS kinase & GPCR pockets (50%)",
+      "expected_prediction_ids": [
+        "pred_enrich_grm8_9mb9",
+        "pred_enrich_snrk_5yks",
+        "pred_enrich_srpk2_7zkx"
+      ],
+      "resolution_source": "Reproducible GPU benchmark output JSON sealed in arenas/ptsd_2024/ with SHA-256 audit entry",
+      "adjudication_rule": "TRUE iff known actives clear ROC-AUC >= 0.75 AND (EF1% >= 5.0 OR EF10% >= 3.0) over property-matched decoys under GNINA + orthogonal Vina/smina scoring AND top actives exceed max(5 negative-control Boltz-2 ipTM); FALSE if either gate fails; UNRESOLVED only if <3 curated actives exist (triggers ligand-less fallback).",
+      "data_cutoff_utc": "2026-12-09T22:35:00Z",
+      "feature_model_cutoff_utc": "2026-12-09T22:35:00Z",
+      "leakage_policy": "PROSPECTIVE_ONLY (decoy enrichment & Boltz-2 negative-control runs have not been executed yet)",
+      "registered_at_utc": "2026-12-09T22:33:57Z",
+      "universe_sha256": "cef27f9e9770f5da20b8ac25970e25ee86384e5234a8bd49da0bea856f5ad12e",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-universe:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "adedb168dee20de1674a506ec320571554cb5a995441f4e76ade6958f9dba910f3a035739e161abdb422d23b9cdbcbd9c22fcafa213310ebe7aa4ba144650a00"
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "prediction_id": "pred_trial_nct06943404_bxcl501",
+      "universe_id": "ptsd_2024_prospective_trials_v1",
+      "prediction_class": "CLINICAL_TRIAL_FORECAST",
+      "claim": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_trial_nct06943404_bxcl501",
+        "universe_id": "ptsd_2024_prospective_trials_v1",
+        "prediction_class": "CLINICAL_TRIAL_FORECAST",
+        "entity_id": "NCT06943404",
+        "claim_text": "BXCL501 (sublingual dexmedetomidine HCl, alpha-2A agonist) meets primary endpoint vs placebo (Change in ASD Score; n=100, est. primary completion 2027-09-29).",
+        "probability": 0.42,
+        "falsification_criteria": "Falsified if BXCL501 fails to separate from placebo on Change in ASD Score at two-sided p < 0.05 or terminates for futility/sedation.",
+        "resolution_source": "ClinicalTrials.gov API v2 study NCT06943404 posted primary outcome results",
+        "adjudication_rule": "TRUE iff posted primary outcome favors active arm at two-sided p < 0.05; FALSE if null/negative/futility; UNRESOLVED if administrative termination without data.",
+        "maturity_status": "COMPUTATIONAL_HYPOTHESIS",
+        "provenance_tags": [
+          "ADRENERGIC_MODULATION",
+          "CLINICALTRIALS_V2_PROSPECTIVE",
+          "PLACEBO_CONTROLLED_PHASE2"
+        ],
+        "redteam_gate": {
+          "p_min": 0.32,
+          "p_max": 0.52,
+          "spread": 0.2,
+          "blocking_objection": false,
+          "threshold_provisional": 0.2,
+          "decision": "PROCEED_WITH_UNCERTAINTY_FLAG"
+        },
+        "owner_id": "swarm-hunt-house",
+        "agent_id": "swarm-hunt-house-v1",
+        "model_family": "antigravity_gemini_charter_v3_1",
+        "metadata": {
+          "drug": "BXCL501 (dexmedetomidine HCl)",
+          "phase": "PHASE2",
+          "enrollment": 100,
+          "primary_completion": "2027-09-29"
+        },
+        "registered_at_utc": "2026-12-09T22:33:56Z"
+      },
+      "claim_sha256": "0a354933de86d28203c9646fa999cca93acc7fefe0565defb9d86ff249e74960",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-claim:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "3d5b3b68cb3c9815b9b7636598251ca661d4aed513bbef93aa941216b3d475e7ad8c98b91dbf1df88a49219591e75258154ce8057ce895a6144b967b9fa1b503"
+      },
+      "status": "OPEN",
+      "resolution": null
+    },
+    {
+      "prediction_id": "pred_trial_nct07927192_meopa",
+      "universe_id": "ptsd_2024_prospective_trials_v1",
+      "prediction_class": "CLINICAL_TRIAL_FORECAST",
+      "claim": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_trial_nct07927192_meopa",
+        "universe_id": "ptsd_2024_prospective_trials_v1",
+        "prediction_class": "CLINICAL_TRIAL_FORECAST",
+        "entity_id": "NCT07927192",
+        "claim_text": "MEOPA (medical nitrous oxide/oxygen premix, NMDA antagonist) + personalized traumatic script exposure meets primary CAPS-5 endpoint (Phase 3, n=96, est. 2027-09).",
+        "probability": 0.35,
+        "falsification_criteria": "Falsified if MEOPA + exposure fails to meet pre-registered CAPS-5 primary endpoint at p < 0.05 vs comparator.",
+        "resolution_source": "ClinicalTrials.gov API v2 study NCT07927192 posted primary outcome results",
+        "adjudication_rule": "TRUE iff posted primary outcome favors active arm at two-sided p < 0.05; FALSE if null/negative/futility; UNRESOLVED if administrative termination without data.",
+        "maturity_status": "COMPUTATIONAL_HYPOTHESIS",
+        "provenance_tags": [
+          "CLINICALTRIALS_V2_PROSPECTIVE",
+          "GLUTAMATE_NMDA_MODULATION",
+          "PHASE3_INTERVENTIONAL"
+        ],
+        "redteam_gate": {
+          "p_min": 0.25,
+          "p_max": 0.45,
+          "spread": 0.2,
+          "blocking_objection": false,
+          "threshold_provisional": 0.2,
+          "decision": "PROCEED_WITH_UNCERTAINTY_FLAG"
+        },
+        "owner_id": "swarm-hunt-house",
+        "agent_id": "swarm-hunt-house-v1",
+        "model_family": "antigravity_gemini_charter_v3_1",
+        "metadata": {
+          "drug": "MEOPA (Nitrous Oxide/Oxygen Premix)",
+          "phase": "PHASE3",
+          "enrollment": 96,
+          "primary_completion": "2027-09"
+        },
+        "registered_at_utc": "2026-12-09T22:33:57Z"
+      },
+      "claim_sha256": "c90552e8fed8ddabfac8705c4b2e106c1feb413775e69a0355a1c61878a5b438",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-claim:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "c9d3a353bec1e054363a18fbf837bbf5c1659219b13b15c480f82045df764a57b631c173389ca721dfab5f59855b417a2cc6db65961f790084098d39b29beb04"
+      },
+      "status": "OPEN",
+      "resolution": null
+    },
+    {
+      "prediction_id": "pred_trial_nct06117306_mdma_mpe",
+      "universe_id": "ptsd_2024_prospective_trials_v1",
+      "prediction_class": "CLINICAL_TRIAL_FORECAST",
+      "claim": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_trial_nct06117306_mdma_mpe",
+        "universe_id": "ptsd_2024_prospective_trials_v1",
+        "prediction_class": "CLINICAL_TRIAL_FORECAST",
+        "entity_id": "NCT06117306",
+        "claim_text": "MDMA-assisted Massed Prolonged Exposure meets primary clinician-rated PTSD symptom endpoint (Phase 3, n=20, est. 2027-03).",
+        "probability": 0.58,
+        "falsification_criteria": "Falsified if primary clinician-rated PTSD symptom endpoint fails pre-registered efficacy threshold; note elevated red-team spread (>0.20) reflecting n=20 sample size and functional unblinding risk.",
+        "resolution_source": "ClinicalTrials.gov API v2 study NCT06117306 posted primary outcome results",
+        "adjudication_rule": "TRUE iff posted primary outcome favors active arm at two-sided p < 0.05; FALSE if null/negative/futility; UNRESOLVED if administrative termination without data.",
+        "maturity_status": "COMPUTATIONAL_HYPOTHESIS",
+        "provenance_tags": [
+          "CLINICALTRIALS_V2_PROSPECTIVE",
+          "EXPOSURE_AUGMENTATION",
+          "FUNCTIONAL_UNBLINDING_RISK"
+        ],
+        "redteam_gate": {
+          "p_min": 0.45,
+          "p_max": 0.68,
+          "spread": 0.23,
+          "blocking_objection": false,
+          "threshold_provisional": 0.2,
+          "decision": "HALT_PENDING_DISCRIMINATING_TEST"
+        },
+        "owner_id": "swarm-hunt-house",
+        "agent_id": "swarm-hunt-house-v1",
+        "model_family": "antigravity_gemini_charter_v3_1",
+        "metadata": {
+          "drug": "3,4-Methylenedioxymethamphetamine",
+          "phase": "PHASE3",
+          "enrollment": 20,
+          "primary_completion": "2027-03"
+        },
+        "registered_at_utc": "2026-12-09T22:33:57Z"
+      },
+      "claim_sha256": "562d7a4c3ea37aad88c3091a9a0191e7d3499f872da6bff4660d451c16e4f596",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-claim:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "d4cfba8d5475e5c8f4d32858e7081c0bbcc21e5ed4549dff5ec5e32e6a0c3e1f7704f9f720727e312c110fec8c76d629ab133708402a7ef55df486589801e604"
+      },
+      "status": "OPEN",
+      "resolution": null
+    },
+    {
+      "prediction_id": "pred_trial_nct06333990_quetiapine",
+      "universe_id": "ptsd_2024_prospective_trials_v1",
+      "prediction_class": "CLINICAL_TRIAL_FORECAST",
+      "claim": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_trial_nct06333990_quetiapine",
+        "universe_id": "ptsd_2024_prospective_trials_v1",
+        "prediction_class": "CLINICAL_TRIAL_FORECAST",
+        "entity_id": "NCT06333990",
+        "claim_text": "Quetiapine fumarate meets primary Neurobehavioral Symptom Inventory endpoint vs TAU after mTBI/PTSD (Phase 3, n=146, est. 2028-06).",
+        "probability": 0.28,
+        "falsification_criteria": "Falsified if Quetiapine fails to outperform TAU on Neurobehavioral Symptom Inventory at p < 0.05 or shows excessive dropout/metabolic-sedation attrition.",
+        "resolution_source": "ClinicalTrials.gov API v2 study NCT06333990 posted primary outcome results",
+        "adjudication_rule": "TRUE iff posted primary outcome favors active arm at two-sided p < 0.05; FALSE if null/negative/futility; UNRESOLVED if administrative termination without data.",
+        "maturity_status": "COMPUTATIONAL_HYPOTHESIS",
+        "provenance_tags": [
+          "ATYPICAL_ANTIPSYCHOTIC_REPURPOSING",
+          "CLINICALTRIALS_V2_PROSPECTIVE",
+          "PHASE3_RCT"
+        ],
+        "redteam_gate": {
+          "p_min": 0.2,
+          "p_max": 0.38,
+          "spread": 0.18,
+          "blocking_objection": false,
+          "threshold_provisional": 0.2,
+          "decision": "PROCEED_WITH_UNCERTAINTY_FLAG"
+        },
+        "owner_id": "swarm-hunt-house",
+        "agent_id": "swarm-hunt-house-v1",
+        "model_family": "antigravity_gemini_charter_v3_1",
+        "metadata": {
+          "drug": "Quetiapine Fumarate",
+          "phase": "PHASE3",
+          "enrollment": 146,
+          "primary_completion": "2028-06"
+        },
+        "registered_at_utc": "2026-12-09T22:33:57Z"
+      },
+      "claim_sha256": "ce6c05fe39f4b62cad7101a767abce59ca5a6c23f5a21ebd2d2c9073a5fa4d8f",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-claim:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "5eb68c610694353d434acd99aac2fdb56d4a4c13e34c6ba14da646ecc8ab5d8dddc24bd00f6187beee8c111d0f73022ea7f5c55adcecc93eaf3be38d77598d01"
+      },
+      "status": "OPEN",
+      "resolution": null
+    },
+    {
+      "prediction_id": "pred_enrich_snrk_5yks",
+      "universe_id": "ptsd_2024_flagship_enrichment_v1",
+      "prediction_class": "STRUCTURAL_ENRICHMENT",
+      "claim": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_enrich_snrk_5yks",
+        "universe_id": "ptsd_2024_flagship_enrichment_v1",
+        "prediction_class": "STRUCTURAL_ENRICHMENT",
+        "entity_id": "SNRK:5YKS",
+        "claim_text": "#1 Bake-Off winner SNRK (PDB 5YKS, Tier-1, LAVA PTSD-specific, 14.6 TPM) passes decoy enrichment + Boltz-2 negative-control separation.",
+        "probability": 0.65,
+        "falsification_criteria": "Falsified if 5YKS fails ROC-AUC >= 0.75 or EF threshold on property-matched decoys or Boltz-2 negative controls.",
+        "resolution_source": "Sealed GPU decoy-enrichment & Boltz-2 negative-control benchmark for SNRK:5YKS",
+        "adjudication_rule": "TRUE iff ROC-AUC >= 0.75 AND (EF1% >= 5.0 OR EF10% >= 3.0) AND actives beat max(5 negative-control Boltz-2 ipTM); FALSE otherwise.",
+        "maturity_status": "COMPUTATIONAL_HYPOTHESIS",
+        "provenance_tags": [
+          "BAKEOFF_RANK_1",
+          "GWAS_LOCUS",
+          "LAVA_PTSD_SPECIFIC",
+          "PDB_5YKS"
+        ],
+        "redteam_gate": {
+          "p_min": 0.55,
+          "p_max": 0.75,
+          "spread": 0.2,
+          "blocking_objection": false,
+          "threshold_provisional": 0.2,
+          "decision": "PROCEED_WITH_UNCERTAINTY_FLAG"
+        },
+        "owner_id": "swarm-hunt-house",
+        "agent_id": "swarm-hunt-house-v1",
+        "model_family": "antigravity_gemini_charter_v3_1",
+        "metadata": {
+          "gene": "SNRK",
+          "pdb_id": "5YKS",
+          "bakeoff_rank": 1,
+          "bakeoff_score": 75
+        },
+        "registered_at_utc": "2026-12-09T22:33:57Z"
+      },
+      "claim_sha256": "0e0199220be69df34b100aa55de5958f226fd0f225c9b60e9fb5dac526d713d5",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-claim:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "dab8e3d74eaca41550370c05a841d2b730280d67c283d018630db4fdf8a4125ec8a781e77782e53131ea05f199e84e352fa65bdd8a957e447b7c0dd3b905c40e"
+      },
+      "status": "RESOLVED_FALSE",
+      "resolution": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_enrich_snrk_5yks",
+        "claim_sha256": "0e0199220be69df34b100aa55de5958f226fd0f225c9b60e9fb5dac526d713d5",
+        "status": "RESOLVED_FALSE",
+        "outcome": 0,
+        "brier_score": 0.4225,
+        "adjudicator": "deterministic_charter_v3_1_gpu_verifier",
+        "evidence_ref": "arenas/ptsd_2024/flagship_enrichment_gpu_results.json#sha256:f850b97dc6bd76a4b4600aa09a52b9bc7eeee9b0f2b24233affc915f78d3ece3",
+        "notes": "RunPod NVIDIA A40 dual-engine docking + Boltz-2 ColabFold MSA negative-control gate (SNRK PDB 5YKS): GNINA CNN AUC=0.6711 EF1=0.0x EF10=1.917x (pass=False); Vina ortho AUC=0.9211 EF1=5.75x EF10=3.833x (pass=True); Spearman rho=0.417; Boltz-2 max_act_ipTM=0.9905 vs max_neg_ipTM=0.9687, max_act_aff_prob=0.6756 vs max_neg_aff_prob=0.1869 (pass=True). Strict adjudication=RESOLVED_FALSE.",
+        "unresolved_reason": "",
+        "resolved_at_utc": "2026-12-10T02:49:15Z",
+        "signature": {
+          "algorithm": "Ed25519-RFC8032-JCS",
+          "domain": "swarm-hunt:prediction-resolution:v1",
+          "key_id": "fac71a31e36d3696",
+          "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+          "signature_hex": "ed9d14249d61163c812659938722e556f68c61b0053b0c5fc917c7356173c108872edd3d2fda4a5503c83091dbaa7e2a13c3d513996eb916b16985ae06e85907"
+        }
+      }
+    },
+    {
+      "prediction_id": "pred_enrich_srpk2_7zkx",
+      "universe_id": "ptsd_2024_flagship_enrichment_v1",
+      "prediction_class": "STRUCTURAL_ENRICHMENT",
+      "claim": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_enrich_srpk2_7zkx",
+        "universe_id": "ptsd_2024_flagship_enrichment_v1",
+        "prediction_class": "STRUCTURAL_ENRICHMENT",
+        "entity_id": "SRPK2:7ZKX",
+        "claim_text": "#2 Bake-Off winner SRPK2 (PDB 7ZKX, Tier-2, LAVA PTSD-specific, 50.6 TPM, holo kinase pocket) passes decoy enrichment + Boltz-2 negative-control separation.",
+        "probability": 0.78,
+        "falsification_criteria": "Falsified if 7ZKX fails ROC-AUC >= 0.75 or EF threshold on known SRPK2 inhibitors vs property-matched decoys or Boltz-2 negative controls.",
+        "resolution_source": "Sealed GPU decoy-enrichment & Boltz-2 negative-control benchmark for SRPK2:7ZKX",
+        "adjudication_rule": "TRUE iff ROC-AUC >= 0.75 AND (EF1% >= 5.0 OR EF10% >= 3.0) AND actives beat max(5 negative-control Boltz-2 ipTM); FALSE otherwise.",
+        "maturity_status": "COMPUTATIONAL_HYPOTHESIS",
+        "provenance_tags": [
+          "BAKEOFF_RANK_2",
+          "GWAS_LOCUS",
+          "LAVA_PTSD_SPECIFIC",
+          "PDB_7ZKX"
+        ],
+        "redteam_gate": {
+          "p_min": 0.7,
+          "p_max": 0.86,
+          "spread": 0.16,
+          "blocking_objection": false,
+          "threshold_provisional": 0.2,
+          "decision": "PROCEED_WITH_UNCERTAINTY_FLAG"
+        },
+        "owner_id": "swarm-hunt-house",
+        "agent_id": "swarm-hunt-house-v1",
+        "model_family": "antigravity_gemini_charter_v3_1",
+        "metadata": {
+          "gene": "SRPK2",
+          "pdb_id": "7ZKX",
+          "bakeoff_rank": 2,
+          "bakeoff_score": 74
+        },
+        "registered_at_utc": "2026-12-09T22:33:57Z"
+      },
+      "claim_sha256": "e12334812ff8b47a5c48687d8b7b34bcc096da6ed8afa5a108f3c3ad74ec9c8b",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-claim:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "ec85d100835fe62f9696ddf3cffebd1c1cdde596071b946dd2d9a1235d01caa178491eac17c12bb14572e273bfddbb11469ee1bef69aca580f024295c4910509"
+      },
+      "status": "RESOLVED_FALSE",
+      "resolution": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_enrich_srpk2_7zkx",
+        "claim_sha256": "e12334812ff8b47a5c48687d8b7b34bcc096da6ed8afa5a108f3c3ad74ec9c8b",
+        "status": "RESOLVED_FALSE",
+        "outcome": 0,
+        "brier_score": 0.6084,
+        "adjudicator": "deterministic_charter_v3_1_gpu_verifier",
+        "evidence_ref": "arenas/ptsd_2024/flagship_enrichment_gpu_results.json#sha256:f850b97dc6bd76a4b4600aa09a52b9bc7eeee9b0f2b24233affc915f78d3ece3",
+        "notes": "RunPod NVIDIA A40 dual-engine docking + Boltz-2 ColabFold MSA negative-control gate (SRPK2 PDB 7ZKX): GNINA CNN AUC=0.8342 EF1=4.417x EF10=5.621x (pass=True); Vina ortho AUC=0.7305 EF1=8.833x EF10=3.212x (pass=False); Spearman rho=0.4183; Boltz-2 max_act_ipTM=0.9883 vs max_neg_ipTM=0.9521, max_act_aff_prob=0.7763 vs max_neg_aff_prob=0.1743 (pass=True). Strict adjudication=RESOLVED_FALSE.",
+        "unresolved_reason": "",
+        "resolved_at_utc": "2026-12-10T02:49:16Z",
+        "signature": {
+          "algorithm": "Ed25519-RFC8032-JCS",
+          "domain": "swarm-hunt:prediction-resolution:v1",
+          "key_id": "fac71a31e36d3696",
+          "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+          "signature_hex": "7baa8afbd91b030feeb753eb379fca3cbbb3af5b6c5558b9a5558cceaad512b5a60d7a0fc862e34a7c6bbd9f38c038a8aaa2e62f3c7da51054a3e1be886d330f"
+        }
+      }
+    },
+    {
+      "prediction_id": "pred_enrich_grm8_9mb9",
+      "universe_id": "ptsd_2024_flagship_enrichment_v1",
+      "prediction_class": "STRUCTURAL_ENRICHMENT",
+      "claim": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_enrich_grm8_9mb9",
+        "universe_id": "ptsd_2024_flagship_enrichment_v1",
+        "prediction_class": "STRUCTURAL_ENRICHMENT",
+        "entity_id": "GRM8:9MB9",
+        "claim_text": "#3 Bake-Off winner GRM8 (PDB 9MB9, Tier-1, LAVA PTSD+MDD shared, 2.1 TPM, 7TM allosteric pocket) passes decoy enrichment + Boltz-2 negative-control separation.",
+        "probability": 0.62,
+        "falsification_criteria": "Falsified if 9MB9 7TM pocket fails ROC-AUC >= 0.75 or EF threshold or Boltz-2 negative-control separation; note red-team spread >0.20 reflecting 7TM allosteric docking variance.",
+        "resolution_source": "Sealed GPU decoy-enrichment & Boltz-2 negative-control benchmark for GRM8:9MB9",
+        "adjudication_rule": "TRUE iff ROC-AUC >= 0.75 AND (EF1% >= 5.0 OR EF10% >= 3.0) AND actives beat max(5 negative-control Boltz-2 ipTM); FALSE otherwise.",
+        "maturity_status": "COMPUTATIONAL_HYPOTHESIS",
+        "provenance_tags": [
+          "BAKEOFF_RANK_3",
+          "GWAS_LOCUS",
+          "LAVA_PTSD_MDD_SHARED",
+          "PDB_9MB9"
+        ],
+        "redteam_gate": {
+          "p_min": 0.5,
+          "p_max": 0.72,
+          "spread": 0.22,
+          "blocking_objection": false,
+          "threshold_provisional": 0.2,
+          "decision": "HALT_PENDING_DISCRIMINATING_TEST"
+        },
+        "owner_id": "swarm-hunt-house",
+        "agent_id": "swarm-hunt-house-v1",
+        "model_family": "antigravity_gemini_charter_v3_1",
+        "metadata": {
+          "gene": "GRM8",
+          "pdb_id": "9MB9",
+          "bakeoff_rank": 3,
+          "bakeoff_score": 69
+        },
+        "registered_at_utc": "2026-12-09T22:33:57Z"
+      },
+      "claim_sha256": "fba9b6aa23ef8511cc71836c30c2369f2ab4d6d14c80aa425c06f5105b578704",
+      "signature": {
+        "algorithm": "Ed25519-RFC8032-JCS",
+        "domain": "swarm-hunt:prediction-claim:v1",
+        "key_id": "fac71a31e36d3696",
+        "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+        "signature_hex": "c4c59c1d73e367c8595e72e1dd997768eb851ab29bf07462d554bba50c7e707181195f992bc8587262a58e2199d6adf12cad409bad4998f5876f282751f9410a"
+      },
+      "status": "RESOLVED_FALSE",
+      "resolution": {
+        "arena_id": "ptsd_2024",
+        "prediction_id": "pred_enrich_grm8_9mb9",
+        "claim_sha256": "fba9b6aa23ef8511cc71836c30c2369f2ab4d6d14c80aa425c06f5105b578704",
+        "status": "RESOLVED_FALSE",
+        "outcome": 0,
+        "brier_score": 0.3844,
+        "adjudicator": "deterministic_charter_v3_1_gpu_verifier",
+        "evidence_ref": "arenas/ptsd_2024/flagship_enrichment_gpu_results.json#sha256:f850b97dc6bd76a4b4600aa09a52b9bc7eeee9b0f2b24233affc915f78d3ece3",
+        "notes": "RunPod NVIDIA A40 dual-engine docking + Boltz-2 ColabFold MSA negative-control gate (GRM8 PDB 9MB9): GNINA CNN AUC=0.6385 EF1=0.0x EF10=2.85x (pass=False); Vina ortho AUC=0.4462 EF1=0.0x EF10=0.95x (pass=False); Spearman rho=-0.0701; Boltz-2 max_act_ipTM=0.8897 vs max_neg_ipTM=0.8981, max_act_aff_prob=0.8092 vs max_neg_aff_prob=0.6619 (pass=False). Strict adjudication=RESOLVED_FALSE.",
+        "unresolved_reason": "",
+        "resolved_at_utc": "2026-12-10T02:49:16Z",
+        "signature": {
+          "algorithm": "Ed25519-RFC8032-JCS",
+          "domain": "swarm-hunt:prediction-resolution:v1",
+          "key_id": "fac71a31e36d3696",
+          "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+          "signature_hex": "e722e54b054e00aa0dca6f7ad1bf6eb3c7d3c8e49a5b26700996ccd050be2506730f130cd0fca0a35ea351c4c66186ea885d62cc33af12c141cd8b59f6e6f007"
+        }
+      }
+    }
+  ]
+}

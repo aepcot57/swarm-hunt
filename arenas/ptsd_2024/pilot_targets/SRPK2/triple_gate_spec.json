@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-09T23:10:22Z",
+  "gene": "SRPK2",
+  "uniprot": "P78362",
+  "bakeoff_rank": 2,
+  "bakeoff_score_100": 74,
+  "lava_specificity": "PTSD_SPECIFIC",
+  "max_ptsd_brain_tpm": 50.571,
+  "alphagenome_guardrail_3_gate": "MANDATORY CAUSAL-ATTRIBUTION GATE: All 6 fine-mapped ST12 SNPs at 7q22.3 lie 138.5-172.4 kb from SRPK2 (36.3-70.2 kb from KMT2E), and AlphaGenome brain tracks attribute to KMT2E. Clear coloc PP4 or SMR-HEIDI resolving SRPK2 vs KMT2E before any wet-lab chemistry commitment.",
+  "target_family": "Serine/Arginine-rich Protein Kinase 2 (CMGC kinase)",
+  "pocket_strategy": "Holo ATP-binding kinase cleft from 2.06 A X-ray structure PDB 7ZKX (co-crystallized inhibitor IXQ at center (-24.43, 38.32, -13.18)); backup holo structures 2X7G (PVB) and 5MYV (W4A). Counter-screen CNS paralogs SRPK1 and SRPK3.",
+  "structures": {
+    "primary_pdb_id": "7ZKX",
+    "resolution_angstrom": 2.06,
+    "co_crystal_ligand_comp_id": "IXQ",
+    "pocket_center_angstrom": [
+      -24.43,
+      38.32,
+      -13.18
+    ],
+    "pocket_box_angstrom": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "backup_holo_pdbs": [
+      "2X7G",
+      "5MYV"
+    ]
+  },
+  "positive_control": {
+    "name": "IXQ (7ZKX co-crystallized selective SRPK2 inhibitor / CHEMBL5085558)",
+    "chembl_id": "CHEMBL5085558",
+    "ic50_nM": 80.0,
+    "smiles": "CN(c1c(cccn1)CNc2ccnc(n2)c3[nH]c4cc(c(cc4n3)F)Cl)S(=O)(=O)C"
+  },
+  "cns_paralog_counter_screen": [
+    "SRPK1",
+    "SRPK3"
+  ],
+  "boltz2_control_yaml": "SRPK2_boltz2_control.yaml",
+  "label": "research synthesis, not medical advice"
+}

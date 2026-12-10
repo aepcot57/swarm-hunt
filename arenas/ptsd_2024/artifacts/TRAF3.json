@@ -1,0 +1,78 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:30Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:TRAF3",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "d305e6bf6a391c8e347b5acc5becc8e5c853c7c84997873a69ea01c16d77036c",
+    "committed_at_utc": "2026-12-09T01:33:30Z"
+  },
+  "reveal": {
+    "salt": "5769edc81be2a7cd65fad0115c3997dd",
+    "artifact_sha256": "ce7fd69015cf8ab14c18adca8c4a56ab95ead3462737f0ebd5e6a6b117efd48f",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:TRAF3",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "TRAF3",
+      "approved_symbol": "TRAF3",
+      "approved_name": "TNF receptor associated factor 3",
+      "matched_via_alias": null,
+      "locus": "74",
+      "band": "14q32.32",
+      "paper_score": 27,
+      "tier": 1,
+      "ensembl_id": "ENSG00000131323",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q13114"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "PR": [
+          "UniProt Ubiquitination",
+          "Database Ubiquitination"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "checkpoint": {
+    "arena_id": "ptsd_2024",
+    "entries": 149,
+    "head_seq": 148,
+    "head_entry_sha256": "730038981e71eb6017b08d2d38ddf6fb920ca0f86fad84d6d3572461c5a6452b",
+    "signed_at_utc": "2026-12-10T02:50:44Z"
+  },
+  "signature": {
+    "algorithm": "Ed25519-RFC8032-JCS",
+    "domain": "swarm-hunt:ledger-head:v1",
+    "key_id": "fac71a31e36d3696",
+    "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+    "signature_hex": "869dc7474ab116ba609a6fe84f6dc3213c1574691ed2088145e3cf1167f51676d69c90bf5d32bd5fdca572c94cbd905b57fc3711764430375bc02fca8de48e09"
+  },
+  "anchor_note": "Ed25519 signature binds this ledger head to the signer's public key. External public timestamping / transparency-log anchoring remains an orthogonal deployment step."
+}

@@ -1,0 +1,624 @@
+{
+  "schema_version": "1.0",
+  "universe_id": "ptsd_2024_flagship_enrichment_v1",
+  "manifest_sha256": "1972e06af4d4b0ab315bce19844f7d5c5b97f4f1881db6b659f3b018eebb9958",
+  "completed_at_utc": "2026-12-10T01:39:58Z",
+  "total_elapsed_sec": 3736.6,
+  "gpu_info": "NVIDIA A40, 46068 MiB, 595.112.07",
+  "gnina_version": "v1.3.3",
+  "gnina_sha256_verified": "3340c1f49cd3c7c84d8699182a1c6af13c7fa2a22448d1204640446106f72172",
+  "docking": {
+    "SNRK": {
+      "pdb_id": "5YKS",
+      "chain_id": "A",
+      "receptor_atoms": 2345,
+      "ligands_total": 24,
+      "ligands_prepared": 23,
+      "elapsed_cnn_sec": 116.5,
+      "elapsed_vina_ortho_sec": 92.8,
+      "gnina_cnn_affinity": {
+        "n_scored": 23,
+        "n_actives_scored": 4,
+        "roc_auc": 0.6711,
+        "ef1": 0.0,
+        "ef10": 1.917,
+        "top_5_ids": [
+          "DEC_CHEMBL4105630",
+          "DEC_CHEMBL1159650",
+          "ACT_CHEMBL1287853",
+          "DEC_CHEMBL1200845",
+          "ACT_CHEMBL509032"
+        ],
+        "top_5_is_active": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "gnina_cnn_score": {
+        "n_scored": 23,
+        "n_actives_scored": 4,
+        "roc_auc": 0.4079,
+        "ef1": 5.75,
+        "ef10": 1.917,
+        "top_5_ids": [
+          "ACT_CHEMBL4781866",
+          "DEC_CHEMBL2107784",
+          "DEC_CHEMBL1643895",
+          "DEC_CHEMBL1201396",
+          "DEC_CHEMBL3546271"
+        ],
+        "top_5_is_active": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "orthogonal_vina_physics": {
+        "n_scored": 23,
+        "n_actives_scored": 4,
+        "roc_auc": 0.9211,
+        "ef1": 5.75,
+        "ef10": 3.833,
+        "top_5_ids": [
+          "ACT_CHEMBL388978",
+          "DEC_CHEMBL3967849",
+          "ACT_CHEMBL509032",
+          "ACT_CHEMBL4781866",
+          "DEC_CHEMBL4105630"
+        ],
+        "top_5_is_active": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      "spearman_rho_cnn_vs_vina": 0.417,
+      "gnina_enrichment_gate_passed": false,
+      "vina_enrichment_gate_passed": true,
+      "both_engines_passed": false
+    },
+    "SRPK2": {
+      "pdb_id": "7ZKX",
+      "chain_id": "A",
+      "receptor_atoms": 2762,
+      "ligands_total": 107,
+      "ligands_prepared": 106,
+      "elapsed_cnn_sec": 625.8,
+      "elapsed_vina_ortho_sec": 601.4,
+      "gnina_cnn_affinity": {
+        "n_scored": 106,
+        "n_actives_scored": 12,
+        "roc_auc": 0.8342,
+        "ef1": 4.417,
+        "ef10": 5.621,
+        "top_5_ids": [
+          "DEC_CHEMBL3183409",
+          "ACT_CHEMBL3746522",
+          "ACT_CHEMBL3747611",
+          "ACT_CHEMBL5085558_7ZKX_IXQ",
+          "ACT_CHEMBL3747301"
+        ],
+        "top_5_is_active": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "gnina_cnn_score": {
+        "n_scored": 106,
+        "n_actives_scored": 12,
+        "roc_auc": 0.7429,
+        "ef1": 8.833,
+        "ef10": 4.818,
+        "top_5_ids": [
+          "ACT_RCSB_5MYV_W4A",
+          "ACT_CHEMBL5085558_7ZKX_IXQ",
+          "ACT_CHEMBL3747611",
+          "DEC_CHEMBL3183409",
+          "DEC_CHEMBL1200592"
+        ],
+        "top_5_is_active": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "orthogonal_vina_physics": {
+        "n_scored": 106,
+        "n_actives_scored": 12,
+        "roc_auc": 0.7305,
+        "ef1": 8.833,
+        "ef10": 3.212,
+        "top_5_ids": [
+          "ACT_CHEMBL603469",
+          "ACT_CHEMBL388978",
+          "DEC_CHEMBL4650351",
+          "DEC_CHEMBL428690",
+          "DEC_CHEMBL2105728"
+        ],
+        "top_5_is_active": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "spearman_rho_cnn_vs_vina": 0.4183,
+      "gnina_enrichment_gate_passed": true,
+      "vina_enrichment_gate_passed": false,
+      "both_engines_passed": false
+    },
+    "GRM8": {
+      "pdb_id": "9MB9",
+      "chain_id": "R",
+      "receptor_atoms": 5969,
+      "ligands_total": 114,
+      "ligands_prepared": 114,
+      "elapsed_cnn_sec": 689.6,
+      "elapsed_vina_ortho_sec": 713.0,
+      "gnina_cnn_affinity": {
+        "n_scored": 114,
+        "n_actives_scored": 10,
+        "roc_auc": 0.6385,
+        "ef1": 0.0,
+        "ef10": 2.85,
+        "top_5_ids": [
+          "DEC_CHEMBL2110587",
+          "DEC_CHEMBL3545367",
+          "DEC_CHEMBL1200438",
+          "DEC_CHEMBL3039520",
+          "DEC_CHEMBL3697617"
+        ],
+        "top_5_is_active": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "gnina_cnn_score": {
+        "n_scored": 114,
+        "n_actives_scored": 10,
+        "roc_auc": 0.6,
+        "ef1": 0.0,
+        "ef10": 0.95,
+        "top_5_ids": [
+          "DEC_CHEMBL162036",
+          "DEC_CHEMBL4297611",
+          "DEC_CHEMBL2048308",
+          "DEC_CHEMBL407874",
+          "ACT_CHEMBL4745982"
+        ],
+        "top_5_is_active": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "orthogonal_vina_physics": {
+        "n_scored": 114,
+        "n_actives_scored": 10,
+        "roc_auc": 0.4462,
+        "ef1": 0.0,
+        "ef10": 0.95,
+        "top_5_ids": [
+          "DEC_CHEMBL43064",
+          "DEC_CHEMBL15023",
+          "DEC_CHEMBL88712",
+          "DEC_CHEMBL1623",
+          "DEC_CHEMBL595573"
+        ],
+        "top_5_is_active": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "spearman_rho_cnn_vs_vina": -0.0701,
+      "gnina_enrichment_gate_passed": false,
+      "vina_enrichment_gate_passed": false,
+      "both_engines_passed": false
+    }
+  },
+  "boltz2": {
+    "status": "OK",
+    "completed_at_utc": "2026-12-10T02:47:30Z",
+    "gpu_info": "NVIDIA A40, 46068 MiB, 595.112.13",
+    "cuda_kernels_enabled": false,
+    "by_target": {
+      "GRM8": {
+        "msa_mode": "COLABFOLD_MSA_SERVER",
+        "cuda_kernels_enabled": false,
+        "extra_flags": [
+          "--no_kernels"
+        ],
+        "elapsed_sec": 530.5,
+        "returncode": 0,
+        "n_actives_scored": 3,
+        "n_negatives_scored": 6,
+        "max_active_iptm": 0.8897,
+        "max_negative_iptm": 0.8981,
+        "iptm_margin": -0.0084,
+        "max_active_affinity_prob": 0.8092,
+        "max_negative_affinity_prob": 0.6619,
+        "boltz2_gate_passed": false,
+        "complexes": [
+          {
+            "role": "ACTIVE",
+            "compound_id": "CHEMBL4162576_9MB9_A1ENS",
+            "name": "GRM8_act1_CHEMBL4162576_9MB9_A1ENS",
+            "iptm": 0.8757,
+            "ligand_iptm": 0.8757,
+            "confidence_score": 0.8386,
+            "affinity_prob": 0.8092,
+            "affinity_pred_value": -0.7747
+          },
+          {
+            "role": "ACTIVE",
+            "compound_id": "RCSB_9MBC_A1ENR_AZ12216052",
+            "name": "GRM8_act2_RCSB_9MBC_A1ENR_AZ12216052",
+            "iptm": 0.8409,
+            "ligand_iptm": 0.8409,
+            "confidence_score": 0.8181,
+            "affinity_prob": 0.2937,
+            "affinity_pred_value": 0.8524
+          },
+          {
+            "role": "ACTIVE",
+            "compound_id": "CHEMBL432038",
+            "name": "GRM8_act3_CHEMBL432038",
+            "iptm": 0.8897,
+            "ligand_iptm": 0.8897,
+            "confidence_score": 0.8084,
+            "affinity_prob": 0.2593,
+            "affinity_pred_value": 1.0479
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL639",
+            "name": "GRM8_neg1_CHEMBL639",
+            "iptm": 0.7295,
+            "ligand_iptm": 0.7295,
+            "confidence_score": 0.8274,
+            "affinity_prob": 0.2832,
+            "affinity_pred_value": 1.1423
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL2338329",
+            "name": "GRM8_neg2_CHEMBL2338329",
+            "iptm": 0.7846,
+            "ligand_iptm": 0.7846,
+            "confidence_score": 0.8264,
+            "affinity_prob": 0.3872,
+            "affinity_pred_value": 0.723
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL178803",
+            "name": "GRM8_neg3_CHEMBL178803",
+            "iptm": 0.8336,
+            "ligand_iptm": 0.8336,
+            "confidence_score": 0.803,
+            "affinity_prob": 0.5128,
+            "affinity_pred_value": 0.5552
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL3697617",
+            "name": "GRM8_neg4_CHEMBL3697617",
+            "iptm": 0.8193,
+            "ligand_iptm": 0.8193,
+            "confidence_score": 0.8402,
+            "affinity_prob": 0.416,
+            "affinity_pred_value": -0.3532
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL101253",
+            "name": "GRM8_neg5_CHEMBL101253",
+            "iptm": 0.8981,
+            "ligand_iptm": 0.8981,
+            "confidence_score": 0.8513,
+            "affinity_prob": 0.6619,
+            "affinity_pred_value": -0.0058
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL4105630",
+            "name": "GRM8_neg6_CHEMBL4105630",
+            "iptm": 0.7757,
+            "ligand_iptm": 0.7757,
+            "confidence_score": 0.8207,
+            "affinity_prob": 0.4749,
+            "affinity_pred_value": 0.9906
+          }
+        ]
+      },
+      "SNRK": {
+        "msa_mode": "COLABFOLD_MSA_SERVER",
+        "cuda_kernels_enabled": false,
+        "extra_flags": [
+          "--no_kernels"
+        ],
+        "elapsed_sec": 545.0,
+        "returncode": 0,
+        "n_actives_scored": 3,
+        "n_negatives_scored": 6,
+        "max_active_iptm": 0.9905,
+        "max_negative_iptm": 0.9687,
+        "iptm_margin": 0.0218,
+        "max_active_affinity_prob": 0.6756,
+        "max_negative_affinity_prob": 0.1869,
+        "boltz2_gate_passed": true,
+        "complexes": [
+          {
+            "role": "ACTIVE",
+            "compound_id": "CHEMBL388978",
+            "name": "SNRK_act1_CHEMBL388978",
+            "iptm": 0.9905,
+            "ligand_iptm": 0.9905,
+            "confidence_score": 0.9146,
+            "affinity_prob": 0.6756,
+            "affinity_pred_value": -1.4535
+          },
+          {
+            "role": "ACTIVE",
+            "compound_id": "CHEMBL1287853",
+            "name": "SNRK_act2_CHEMBL1287853",
+            "iptm": 0.9548,
+            "ligand_iptm": 0.9548,
+            "confidence_score": 0.9115,
+            "affinity_prob": 0.262,
+            "affinity_pred_value": -0.3514
+          },
+          {
+            "role": "ACTIVE",
+            "compound_id": "CHEMBL509032",
+            "name": "SNRK_act3_CHEMBL509032",
+            "iptm": 0.9672,
+            "ligand_iptm": 0.9672,
+            "confidence_score": 0.9123,
+            "affinity_prob": 0.6723,
+            "affinity_pred_value": -1.4353
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL1077896",
+            "name": "SNRK_neg1_CHEMBL1077896",
+            "iptm": 0.9234,
+            "ligand_iptm": 0.9234,
+            "confidence_score": 0.8966,
+            "affinity_prob": 0.0331,
+            "affinity_pred_value": 1.7802
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL69308",
+            "name": "SNRK_neg2_CHEMBL69308",
+            "iptm": 0.7908,
+            "ligand_iptm": 0.7908,
+            "confidence_score": 0.8447,
+            "affinity_prob": 0.0618,
+            "affinity_pred_value": 1.0799
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL435298",
+            "name": "SNRK_neg3_CHEMBL435298",
+            "iptm": 0.8235,
+            "ligand_iptm": 0.8235,
+            "confidence_score": 0.8318,
+            "affinity_prob": 0.1125,
+            "affinity_pred_value": 1.6542
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL1254682",
+            "name": "SNRK_neg4_CHEMBL1254682",
+            "iptm": 0.9687,
+            "ligand_iptm": 0.9687,
+            "confidence_score": 0.8982,
+            "affinity_prob": 0.0508,
+            "affinity_pred_value": 0.7739
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL3546271",
+            "name": "SNRK_neg5_CHEMBL3546271",
+            "iptm": 0.9434,
+            "ligand_iptm": 0.9434,
+            "confidence_score": 0.8818,
+            "affinity_prob": 0.1869,
+            "affinity_pred_value": 0.5728
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL894",
+            "name": "SNRK_neg6_CHEMBL894",
+            "iptm": 0.8191,
+            "ligand_iptm": 0.8191,
+            "confidence_score": 0.8557,
+            "affinity_prob": 0.0585,
+            "affinity_pred_value": 1.6614
+          }
+        ]
+      },
+      "SRPK2": {
+        "msa_mode": "COLABFOLD_MSA_SERVER",
+        "cuda_kernels_enabled": false,
+        "extra_flags": [
+          "--no_kernels"
+        ],
+        "elapsed_sec": 1074.7,
+        "returncode": 0,
+        "n_actives_scored": 3,
+        "n_negatives_scored": 6,
+        "max_active_iptm": 0.9883,
+        "max_negative_iptm": 0.9521,
+        "iptm_margin": 0.0362,
+        "max_active_affinity_prob": 0.7763,
+        "max_negative_affinity_prob": 0.1743,
+        "boltz2_gate_passed": true,
+        "complexes": [
+          {
+            "role": "ACTIVE",
+            "compound_id": "CHEMBL5085558_7ZKX_IXQ",
+            "name": "SRPK2_act1_CHEMBL5085558_7ZKX_IXQ",
+            "iptm": 0.9713,
+            "ligand_iptm": 0.9713,
+            "confidence_score": 0.7367,
+            "affinity_prob": 0.4983,
+            "affinity_pred_value": 0.4317
+          },
+          {
+            "role": "ACTIVE",
+            "compound_id": "RCSB_2X7G_PVB",
+            "name": "SRPK2_act2_RCSB_2X7G_PVB",
+            "iptm": 0.9818,
+            "ligand_iptm": 0.9818,
+            "confidence_score": 0.7431,
+            "affinity_prob": 0.7763,
+            "affinity_pred_value": -1.511
+          },
+          {
+            "role": "ACTIVE",
+            "compound_id": "RCSB_5MYV_W4A",
+            "name": "SRPK2_act3_RCSB_5MYV_W4A",
+            "iptm": 0.9883,
+            "ligand_iptm": 0.9883,
+            "confidence_score": 0.7586,
+            "affinity_prob": 0.5167,
+            "affinity_pred_value": 0.4168
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL2110587",
+            "name": "SRPK2_neg1_CHEMBL2110587",
+            "iptm": 0.7612,
+            "ligand_iptm": 0.7612,
+            "confidence_score": 0.6759,
+            "affinity_prob": 0.1572,
+            "affinity_pred_value": 0.4893
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL157138",
+            "name": "SRPK2_neg2_CHEMBL157138",
+            "iptm": 0.8115,
+            "ligand_iptm": 0.8115,
+            "confidence_score": 0.6917,
+            "affinity_prob": 0.1743,
+            "affinity_pred_value": 0.4456
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL4113975",
+            "name": "SRPK2_neg3_CHEMBL4113975",
+            "iptm": 0.9119,
+            "ligand_iptm": 0.9119,
+            "confidence_score": 0.7114,
+            "affinity_prob": 0.1475,
+            "affinity_pred_value": 0.8854
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL4297583",
+            "name": "SRPK2_neg4_CHEMBL4297583",
+            "iptm": 0.8958,
+            "ligand_iptm": 0.8958,
+            "confidence_score": 0.712,
+            "affinity_prob": 0.077,
+            "affinity_pred_value": 0.9613
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL66092",
+            "name": "SRPK2_neg5_CHEMBL66092",
+            "iptm": 0.9521,
+            "ligand_iptm": 0.9521,
+            "confidence_score": 0.7336,
+            "affinity_prob": 0.1663,
+            "affinity_pred_value": 1.3594
+          },
+          {
+            "role": "NEGATIVE_CONTROL",
+            "compound_id": "CHEMBL4297417",
+            "name": "SRPK2_neg6_CHEMBL4297417",
+            "iptm": 0.9499,
+            "ligand_iptm": 0.9499,
+            "confidence_score": 0.7281,
+            "affinity_prob": 0.1005,
+            "affinity_pred_value": 1.6006
+          }
+        ]
+      }
+    }
+  },
+  "adjudications": {
+    "SNRK": {
+      "prediction_id": "pred_enrich_snrk_5yks",
+      "gnina_gate_passed": false,
+      "vina_ortho_gate_passed": true,
+      "boltz2_neg_control_gate_passed": true,
+      "overall_strict_outcome": "RESOLVED_FALSE"
+    },
+    "SRPK2": {
+      "prediction_id": "pred_enrich_srpk2_7zkx",
+      "gnina_gate_passed": true,
+      "vina_ortho_gate_passed": false,
+      "boltz2_neg_control_gate_passed": true,
+      "overall_strict_outcome": "RESOLVED_FALSE"
+    },
+    "GRM8": {
+      "prediction_id": "pred_enrich_grm8_9mb9",
+      "gnina_gate_passed": false,
+      "vina_ortho_gate_passed": false,
+      "boltz2_neg_control_gate_passed": false,
+      "overall_strict_outcome": "RESOLVED_FALSE"
+    }
+  },
+  "runpod_audit": {
+    "pod_id": "5is3twmh469rnf",
+    "gpu_type": "NVIDIA A40",
+    "pinned_image": "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04@sha256:cb154fcca15d1d6ce858cfa672b76505e30861ef981d28ec94bd44168767d853",
+    "elapsed_sec": 3748.1,
+    "start_balance_usd": 30.031427,
+    "end_balance_usd": 29.396925,
+    "dollars_spent_usd": 0.634502,
+    "post_pods": 0,
+    "post_volumes": 0,
+    "post_spend_per_hr": 0,
+    "results_extracted": true,
+    "pod_log_file": "C:\\Users\\steph\\.gemini\\antigravity\\brain\\30ee03c8-50a9-4b23-8d89-0d17117e5946\\scratch\\runpod_flagship_5is3twmh469rnf.log",
+    "combined_flagship_spend_usd": 0.97655
+  },
+  "runpod_boltz2_phase2_audit": {
+    "pod_id": "qx7g4ht4i541rh",
+    "gpu_type": "NVIDIA A40",
+    "elapsed_sec": 2211.3,
+    "start_balance_usd": 29.124172,
+    "end_balance_usd": 28.782124,
+    "dollars_spent_usd": 0.342048,
+    "post_pods": 0,
+    "post_volumes": 0,
+    "post_spend_per_hr": 0
+  }
+}

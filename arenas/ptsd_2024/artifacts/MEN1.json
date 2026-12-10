@@ -1,0 +1,261 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:24Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:MEN1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "78c8c879801bb701ee1c474c8d9b04bb734d00274360bb583ee84511205a2a10",
+    "committed_at_utc": "2026-12-09T01:33:24Z"
+  },
+  "reveal": {
+    "salt": "9b8979195ee9d64a17dc1b453542a24c",
+    "artifact_sha256": "96cc4c12b746e127c7fd0ef86beed08ae038836ac1fee9d2856e37a4236ace37",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:MEN1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "MEN1",
+      "approved_symbol": "MEN1",
+      "approved_name": "menin 1",
+      "matched_via_alias": null,
+      "locus": "63",
+      "band": "11q13.1",
+      "paper_score": 20,
+      "tier": 1,
+      "ensembl_id": "ENSG00000133895",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "O00255"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Phase 1 Clinical",
+          "Structure with Ligand",
+          "High-Quality Ligand"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [
+        {
+          "id": "M-808",
+          "is_high_quality": false,
+          "mechanism": [
+            "inhibitor"
+          ]
+        },
+        {
+          "id": "MI-2",
+          "is_high_quality": false,
+          "mechanism": ""
+        },
+        {
+          "id": "MIV-6R",
+          "is_high_quality": false,
+          "mechanism": ""
+        },
+        {
+          "id": "ML227",
+          "is_high_quality": false,
+          "mechanism": ""
+        },
+        {
+          "id": "ML399",
+          "is_high_quality": false,
+          "mechanism": ""
+        }
+      ],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 3,
+        "unique_molecules": 3,
+        "unique_parent_molecules": 1,
+        "late_stage_molecules": 2,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL4650827",
+          "name": "REVUMENIB",
+          "parent_chembl_id": "CHEMBL4650827",
+          "parent_name": "REVUMENIB",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Menin/Histone-lysine N-methyltransferase MLL inhibitor; Menin inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct MEN1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:https://www.fda.gov/media/138944/download",
+            "FDA:label/2024/218944s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: DIFFERENTIATION SYNDROME, QTc PROLONGATION and TORSADES DE POINTES Differentiation syndrome, which can be fatal, has occurred with REVUFORJ. Signs and symptoms may include…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL6068395",
+          "name": "REVUMENIB CITRATE",
+          "parent_chembl_id": "CHEMBL4650827",
+          "parent_name": "REVUMENIB",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Menin inhibitor",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "FDA:label/2024/218944s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9912"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: DIFFERENTIATION SYNDROME, QTc PROLONGATION and TORSADES DE POINTES Differentiation syndrome, which can be fatal, has occurred with REVUFORJ. Signs and symptoms may include…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4650278",
+          "name": "REVUMENIB SESQUIFUMARATE",
+          "parent_chembl_id": "CHEMBL4650827",
+          "parent_name": "REVUMENIB",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_1_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Menin/Histone-lysine N-methyltransferase MLL inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct MEN1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:https://www.fda.gov/media/138944/download"
+          ],
+          "chembl_max_phase": "1.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8498"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: DIFFERENTIATION SYNDROME, QTc PROLONGATION and TORSADES DE POINTES Differentiation syndrome, which can be fatal, has occurred with REVUFORJ. Signs and symptoms may include…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

@@ -1,0 +1,761 @@
+{
+  "schema_version": "1.0",
+  "executed_at_utc": "2026-12-09T14:28:22Z",
+  "execution_environment": {
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+    "gnina_version": "gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026. (v1.3.3)",
+    "boltz_env": "boltz=2.2.1, torch=2.15.0+cu132, cuda=True, numpy=1.26.4",
+    "boltz_extra_flags": [
+      "--no_kernels",
+      "--model",
+      "boltz2"
+    ],
+    "python_packages": "rdkit=2026.09.3, biopython=1.88"
+  },
+  "total_runtime_s": 15628.4,
+  "library_id": "CNS_REPURPOSING_LIBRARY_V1",
+  "library_smi_sha256": "9ab46c6bd24eebc91d45759923ea4fc6d97585c41fdc661a82746e59be75af86",
+  "library_compounds_3d_prepped": 1052,
+  "gates_executed": [
+    "Gate-0 Global Clinical Benchmark (SLC6A4 PDB 5I6X + 4 FDA SSRIs vs 50 CNS non-SSRIs)",
+    "Gate-1 Full-Library GNINA GPU CNN Docking (1,054 CNS drugs on PEBP1 PDB 1BEH & GRM8 PDB 9MB9)",
+    "Gate-2 Boltz-2 GPU Co-Folding (ipTM + affinity_probability_binary + affinity_pred_value) + RDKit MMFF94s Strain + 3D PLIF",
+    "Gate-4 Human Paralog Selectivity Counter-Screen (GRM8 7TM vs GRM4 7TM 74.1% identity via Boltz-2)"
+  ],
+  "gates_pending": [
+    "Gate-3 Explicit-Solvent 10 ns OpenMM Molecular Dynamics RMSD (next stage)",
+    "Independent 2nd-owner GPU blind replication (required for Rung 3)",
+    "Wet-lab biophysical binding / functional assay (SPR / NanoDSF / cAMP PAM)"
+  ],
+  "gate0_clinical_benchmark_slc6a4": {
+    "gene": "SLC6A4",
+    "pdb_id": "5I6X",
+    "co_ligand": "8PR (Paroxetine)",
+    "structure": {
+      "source_file": "5I6X.pdb",
+      "source_sha256": "1bd000fd0c3fde3d8f4ad3a0b0a69ccacb583d5532418b55fef0c3c7b34a75ee",
+      "chain_id": "A",
+      "ligand_resname": "8PR",
+      "receptor_atoms": 4221,
+      "ligand_atoms": 24
+    },
+    "actives_tested": 4,
+    "background_negatives_tested": 50,
+    "roc_auc_cnnscore": 0.955,
+    "roc_auc_vina": 0.895,
+    "ef10_percent": 4.5,
+    "active_ranks": [
+      {
+        "rank": 1,
+        "id": "ACTIVE_FLUOXETINE",
+        "name": "FLUOXETINE",
+        "smiles": "CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+        "max_phase": null,
+        "bbb_class": null,
+        "cns_desirability_4param": null,
+        "cnn_score": 0.9863,
+        "cnn_affinity": 6.39,
+        "vina_affinity_kcal": -9.297,
+        "docked_strain_kcal": 41.73
+      },
+      {
+        "rank": 2,
+        "id": "ACTIVE_PAROXETINE",
+        "name": "PAROXETINE",
+        "smiles": "Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1",
+        "max_phase": null,
+        "bbb_class": null,
+        "cns_desirability_4param": null,
+        "cnn_score": 0.9733,
+        "cnn_affinity": 7.006,
+        "vina_affinity_kcal": -10.165,
+        "docked_strain_kcal": 33.9
+      },
+      {
+        "rank": 7,
+        "id": "ACTIVE_SERTRALINE",
+        "name": "SERTRALINE",
+        "smiles": "CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21",
+        "max_phase": null,
+        "bbb_class": null,
+        "cns_desirability_4param": null,
+        "cnn_score": 0.9406,
+        "cnn_affinity": 6.99,
+        "vina_affinity_kcal": -9.295,
+        "docked_strain_kcal": 21.85
+      },
+      {
+        "rank": 9,
+        "id": "ACTIVE_ESCITALOPRAM",
+        "name": "ESCITALOPRAM",
+        "smiles": "CN(C)CCC[C@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",
+        "max_phase": null,
+        "bbb_class": null,
+        "cns_desirability_4param": null,
+        "cnn_score": 0.9388,
+        "cnn_affinity": 6.798,
+        "vina_affinity_kcal": -8.75,
+        "docked_strain_kcal": 24.89
+      }
+    ],
+    "elapsed_s": 465.3
+  },
+  "pilots": {
+    "PEBP1": {
+      "gene": "PEBP1",
+      "uniprot": "P30086",
+      "pdb_id": "1BEH",
+      "resolution_angstrom": 1.75,
+      "structure": {
+        "source_file": "1BEH.pdb",
+        "source_sha256": "e2449f5b7abee93985c70e8d7d54c4dde397fac4d49cd591790b2350d2d2cbd2",
+        "chain_id": "A",
+        "ligand_resname": "CAC",
+        "receptor_atoms": 1463,
+        "ligand_atoms": 5
+      },
+      "gnina_ligands_scored": 1049,
+      "gnina_docking_s": 6283.4,
+      "controls_gnina": [
+        {
+          "id": "CTRL_LOCOSTATIN",
+          "name": "LOCOSTATIN (PEBP1 reference)",
+          "smiles": "C/C=C/C(=O)N1[C@H](COC1=O)Cc2ccccc2",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8642,
+          "cnn_affinity": 6.03,
+          "vina_affinity_kcal": 2.644,
+          "docked_strain_kcal": 18.5
+        },
+        {
+          "id": "CTRL_OEP",
+          "name": "O-PHOSPHOETHANOLAMINE (PEBP1 co-ligand)",
+          "smiles": "NCCOP(=O)(O)O",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.4367,
+          "cnn_affinity": 3.257,
+          "vina_affinity_kcal": 14.49,
+          "docked_strain_kcal": 108.9
+        }
+      ],
+      "decoys_gnina": [
+        {
+          "id": "DECOY_CNS_02",
+          "name": "DECOY_CNS_02",
+          "smiles": "COc1ccc(CC(=O)NC2CCCC2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8359,
+          "cnn_affinity": 6.345,
+          "vina_affinity_kcal": -1.33,
+          "docked_strain_kcal": 12.55
+        },
+        {
+          "id": "DECOY_CNS_04",
+          "name": "DECOY_CNS_04",
+          "smiles": "FC(F)(F)c1ccc(NC(=O)C2CCC2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.6408,
+          "cnn_affinity": 3.938,
+          "vina_affinity_kcal": 11.074,
+          "docked_strain_kcal": 26.87
+        },
+        {
+          "id": "DECOY_CNS_01",
+          "name": "DECOY_CNS_01",
+          "smiles": "CC(C)c1ccc(C(=O)N2CCOCC2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.6317,
+          "cnn_affinity": 4.661,
+          "vina_affinity_kcal": 4.126,
+          "docked_strain_kcal": 645367792.7
+        },
+        {
+          "id": "DECOY_CNS_03",
+          "name": "DECOY_CNS_03",
+          "smiles": "Cc1ccc(-c2noc(C3CC3)n2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.6031,
+          "cnn_affinity": 5.466,
+          "vina_affinity_kcal": -2.644,
+          "docked_strain_kcal": 38.17
+        }
+      ],
+      "control_boltz2": {
+        "id": "CTRL_LOCOSTATIN",
+        "name": "LOCOSTATIN (PEBP1 reference)",
+        "boltz2_elapsed_batch_s": 1030.6,
+        "boltz2_iptm": 0.9141,
+        "boltz2_ptm": 0.9812,
+        "boltz2_confidence_score": 0.9407,
+        "boltz2_complex_plddt": 0.9473,
+        "boltz2_affinity_prob": 0.409,
+        "boltz2_affinity_pred_value": 1.8004,
+        "cif_sha256": "f5933002486e71d75e5a841bddf34d2963fc387e15a8494053f6c3b875498b68"
+      },
+      "top_candidates": [
+        {
+          "gnina_rank": 1,
+          "id": "CHEMBL1332032",
+          "name": "TRIFLUSAL",
+          "smiles": "CC(=O)Oc1cc(C(F)(F)F)ccc1C(=O)O",
+          "max_phase": 3.0,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9775,
+          "cnn_affinity": 5.379,
+          "vina_affinity_kcal": -7.112,
+          "docked_strain_kcal": 10.01,
+          "boltz2_elapsed_batch_s": 1030.6,
+          "boltz2_iptm": 0.9778,
+          "boltz2_ptm": 0.9879,
+          "boltz2_confidence_score": 0.971,
+          "boltz2_complex_plddt": 0.9693,
+          "boltz2_affinity_prob": 0.3765,
+          "boltz2_affinity_pred_value": 1.1871,
+          "cif_sha256": "c0ceea196f97181f5c8c864fdc98689bfb45515c5d2c69e159836a46536395f8",
+          "plif_gnina_pose": {
+            "polar_contact_count": 7,
+            "polar_residues": [
+              "ASP70",
+              "GLY110",
+              "HIS118",
+              "HIS86",
+              "TRP84",
+              "TYR120",
+              "TYR181"
+            ],
+            "hydrophobic_contact_count": 14,
+            "hydrophobic_residues": [
+              "ASP70",
+              "GLY110",
+              "HIS118",
+              "HIS86",
+              "LEU180",
+              "LEU184",
+              "PRO111",
+              "PRO112",
+              "PRO74",
+              "TRP84",
+              "TYR120",
+              "TYR181"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 2,
+          "id": "CHEMBL108545",
+          "name": "METHYL SALICYLATE",
+          "smiles": "COC(=O)c1ccccc1O",
+          "max_phase": 4.0,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9766,
+          "cnn_affinity": 5.115,
+          "vina_affinity_kcal": -6.328,
+          "docked_strain_kcal": 9.09,
+          "boltz2_elapsed_batch_s": 1030.6,
+          "boltz2_iptm": 0.9641,
+          "boltz2_ptm": 0.9875,
+          "boltz2_confidence_score": 0.9733,
+          "boltz2_complex_plddt": 0.9756,
+          "boltz2_affinity_prob": 0.457,
+          "boltz2_affinity_pred_value": 1.409,
+          "cif_sha256": "3c1eca759c3db28488d0c05b260cbb138b6a950e64676b374a37ec3932018a6e",
+          "plif_gnina_pose": {
+            "polar_contact_count": 5,
+            "polar_residues": [
+              "ASP70",
+              "GLY110",
+              "HIS118",
+              "HIS86",
+              "TYR120"
+            ],
+            "hydrophobic_contact_count": 12,
+            "hydrophobic_residues": [
+              "ALA73",
+              "GLY110",
+              "HIS118",
+              "HIS86",
+              "LEU180",
+              "LEU184",
+              "PRO111",
+              "PRO112",
+              "PRO74",
+              "SER109",
+              "TRP84",
+              "TYR120"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 3,
+          "id": "CHEMBL1286",
+          "name": "LEVETIRACETAM",
+          "smiles": "CC[C@@H](C(N)=O)N1CCCC1=O",
+          "max_phase": 4.0,
+          "bbb_class": "BBB+",
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9758,
+          "cnn_affinity": 5.114,
+          "vina_affinity_kcal": -5.645,
+          "docked_strain_kcal": 38.25,
+          "boltz2_elapsed_batch_s": 1030.6,
+          "boltz2_iptm": 0.9619,
+          "boltz2_ptm": 0.9859,
+          "boltz2_confidence_score": 0.972,
+          "boltz2_complex_plddt": 0.9745,
+          "boltz2_affinity_prob": 0.3316,
+          "boltz2_affinity_pred_value": 2.4235,
+          "cif_sha256": "c205db2b800744e7ea0de39d45706cc071141e3520543beeae02c65c19a3beae",
+          "plif_gnina_pose": {
+            "polar_contact_count": 6,
+            "polar_residues": [
+              "ASP70",
+              "GLY110",
+              "HIS86",
+              "TRP84",
+              "TYR120",
+              "TYR181"
+            ],
+            "hydrophobic_contact_count": 10,
+            "hydrophobic_residues": [
+              "ALA73",
+              "GLY110",
+              "HIS86",
+              "PRO111",
+              "PRO112",
+              "PRO74",
+              "TRP84",
+              "TYR120",
+              "TYR181",
+              "TYR81"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 4,
+          "id": "CHEMBL25",
+          "name": "ASPIRIN",
+          "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+          "max_phase": 4.0,
+          "bbb_class": "BBB+",
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9749,
+          "cnn_affinity": 5.36,
+          "vina_affinity_kcal": -6.184,
+          "docked_strain_kcal": 8.64,
+          "boltz2_elapsed_batch_s": 1030.6,
+          "boltz2_iptm": 0.9731,
+          "boltz2_ptm": 0.9878,
+          "boltz2_confidence_score": 0.9722,
+          "boltz2_complex_plddt": 0.9719,
+          "boltz2_affinity_prob": 0.2979,
+          "boltz2_affinity_pred_value": 2.4069,
+          "cif_sha256": "192bc56f53a4349cfa599776f13c6895111ebdd10a82705afcac53fadca72daf",
+          "plif_gnina_pose": {
+            "polar_contact_count": 6,
+            "polar_residues": [
+              "ASP70",
+              "GLY110",
+              "HIS118",
+              "HIS86",
+              "TYR120",
+              "TYR181"
+            ],
+            "hydrophobic_contact_count": 13,
+            "hydrophobic_residues": [
+              "ASP70",
+              "GLY110",
+              "HIS118",
+              "HIS86",
+              "LEU180",
+              "LEU184",
+              "PRO111",
+              "PRO112",
+              "PRO74",
+              "TRP84",
+              "TYR120",
+              "TYR181"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 5,
+          "id": "CHEMBL13766",
+          "name": "GUAIACOL",
+          "smiles": "COc1ccccc1O",
+          "max_phase": 3.0,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9717,
+          "cnn_affinity": 4.087,
+          "vina_affinity_kcal": -5.626,
+          "docked_strain_kcal": 4.42,
+          "boltz2_elapsed_batch_s": 1030.6,
+          "boltz2_iptm": 0.9889,
+          "boltz2_ptm": 0.9896,
+          "boltz2_confidence_score": 0.9807,
+          "boltz2_complex_plddt": 0.9786,
+          "boltz2_affinity_prob": 0.4295,
+          "boltz2_affinity_pred_value": 1.7316,
+          "cif_sha256": "e91efabb13d6b1fda9a97cbedd0e62664220cefa665d68245e53563fd8549636",
+          "plif_gnina_pose": {
+            "polar_contact_count": 4,
+            "polar_residues": [
+              "ASP70",
+              "GLY110",
+              "HIS86",
+              "TYR120"
+            ],
+            "hydrophobic_contact_count": 9,
+            "hydrophobic_residues": [
+              "ALA73",
+              "GLY110",
+              "HIS118",
+              "HIS86",
+              "PRO112",
+              "PRO74",
+              "TRP84",
+              "TYR120",
+              "TYR181"
+            ]
+          }
+        }
+      ],
+      "csv_file": "PEBP1_gnina_ranked.csv",
+      "csv_sha256": "3d88d7a8017e7eedb7edfd7e57a23407741e17eb937e7c6536ef62b5a06ac9a5"
+    },
+    "GRM8": {
+      "gene": "GRM8",
+      "uniprot": "O00222",
+      "pdb_id": "9MB9",
+      "resolution_angstrom": 2.97,
+      "paralog_counterscreen_gene": "GRM4",
+      "paralog_uniprot": "Q14833",
+      "paralog_identity_pct": 74.1,
+      "structure": {
+        "source_file": "9MB9.cif",
+        "source_sha256": "aef1f73e93a4839bc4b62beef49655a6213b0c8e9fae8f46ba8a5bf7d387ce3b",
+        "chain_id": "R",
+        "ligand_resname": "A1ENS",
+        "receptor_atoms": 2346,
+        "ligand_atoms": 24
+      },
+      "gnina_ligands_scored": 1049,
+      "gnina_docking_s": 4793.0,
+      "controls_gnina": [
+        {
+          "id": "CTRL_A1ENS",
+          "name": "A1ENS (9MB9 cryo-EM 7TM allosteric ligand)",
+          "smiles": "O=C(Nc1ccc(Oc2ccc(Cl)cn2)c(Cl)c1)c1ccccn1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8558,
+          "cnn_affinity": 6.599,
+          "vina_affinity_kcal": -4.632,
+          "docked_strain_kcal": 34.77
+        },
+        {
+          "id": "CTRL_AZ12216052",
+          "name": "AZ12216052 (mGluR8 PAM reference)",
+          "smiles": "CCC(C)c1ccc(NC(=O)CSCc2ccc(Br)cc2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8429,
+          "cnn_affinity": 5.837,
+          "vina_affinity_kcal": -3.609,
+          "docked_strain_kcal": 44.32
+        }
+      ],
+      "decoys_gnina": [
+        {
+          "id": "DECOY_CNS_03",
+          "name": "DECOY_CNS_03",
+          "smiles": "Cc1ccc(-c2noc(C3CC3)n2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8943,
+          "cnn_affinity": 5.168,
+          "vina_affinity_kcal": -3.622,
+          "docked_strain_kcal": 40.42
+        },
+        {
+          "id": "DECOY_CNS_02",
+          "name": "DECOY_CNS_02",
+          "smiles": "COc1ccc(CC(=O)NC2CCCC2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8801,
+          "cnn_affinity": 5.011,
+          "vina_affinity_kcal": -3.879,
+          "docked_strain_kcal": 69.39
+        },
+        {
+          "id": "DECOY_CNS_04",
+          "name": "DECOY_CNS_04",
+          "smiles": "FC(F)(F)c1ccc(NC(=O)C2CCC2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8632,
+          "cnn_affinity": 4.76,
+          "vina_affinity_kcal": -3.027,
+          "docked_strain_kcal": 36.89
+        },
+        {
+          "id": "DECOY_CNS_01",
+          "name": "DECOY_CNS_01",
+          "smiles": "CC(C)c1ccc(C(=O)N2CCOCC2)cc1",
+          "max_phase": null,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.8422,
+          "cnn_affinity": 5.032,
+          "vina_affinity_kcal": -3.25,
+          "docked_strain_kcal": 7349679320016.78
+        }
+      ],
+      "controls_boltz2_with_grm4_counterscreen": [
+        {
+          "id": "CTRL_AZ12216052",
+          "name": "AZ12216052 (mGluR8 PAM reference)",
+          "grm8_boltz2_iptm": 0.8836,
+          "grm8_affinity_prob": 0.3238,
+          "grm4_boltz2_iptm": 0.8872,
+          "grm4_affinity_prob": 0.3916,
+          "delta_iptm_grm8_minus_grm4": -0.0036
+        },
+        {
+          "id": "CTRL_A1ENS",
+          "name": "A1ENS (9MB9 cryo-EM 7TM allosteric ligand)",
+          "grm8_boltz2_iptm": 0.7322,
+          "grm8_affinity_prob": 0.8347,
+          "grm4_boltz2_iptm": 0.8682,
+          "grm4_affinity_prob": 0.8109,
+          "delta_iptm_grm8_minus_grm4": -0.136
+        }
+      ],
+      "top_candidates": [
+        {
+          "gnina_rank": 1,
+          "id": "CHEMBL2104038",
+          "name": "CILEXETIL",
+          "smiles": "CC(C)OC(=O)OC1CCCCC1",
+          "max_phase": 3.0,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.944,
+          "cnn_affinity": 4.981,
+          "vina_affinity_kcal": -2.552,
+          "docked_strain_kcal": 36.38,
+          "boltz2_elapsed_batch_s": 1373.5,
+          "boltz2_iptm": 0.7048,
+          "boltz2_ptm": 0.9076,
+          "boltz2_confidence_score": 0.8288,
+          "boltz2_complex_plddt": 0.8598,
+          "boltz2_affinity_prob": 0.1127,
+          "boltz2_affinity_pred_value": 1.3934,
+          "cif_sha256": "891e44f986d08b7437cb5b7e0190c5b0ccbf75cd1d1ec595e2e603127611bb4a",
+          "paralog_grm4_boltz2_iptm": 0.782,
+          "paralog_grm4_affinity_prob": 0.0815,
+          "paralog_grm4_affinity_pred_value": 1.5285,
+          "delta_iptm_grm8_minus_grm4": -0.0772,
+          "delta_affinity_prob_grm8_minus_grm4": 0.0312,
+          "selectivity_flag": "NON_SELECTIVE_OR_FAVOR_GRM4",
+          "plif_gnina_pose": {
+            "polar_contact_count": 0,
+            "polar_residues": [],
+            "hydrophobic_contact_count": 4,
+            "hydrophobic_residues": [
+              "GLY803",
+              "ILE798",
+              "PHE802",
+              "PRO799"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 2,
+          "id": "CHEMBL698",
+          "name": "TETRACAINE",
+          "smiles": "CCCCNc1ccc(C(=O)OCCN(C)C)cc1",
+          "max_phase": 4.0,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9411,
+          "cnn_affinity": 5.174,
+          "vina_affinity_kcal": -3.824,
+          "docked_strain_kcal": 28.44,
+          "boltz2_elapsed_batch_s": 1373.5,
+          "boltz2_iptm": 0.8096,
+          "boltz2_ptm": 0.9261,
+          "boltz2_confidence_score": 0.8315,
+          "boltz2_complex_plddt": 0.837,
+          "boltz2_affinity_prob": 0.1865,
+          "boltz2_affinity_pred_value": 1.2343,
+          "cif_sha256": "8a8624d678ff55dc1df7e7336df3510b428d7a262eb5e60f11b6b464971e7dcd",
+          "paralog_grm4_boltz2_iptm": 0.7957,
+          "paralog_grm4_affinity_prob": 0.2579,
+          "paralog_grm4_affinity_pred_value": 0.9778,
+          "delta_iptm_grm8_minus_grm4": 0.0139,
+          "delta_affinity_prob_grm8_minus_grm4": -0.0714,
+          "selectivity_flag": "NEAR_NEUTRAL_NEEDS_MD",
+          "plif_gnina_pose": {
+            "polar_contact_count": 2,
+            "polar_residues": [
+              "GLY803",
+              "LEU795"
+            ],
+            "hydrophobic_contact_count": 7,
+            "hydrophobic_residues": [
+              "ALA796",
+              "GLY803",
+              "ILE792",
+              "ILE798",
+              "LEU795",
+              "PHE802",
+              "PRO799"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 3,
+          "id": "CHEMBL2104251",
+          "name": "ENBUCRILATE",
+          "smiles": "C=C(C#N)C(=O)OCCCC",
+          "max_phase": 3.0,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9401,
+          "cnn_affinity": 5.255,
+          "vina_affinity_kcal": -2.434,
+          "docked_strain_kcal": 12.27,
+          "boltz2_elapsed_batch_s": 1373.5,
+          "boltz2_iptm": 0.6429,
+          "boltz2_ptm": 0.9052,
+          "boltz2_confidence_score": 0.8322,
+          "boltz2_complex_plddt": 0.8795,
+          "boltz2_affinity_prob": 0.0929,
+          "boltz2_affinity_pred_value": 0.9081,
+          "cif_sha256": "3ecda4deec97c2bdb8c6a99909570965e902f759c93e792ea582af0fb8adc214",
+          "paralog_grm4_boltz2_iptm": 0.9163,
+          "paralog_grm4_affinity_prob": 0.1118,
+          "paralog_grm4_affinity_pred_value": 0.7196,
+          "delta_iptm_grm8_minus_grm4": -0.2734,
+          "delta_affinity_prob_grm8_minus_grm4": -0.0189,
+          "selectivity_flag": "NON_SELECTIVE_OR_FAVOR_GRM4",
+          "plif_gnina_pose": {
+            "polar_contact_count": 0,
+            "polar_residues": [],
+            "hydrophobic_contact_count": 4,
+            "hydrophobic_residues": [
+              "ILE798",
+              "LEU795",
+              "PHE802",
+              "PRO799"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 4,
+          "id": "CHEMBL1410743",
+          "name": "PARALDEHYDE",
+          "smiles": "CC1OC(C)OC(C)O1",
+          "max_phase": 4.0,
+          "bbb_class": "BBB+",
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9375,
+          "cnn_affinity": 4.655,
+          "vina_affinity_kcal": -2.41,
+          "docked_strain_kcal": 7.78,
+          "boltz2_elapsed_batch_s": 1373.5,
+          "boltz2_iptm": 0.7891,
+          "boltz2_ptm": 0.9326,
+          "boltz2_confidence_score": 0.8635,
+          "boltz2_complex_plddt": 0.8821,
+          "boltz2_affinity_prob": 0.0526,
+          "boltz2_affinity_pred_value": 2.2353,
+          "cif_sha256": "903e0f525dd6348437b3aa1b10ef5f9c92531ec3bbec964f053826ce39acf1c9",
+          "paralog_grm4_boltz2_iptm": 0.7985,
+          "paralog_grm4_affinity_prob": 0.0506,
+          "paralog_grm4_affinity_pred_value": 2.4833,
+          "delta_iptm_grm8_minus_grm4": -0.0094,
+          "delta_affinity_prob_grm8_minus_grm4": 0.002,
+          "selectivity_flag": "NON_SELECTIVE_OR_FAVOR_GRM4",
+          "plif_gnina_pose": {
+            "polar_contact_count": 2,
+            "polar_residues": [
+              "ALA796",
+              "LEU795"
+            ],
+            "hydrophobic_contact_count": 4,
+            "hydrophobic_residues": [
+              "ALA796",
+              "ILE792",
+              "LEU795",
+              "PRO799"
+            ]
+          }
+        },
+        {
+          "gnina_rank": 5,
+          "id": "CHEMBL2107333",
+          "name": "DIMETHYL FUMARATE",
+          "smiles": "COC(=O)/C=C/C(=O)OC",
+          "max_phase": 4.0,
+          "bbb_class": null,
+          "cns_desirability_4param": null,
+          "cnn_score": 0.9356,
+          "cnn_affinity": 4.589,
+          "vina_affinity_kcal": -2.325,
+          "docked_strain_kcal": 32.98,
+          "boltz2_elapsed_batch_s": 1373.5,
+          "boltz2_iptm": 0.8404,
+          "boltz2_ptm": 0.9308,
+          "boltz2_confidence_score": 0.8707,
+          "boltz2_complex_plddt": 0.8782,
+          "boltz2_affinity_prob": 0.2899,
+          "boltz2_affinity_pred_value": 1.599,
+          "cif_sha256": "da1c88c017c44aef8ad2a93c04b723f7bc6770edae09508760161c77fc1feda4",
+          "paralog_grm4_boltz2_iptm": 0.813,
+          "paralog_grm4_affinity_prob": 0.2817,
+          "paralog_grm4_affinity_pred_value": 1.5149,
+          "delta_iptm_grm8_minus_grm4": 0.0274,
+          "delta_affinity_prob_grm8_minus_grm4": 0.0082,
+          "selectivity_flag": "NEAR_NEUTRAL_NEEDS_MD",
+          "plif_gnina_pose": {
+            "polar_contact_count": 0,
+            "polar_residues": [],
+            "hydrophobic_contact_count": 5,
+            "hydrophobic_residues": [
+              "GLY803",
+              "ILE798",
+              "LEU747",
+              "PHE802",
+              "PRO799"
+            ]
+          }
+        }
+      ],
+      "csv_file": "GRM8_gnina_ranked.csv",
+      "csv_sha256": "a481f1083a189d5ab22cede10cbb81c7b033dad9a5dd073266748a4394c26d9a"
+    }
+  },
+  "disclaimer": "research synthesis, not medical advice"
+}

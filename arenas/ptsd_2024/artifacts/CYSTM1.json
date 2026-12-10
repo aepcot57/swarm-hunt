@@ -1,0 +1,81 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:34Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:CYSTM1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "72ab552a4940ae2f9474dcf050e784c113c86564c8e54e35af0329b40f3fefa3",
+    "committed_at_utc": "2026-12-09T01:32:34Z"
+  },
+  "reveal": {
+    "salt": "980720f8a4627dae17af0a1537bbd20d",
+    "artifact_sha256": "3628e9580b2766a9a7e9d08fc89fa7692b57d455cae5cfac3ce88dfb63130cd5",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:CYSTM1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "CYSTM1",
+      "approved_symbol": "CYSTM1",
+      "approved_name": "cysteine rich transmembrane module containing 1",
+      "matched_via_alias": null,
+      "locus": "29",
+      "band": "5q31.3",
+      "paper_score": 20,
+      "tier": 2,
+      "ensembl_id": "ENSG00000120306",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q9H1C7"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "GO CC high conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Database Ubiquitination"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

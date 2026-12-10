@@ -1,0 +1,79 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:CGREF1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "6532f76d5458648f183785d409b4c5f7a7fd5ee5701c0dded6f3a9e0c1545544",
+    "committed_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "reveal": {
+    "salt": "3dfd831ebf1b3e9cd022106040c190bd",
+    "artifact_sha256": "5190b099997aed941272cab3e6748de8dde80532b498f2f2961c15585927a3ca",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:CGREF1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "CGREF1",
+      "approved_symbol": "CGREF1",
+      "approved_name": "cell growth regulator with EF-hand domain 1",
+      "matched_via_alias": null,
+      "locus": "10",
+      "band": "2p23.3",
+      "paper_score": 27,
+      "tier": 2,
+      "ensembl_id": "ENSG00000138028",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q99674"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "UniProt loc med conf",
+          "UniProt SigP or TMHMM",
+          "GO CC med conf"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

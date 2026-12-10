@@ -1,0 +1,82 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:22Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:SDK1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "70329fb352b9deac2b6e652d759f71e53260e2aed04b270441a1f7732b8b6f83",
+    "committed_at_utc": "2026-12-09T01:33:22Z"
+  },
+  "reveal": {
+    "salt": "a9946bcfdab78e25bd2c624f88b98f60",
+    "artifact_sha256": "aa578edc405fee1a805b08205752d2423495d3fad9c5f3e42301f2084090d1c7",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:SDK1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "SDK1",
+      "approved_symbol": "SDK1",
+      "approved_name": "sidekick cell adhesion molecule 1",
+      "matched_via_alias": null,
+      "locus": "39",
+      "band": "7p22.2",
+      "paper_score": 22,
+      "tier": 1,
+      "ensembl_id": "ENSG00000146555",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q7Z5N4"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "GO CC high conf",
+          "UniProt loc med conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Half-life Data"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

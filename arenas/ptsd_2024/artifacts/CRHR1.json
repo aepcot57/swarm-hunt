@@ -1,0 +1,347 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:33Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:CRHR1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "2bc077957b8c7c4be86ece417c35d6493c35310fa488890e1f60506bedee125c",
+    "committed_at_utc": "2026-12-09T01:33:33Z"
+  },
+  "reveal": {
+    "salt": "eb45be78e4fe314205253d00afd01f78",
+    "artifact_sha256": "56e4b5aea5f67177d5763e813860f42ddc5adc68b88699d88a66f2d8ff70d322",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:CRHR1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "CRHR1",
+      "approved_symbol": "CRHR1",
+      "approved_name": "corticotropin releasing hormone receptor 1",
+      "matched_via_alias": null,
+      "locus": "82",
+      "band": "17q21.31",
+      "paper_score": 29,
+      "tier": 2,
+      "ensembl_id": "ENSG00000120088",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P34998"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Advanced Clinical",
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "Druggable Family"
+        ],
+        "AB": [
+          "GO CC high conf",
+          "UniProt loc med conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 5,
+        "unique_molecules": 5,
+        "unique_parent_molecules": 5,
+        "late_stage_molecules": 2,
+        "molecules_with_ctgov_hits": 1,
+        "total_ctgov_study_links": 2,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL291657",
+          "name": "CRINECERFONT",
+          "parent_chembl_id": "CHEMBL291657",
+          "parent_name": "CRINECERFONT",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Corticotropin releasing factor receptor 1 antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:11907190",
+            "PubMed:25446760"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4924"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL482950",
+          "name": "PEXACERFONT",
+          "parent_chembl_id": "CHEMBL482950",
+          "parent_name": "PEXACERFONT",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2_3",
+          "is_late_stage": true,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Corticotropin releasing factor receptor 1 antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:25409596",
+            "PubMed:22381334"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5382"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1287935",
+          "name": "VERUCERFONT",
+          "parent_chembl_id": "CHEMBL1287935",
+          "parent_name": "VERUCERFONT",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Corticotropin releasing factor receptor 1 antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:21074436",
+            "PubMed:23294766"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4874"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 2,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT01814332",
+              "brief_title": "Analyzing Female Trauma Exposed Responses to a Medication",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2010-01-01",
+              "interventions": [
+                "DRUG:GSK561679",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT01018992",
+              "brief_title": "Evaluation of GSK561679 in Women With Post-Traumatic Stress Disorder",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2009-12",
+              "interventions": [
+                "DRUG:GSK561679",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": false
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL514270",
+          "name": "EMICERFONT",
+          "parent_chembl_id": "CHEMBL514270",
+          "parent_name": "EMICERFONT",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Corticotropin releasing factor receptor 1 antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:18989952",
+            "PubMed:23294766"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4946"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1819077",
+          "name": "ONO-2333MS",
+          "parent_chembl_id": "CHEMBL1819077",
+          "parent_name": "ONO-2333MS",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Corticotropin releasing factor receptor 1 antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:23294766"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4971"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

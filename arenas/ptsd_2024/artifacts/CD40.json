@@ -1,0 +1,543 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:40Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:CD40",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "a052af49adb81ad3a12425ee5452e2a459c34bb0e982b82e71e7618fbed990ad",
+    "committed_at_utc": "2026-12-09T01:33:40Z"
+  },
+  "reveal": {
+    "salt": "409ecd9571a740b69852e6aaccc188e4",
+    "artifact_sha256": "a8ccc863964eeafc71e4a05a59780aad983fec7b2918511e532e5d821a6eedc4",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:CD40",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "CD40",
+      "approved_symbol": "CD40",
+      "approved_name": "CD40 molecule",
+      "matched_via_alias": null,
+      "locus": "90",
+      "band": "20q13.12",
+      "paper_score": 26,
+      "tier": 2,
+      "ensembl_id": "ENSG00000101017",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P25942"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "Advanced Clinical",
+          "GO CC high conf",
+          "UniProt loc med conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Half-life Data",
+          "Small Molecule Binder"
+        ],
+        "OC": [
+          "Advanced Clinical"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 10,
+        "unique_molecules": 10,
+        "unique_parent_molecules": 10,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL3990028",
+          "name": "BLESELUMAB",
+          "parent_chembl_id": "CHEMBL3990028",
+          "parent_name": "BLESELUMAB",
+          "drug_type": "Antibody",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 inhibitor",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:29679478",
+            "PubMed:31509331"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7958"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297718",
+          "name": "CD40 LIGAND",
+          "parent_chembl_id": "CHEMBL4297718",
+          "parent_name": "CD40 LIGAND",
+          "drug_type": "Unknown",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:19426221"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8769"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297721",
+          "name": "CDX-1140",
+          "parent_chembl_id": "CHEMBL4297721",
+          "parent_name": "CDX-1140",
+          "drug_type": "Unknown",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:30382327"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8868"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1743005",
+          "name": "DACETUZUMAB",
+          "parent_chembl_id": "CHEMBL1743005",
+          "parent_name": "DACETUZUMAB",
+          "drug_type": "Antibody",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 inhibitor",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:21810918"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5993"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4594517",
+          "name": "GILORALIMAB",
+          "parent_chembl_id": "CHEMBL4594517",
+          "parent_name": "GILORALIMAB",
+          "drug_type": "Antibody",
+          "max_stage": "PHASE_1",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "Other:https://ascopubs.org/doi/abs/10.1200/JCO.2020.38.15_suppl.TPS3147"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9218"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4298210",
+          "name": "ISCALIMAB",
+          "parent_chembl_id": "CHEMBL4298210",
+          "parent_name": "ISCALIMAB",
+          "drug_type": "Antibody",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 inhibitor",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "Other:https://www.novartis.com/news/media-releases/novartis-presents-first-its-kind-histology-data-iscalimab-cfz533-suggesting-extended-survival-transplanted-organs-may-be-possible",
+            "PubMed:29665205"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7957"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1743038",
+          "name": "LUCATUMUMAB",
+          "parent_chembl_id": "CHEMBL1743038",
+          "parent_name": "LUCATUMUMAB",
+          "drug_type": "Antibody",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:26758550"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "6423"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2109475",
+          "name": "PG-102",
+          "parent_chembl_id": "CHEMBL2109475",
+          "parent_name": "PG-102",
+          "drug_type": "Unknown",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 inhibitor",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:25795759"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "6119"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2109477",
+          "name": "SELICRELUMAB",
+          "parent_chembl_id": "CHEMBL2109477",
+          "parent_name": "SELICRELUMAB",
+          "drug_type": "Antibody",
+          "max_stage": "PHASE_1_2",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "Other:https://www.cancer.gov/publications/dictionaries/cancer-drug?cdrid=588974",
+            "PubMed:26386124"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7092"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297888",
+          "name": "SOTIGALIMAB",
+          "parent_chembl_id": "CHEMBL4297888",
+          "parent_name": "SOTIGALIMAB",
+          "drug_type": "Antibody",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Tumor necrosis factor receptor superfamily member 5 agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "Other:https://cancerres.aacrjournals.org/content/76/14_Supplement/5004",
+            "PubMed:33387490",
+            "PubMed:33392713"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8254"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

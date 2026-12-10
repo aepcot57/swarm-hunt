@@ -1,0 +1,54 @@
+{
+  "generated_at_utc": "2026-12-09T17:37:28Z",
+  "gene": "PEBP1",
+  "uniprot": "P30086",
+  "gpu_tier": "TIER_A_READY_TO_DOCK",
+  "severe_constraint_liability": false,
+  "gnomad_loeuf": 1.123,
+  "target_family": "Phosphatidylethanolamine-binding protein 1 (RKIP)",
+  "therapeutic_hypothesis": "Modulates Raf-1/MAPK-ERK and GRK2 signaling in synaptic plasticity and GPCR desensitization; compact 187-aa globular fold with well-defined ligand-binding pocket (AF pLDDT 97.3, 4 PDBs).",
+  "pocket_strategy": "Full-length compact domain (residues 1-187), canonical anion/phospholipid pocket (Asp70/His86/Tyr120; 1.75 A X-ray PDB 1BEH bound to cacodylate [CAC] in the phosphoethanolamine pocket; physiological ligand O-phosphoethanolamine, CAS 1071-23-4, SMILES NCCOP(=O)(O)O, is co-crystallized in PDB 1BD9).",
+  "full_length_aa": 187,
+  "domain_slice": {
+    "label": "full_length",
+    "start_residue": 1,
+    "end_residue": 187,
+    "slice_length_aa": 187,
+    "fasta_file": "PEBP1_full_length.fasta"
+  },
+  "structures": {
+    "experimental_pdb_ids": [
+      "1BD9",
+      "1BEH",
+      "2L7W",
+      "2QYQ"
+    ],
+    "alphafold_entry": "AF-P30086-F1",
+    "alphafold_mean_plddt": 97.31,
+    "alphafold_cif_url": "https://alphafold.ebi.ac.uk/files/AF-P30086-F1-model_v6.cif"
+  },
+  "positive_control": {
+    "name": "Locostatin (RKIP pocket binder reference; covalent His86 Michael acceptor)",
+    "chembl_id": null,
+    "pubchem_cid": 5702600,
+    "cas": "90719-30-5",
+    "smiles": "C/C=C/C(=O)N1[C@H](COC1=O)Cc2ccccc2",
+    "role": "Literature RKIP pocket localization reference (PubChem CID 5702600; note covalent His86 reactivity — pair with non-covalent PDB 1BEH cacodylate [CAC] pocket coordinates / PDB 1BD9 O-phosphoethanolamine complex for Gate-0 calibration)"
+  },
+  "boltz2_control_yaml": "PEBP1_boltz2_control.yaml",
+  "triple_gate_protocol": {
+    "gate_0_calibration": "Enrichment Factor EF1% >= 3.0 on positive control + property-matched decoys before scoring library",
+    "gate_1_fast_consensus": "GNINA CNNscore >= 0.65 AND DiffDock confidence >= 0.0 within 4.0A centroid on CNS_REPURPOSING_LIBRARY_V1 -> top 30",
+    "gate_2_boltz2_cofold": "Boltz-2 (MIT) co-folding on domain slice -> ipTM >= 0.70, affinity_prob >= 0.60, MMFF94s ligand strain < 5.0 kcal/mol, >= 1 polar PLIF contact -> top 5",
+    "gate_3_openmm_md": "10 ns explicit-solvent OpenMM MD (Amber14/OpenFF) -> ligand RMSD < 2.5A + independent 2nd GPU blind rerun via crosscheck_core"
+  },
+  "wet_lab_assay": {
+    "assay_type": "NanoDSF Thermal Shift (Tm) + Surface Plasmon Resonance (SPR) direct binding to recombinant human PEBP1",
+    "providers": [
+      "Reaction Biology",
+      "Charles River / WuXi Biophysical Panel"
+    ],
+    "estimated_cost_usd_per_compound": "$600–$1,500 (direct biophysical binding KD)"
+  },
+  "label": "research synthesis, not medical advice"
+}

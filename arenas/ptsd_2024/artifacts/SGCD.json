@@ -1,0 +1,82 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:38Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:SGCD",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "db7af98a06bf4929cd359e70f4b7cefe392be25cf0fa9ba8e8ed432c76877fbe",
+    "committed_at_utc": "2026-12-09T01:32:38Z"
+  },
+  "reveal": {
+    "salt": "55a711e73732b958fce0e49c5385558e",
+    "artifact_sha256": "7bcfd7633fd421ac5438258616cdaf9734f8b469643a1cd927b045a10f447fcd",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:SGCD",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "SGCD",
+      "approved_symbol": "SGCD",
+      "approved_name": "sarcoglycan delta",
+      "matched_via_alias": null,
+      "locus": "33",
+      "band": "5q33.2",
+      "paper_score": 23,
+      "tier": 1,
+      "ensembl_id": "ENSG00000170624",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q92629"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "GO CC high conf",
+          "UniProt loc med conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Half-life Data"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

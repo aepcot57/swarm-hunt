@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+data/cache/
+data/gpu_work/
+*.xlsx
+*.lock
+active_leases.json
+broker_private/

@@ -1,0 +1,77 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:AMIGO3",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "0612b08ce5f1317c79c0a41805cf3a8231a8abd9dc32eab4de771b575c9ef774",
+    "committed_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "reveal": {
+    "salt": "176744ff586a4436b1444c92c4191230",
+    "artifact_sha256": "d74b9c8ebf82382b645ea2561646bd2ea44e6810e0ddbd88dc764fc8ee6ad5d3",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:AMIGO3",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "AMIGO3",
+      "approved_symbol": "AMIGO3",
+      "approved_name": "adhesion molecule with Ig like domain 3",
+      "matched_via_alias": null,
+      "locus": "18",
+      "band": "3p21.31",
+      "paper_score": 21,
+      "tier": 2,
+      "ensembl_id": "ENSG00000176020",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q86WK7"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "UniProt SigP or TMHMM"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

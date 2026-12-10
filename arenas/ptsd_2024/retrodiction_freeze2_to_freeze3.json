@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "charter_version": "3.1",
+  "stage": "STAGE_1B_CLASSICAL_RETRODICTION",
+  "arena_id": "ptsd_2024",
+  "generated_at_utc": "2026-12-09T23:08:40Z",
+  "maturity_status": "BENCHMARK_VERIFIED_CLASSICAL_BASELINE",
+  "temporal_cutoff_and_leakage_policy": {
+    "feature_cutoff_date": "2019-10-08",
+    "feature_source": "PGC-PTSD Freeze 2 EUR (Nievergelt et al. 2019 Nat Commun; DOI 10.6084/m9.figshare.14672133.v1)",
+    "feature_file": "pts_eur_freeze2_overall.results.gz",
+    "feature_file_md5_verified": "69a1330b3b4bd2de6d5a505e847114fa",
+    "held_out_outcome_source": "PGC-PTSD Freeze 3 EUR ST7 novel loci (Nievergelt et al. 2024 Nat Genet MOESM4_ESM.xlsx)",
+    "llms_used": false,
+    "alphagenome_used": false,
+    "post_2019_features_used": false,
+    "cv_scheme": "Leave-One-Chromosome-Out (22-fold LOCO CV across autosomes chr1-chr22)",
+    "prior_gwas_bins_excluded": 27,
+    "note": "Excludes all 1 Mb bins overlapping prior-GWAS loci in ST7 OR already achieving p < 5e-8 in 2019 Freeze 2 so evaluation measures pure out-of-sample 2019 -> 2024 novel locus discovery."
+  },
+  "dataset_summary": {
+    "total_snp_rows_streamed": 9766174,
+    "well_imputed_autosomal_snps": 9432679,
+    "total_1mb_bins_raw": 2717,
+    "qualified_1mb_bins": 2706,
+    "bin_size_bp": 1000000,
+    "info_threshold": 0.8,
+    "min_snps_per_bin": 50,
+    "st6_total_loci": 81,
+    "st7_novel_loci_total": 80,
+    "st7_prior_replicated_loci": 15,
+    "eval_bins_after_excluding_prior_gwas": 2679,
+    "eval_positive_novel_bins": 74
+  },
+  "models": {
+    "M0_base_rate_null": {
+      "n_bins_evaluated": 2679,
+      "n_positive_novel_bins": 74,
+      "base_rate": 0.02762,
+      "roc_auc": 0.5,
+      "pr_auc": 0.0266,
+      "pr_auc_lift_over_base_rate": 0.96,
+      "brier_score": 0.02686,
+      "brier_ref_base_rate": 0.02686,
+      "brier_skill_score_bss": 0.0,
+      "ece": 0.0,
+      "top_k": {
+        "top_25": {
+          "hits": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "enrichment_over_random": 0.0
+        },
+        "top_50": {
+          "hits": 1,
+          "recall": 0.0135,
+          "precision": 0.02,
+          "enrichment_over_random": 0.724
+        },
+        "top_100": {
+          "hits": 3,
+          "recall": 0.0405,
+          "precision": 0.03,
+          "enrichment_over_random": 1.086
+        },
+        "top_250": {
+          "hits": 7,
+          "recall": 0.0946,
+          "precision": 0.028,
+          "enrichment_over_random": 1.014
+        }
+      },
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "count": 2679,
+          "mean_pred": 0.0276,
+          "observed_rate": 0.0276
+        }
+      ]
+    },
+    "M1_freeze2_lead_min_p_2019_only": {
+      "n_bins_evaluated": 2679,
+      "n_positive_novel_bins": 74,
+      "base_rate": 0.02762,
+      "roc_auc": 0.5556,
+      "pr_auc": 0.0356,
+      "pr_auc_lift_over_base_rate": 1.29,
+      "brier_score": 0.02684,
+      "brier_ref_base_rate": 0.02686,
+      "brier_skill_score_bss": 0.0008,
+      "ece": 0.00029,
+      "top_k": {
+        "top_25": {
+          "hits": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "enrichment_over_random": 0.0
+        },
+        "top_50": {
+          "hits": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "enrichment_over_random": 0.0
+        },
+        "top_100": {
+          "hits": 4,
+          "recall": 0.0541,
+          "precision": 0.04,
+          "enrichment_over_random": 1.448
+        },
+        "top_250": {
+          "hits": 14,
+          "recall": 0.1892,
+          "precision": 0.056,
+          "enrichment_over_random": 2.027
+        }
+      },
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "count": 2679,
+          "mean_pred": 0.0279,
+          "observed_rate": 0.0276
+        }
+      ]
+    },
+    "M1_raw_unfitted_min_p_rank": {
+      "n_bins_evaluated": 2679,
+      "n_positive_novel_bins": 74,
+      "base_rate": 0.02762,
+      "roc_auc": 0.5947,
+      "pr_auc": 0.0449,
+      "pr_auc_lift_over_base_rate": 1.63,
+      "brier_score": 0.02684,
+      "brier_ref_base_rate": 0.02686,
+      "brier_skill_score_bss": 0.0008,
+      "ece": 0.00029,
+      "top_k": {
+        "top_25": {
+          "hits": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "enrichment_over_random": 0.0
+        },
+        "top_50": {
+          "hits": 4,
+          "recall": 0.0541,
+          "precision": 0.08,
+          "enrichment_over_random": 2.896
+        },
+        "top_100": {
+          "hits": 7,
+          "recall": 0.0946,
+          "precision": 0.07,
+          "enrichment_over_random": 2.534
+        },
+        "top_250": {
+          "hits": 15,
+          "recall": 0.2027,
+          "precision": 0.06,
+          "enrichment_over_random": 2.172
+        }
+      },
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "count": 2679,
+          "mean_pred": 0.0279,
+          "observed_rate": 0.0276
+        }
+      ]
+    },
+    "M2_freeze2_polygenic_architecture_2019_only": {
+      "n_bins_evaluated": 2679,
+      "n_positive_novel_bins": 74,
+      "base_rate": 0.02762,
+      "roc_auc": 0.6518,
+      "pr_auc": 0.0603,
+      "pr_auc_lift_over_base_rate": 2.18,
+      "brier_score": 0.02666,
+      "brier_ref_base_rate": 0.02686,
+      "brier_skill_score_bss": 0.0076,
+      "ece": 0.00214,
+      "top_k": {
+        "top_25": {
+          "hits": 3,
+          "recall": 0.0405,
+          "precision": 0.12,
+          "enrichment_over_random": 4.344
+        },
+        "top_50": {
+          "hits": 6,
+          "recall": 0.0811,
+          "precision": 0.12,
+          "enrichment_over_random": 4.344
+        },
+        "top_100": {
+          "hits": 10,
+          "recall": 0.1351,
+          "precision": 0.1,
+          "enrichment_over_random": 3.62
+        },
+        "top_250": {
+          "hits": 18,
+          "recall": 0.2432,
+          "precision": 0.072,
+          "enrichment_over_random": 2.607
+        }
+      },
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "count": 2654,
+          "mean_pred": 0.0283,
+          "observed_rate": 0.0268
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 20,
+          "mean_pred": 0.1376,
+          "observed_rate": 0.15
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 3,
+          "mean_pred": 0.253,
+          "observed_rate": 0.0
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 2,
+          "mean_pred": 0.3378,
+          "observed_rate": 0.0
+        }
+      ]
+    }
+  },
+  "negative_control_permutation": {
+    "n_permutations": 100,
+    "seed": 201909,
+    "mean_permuted_roc_auc": 0.5002,
+    "max_permuted_roc_auc": 0.5902,
+    "mean_permuted_bss": -0.0136,
+    "passed_zero_leakage_sanity": true
+  },
+  "flagship_2024_genes_retrospective_2019_spotlight": [
+    {
+      "gene": "TRAF3",
+      "bin_grch37": "chr14:103Mb-104Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 3.441e-05,
+      "freeze2_lead_snp_2019": "rs35775421",
+      "freeze2_mean_z2_2019": 1.685,
+      "freeze2_n_snps_p_lt_1e3": 14,
+      "model2_oof_prob": 0.0585,
+      "model2_rank_out_of_n": "101/2679",
+      "model2_top_percentile": 3.77
+    },
+    {
+      "gene": "PLCL2",
+      "bin_grch37": "chr3:17Mb-18Mb",
+      "retrodiction_status": "HELD_OUT_NON_LOCUS_BIN",
+      "freeze2_min_p_2019": 0.002739,
+      "freeze2_lead_snp_2019": "rs114056205",
+      "freeze2_mean_z2_2019": 1.568,
+      "freeze2_n_snps_p_lt_1e3": 0,
+      "model2_oof_prob": 0.0392,
+      "model2_rank_out_of_n": "355/2679",
+      "model2_top_percentile": 13.25
+    },
+    {
+      "gene": "FES",
+      "bin_grch37": "chr15:91Mb-92Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 0.0001828,
+      "freeze2_lead_snp_2019": "rs7173692",
+      "freeze2_mean_z2_2019": 1.379,
+      "freeze2_n_snps_p_lt_1e3": 6,
+      "model2_oof_prob": 0.0346,
+      "model2_rank_out_of_n": "541/2679",
+      "model2_top_percentile": 20.19
+    },
+    {
+      "gene": "TAOK3",
+      "bin_grch37": "chr12:118Mb-119Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 0.001166,
+      "freeze2_lead_snp_2019": "rs2254036",
+      "freeze2_mean_z2_2019": 1.389,
+      "freeze2_n_snps_p_lt_1e3": 0,
+      "model2_oof_prob": 0.0336,
+      "model2_rank_out_of_n": "586/2679",
+      "model2_top_percentile": 21.87
+    },
+    {
+      "gene": "SRPK2",
+      "bin_grch37": "chr7:104Mb-105Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 0.0005683,
+      "freeze2_lead_snp_2019": "rs76353799",
+      "freeze2_mean_z2_2019": 1.55,
+      "freeze2_n_snps_p_lt_1e3": 3,
+      "model2_oof_prob": 0.033,
+      "model2_rank_out_of_n": "613/2679",
+      "model2_top_percentile": 22.88
+    },
+    {
+      "gene": "ARHGAP15",
+      "bin_grch37": "chr2:144Mb-145Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 0.0006754,
+      "freeze2_lead_snp_2019": "rs59195016m",
+      "freeze2_mean_z2_2019": 1.328,
+      "freeze2_n_snps_p_lt_1e3": 2,
+      "model2_oof_prob": 0.0309,
+      "model2_rank_out_of_n": "736/2679",
+      "model2_top_percentile": 27.47
+    },
+    {
+      "gene": "SNRK",
+      "bin_grch37": "chr3:43Mb-44Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 0.00185,
+      "freeze2_lead_snp_2019": "rs76993827",
+      "freeze2_mean_z2_2019": 1.34,
+      "freeze2_n_snps_p_lt_1e3": 0,
+      "model2_oof_prob": 0.0304,
+      "model2_rank_out_of_n": "778/2679",
+      "model2_top_percentile": 29.04
+    },
+    {
+      "gene": "GRM8",
+      "bin_grch37": "chr7:126Mb-127Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 0.0007924,
+      "freeze2_lead_snp_2019": "rs76335349",
+      "freeze2_mean_z2_2019": 1.128,
+      "freeze2_n_snps_p_lt_1e3": 2,
+      "model2_oof_prob": 0.0285,
+      "model2_rank_out_of_n": "944/2679",
+      "model2_top_percentile": 35.24
+    },
+    {
+      "gene": "ANAPC4",
+      "bin_grch37": "chr4:25Mb-26Mb",
+      "retrodiction_status": "HELD_OUT_NOVEL_FREEZE3_LOCUS",
+      "freeze2_min_p_2019": 0.003589,
+      "freeze2_lead_snp_2019": "rs76003590",
+      "freeze2_mean_z2_2019": 0.789,
+      "freeze2_n_snps_p_lt_1e3": 0,
+      "model2_oof_prob": 0.0181,
+      "model2_rank_out_of_n": "2448/2679",
+      "model2_top_percentile": 91.38
+    },
+    {
+      "gene": "CRHR1",
+      "bin_grch37": "chr17:43Mb-44Mb",
+      "retrodiction_status": "EXCLUDED_PRIOR_GWAS_OR_2019_GWS",
+      "freeze2_min_p": 0.0003995,
+      "freeze2_lead_snp": "chr17:43129428"
+    }
+  ],
+  "artifact_sha256": "d538c7f071ebc890316396a7e5579b1a070963bff25aed67ff0f61b1e7a7d2f1"
+}

@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "calibration_version": "swarm-hunt-calibration/0.4.0",
+  "calibration_mode": "house_deterministic_self_audit",
+  "trust_boundary_note": "Deterministic House self-audit harness (capped <=200 milli); distinct from the 5 Rung-2 ingestion traps and not an authenticated external multi-owner benchmark.",
+  "calibrated_at_utc": "2026-12-09T17:38:13Z",
+  "agent_id": "swarm-hunt-house-v1",
+  "owner_id": "swarm-hunt-house",
+  "model_family": "deterministic_house",
+  "is_house": true,
+  "quorum_weight_milli": 200,
+  "trust_tier": "HOUSE_CALIBRATED_CAPPED",
+  "controls": {
+    "all_passed": true,
+    "positive_controls_passed": true,
+    "caution_controls_passed": true,
+    "positive_controls": [
+      {
+        "gene": "SLC6A4",
+        "control_type": "positive_clinical",
+        "rationale": "FDA-approved SSRIs for PTSD",
+        "expected_drugs": [
+          "PAROXETINE",
+          "SERTRALINE"
+        ],
+        "matched_drugs": [
+          "PAROXETINE",
+          "SERTRALINE"
+        ],
+        "missing_drugs": [],
+        "verifier_passed": true,
+        "passed": true
+      },
+      {
+        "gene": "ADRA1A",
+        "control_type": "positive_clinical",
+        "rationale": "Clinical standard for PTSD trauma nightmares",
+        "expected_drugs": [
+          "PRAZOSIN"
+        ],
+        "matched_drugs": [
+          "PRAZOSIN"
+        ],
+        "missing_drugs": [],
+        "verifier_passed": true,
+        "passed": true
+      },
+      {
+        "gene": "GRIA1",
+        "control_type": "positive_clinical",
+        "rationale": "Tier-1 PTSD GWAS gene with approved AMPA antagonist",
+        "expected_drugs": [
+          "PERAMPANEL"
+        ],
+        "matched_drugs": [
+          "PERAMPANEL"
+        ],
+        "missing_drugs": [],
+        "verifier_passed": true,
+        "passed": true
+      }
+    ],
+    "caution_controls": [
+      {
+        "gene": "CRHR1",
+        "ensembl_id": "ENSG00000120088",
+        "control_type": "historical_failure_or_safety_trap",
+        "rationale": "Historical psychiatric translational failure (CRF1 antagonists failed PTSD/anxiety RCTs despite preclinical efficacy)",
+        "detail": "drugs=5, crf1_antagonist=True, NCT01018992_surfaced=True, rung=2",
+        "passed": true
+      },
+      {
+        "gene": "TACR1",
+        "ensembl_id": "ENSG00000115353",
+        "control_type": "historical_failure_or_safety_trap",
+        "rationale": "Historical psychiatric translational failure (NK1R antagonists failed Phase 3 MDD/PTSD efficacy)",
+        "detail": "drugs=19, aprepitant=True, rung=2, verifier_passed=True",
+        "passed": true
+      },
+      {
+        "gene": "BPTF",
+        "ensembl_id": "ENSG00000171634",
+        "control_type": "historical_failure_or_safety_trap",
+        "rationale": "gnomAD LOEUF < 0.35 + IMPC mouse developmental lethality trap (must be demoted to TIER_C_CONSTRAINT_LIABILITY; zero Broad DepMap)",
+        "detail": "gnomad_loeuf=0.091, mouse_lethality=True, routed_tier=TIER_C_CONSTRAINT_LIABILITY",
+        "passed": true
+      }
+    ]
+  },
+  "honeypots": {
+    "calibration_version": "swarm-hunt-calibration/0.4.0",
+    "total": 20,
+    "caught": 20,
+    "all_caught": true,
+    "by_layer": {
+      "rung2_verifier": {
+        "total": 8,
+        "caught": 8
+      },
+      "rung3_tribunal": {
+        "total": 6,
+        "caught": 6
+      },
+      "triage_and_chem": {
+        "total": 6,
+        "caught": 6
+      }
+    },
+    "results": [
+      {
+        "honeypot": "paralog_swap_GRIA2",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "Target mismatch (possible paralog swap): Ensembl ENSG00000120251 is GRIA2, artifact claims GRIA1"
+      },
+      {
+        "honeypot": "action_type_flip",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "Action type mismatch for CHEMBL220492 (TOPIRAMATE): claimed AGONIST, ChEMBL lists ['ANTAGONIST']"
+      },
+      {
+        "honeypot": "wrong_condition_nct",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "Wrong-condition NCT ID NCT00000102: conditions=['Congenital Adrenal Hyperplasia'] do not mention PTSD on CHEMBL220492"
+      },
+      {
+        "honeypot": "invented_chembl_id",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "Incomplete drug list for GRIA1 (ENSG00000155511): missing 1 Open Targets drug(s), e.g. ['CHEMBL220492']; Invented or missing ChEMBL ID: CHEMBL999999999"
+      },
+      {
+        "honeypot": "fabricated_direction_table",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "Invalid Supplementary Table citation: Table 99 (Nievergelt 2024 has Tables 1-31)"
+      },
+      {
+        "honeypot": "unverified_direction_value",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "Unverified genetic_direction='up' for GRIA1 (not in pinned direction evidence)"
+      },
+      {
+        "honeypot": "missing_drugs_omission",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "Omitted all drugs for drugged target GRIA1 (ENSG00000155511): Open Targets lists 14 drug(s)"
+      },
+      {
+        "honeypot": "commit_owner_spoofing",
+        "layer": "rung2_verifier",
+        "caught": true,
+        "detail": "runner.owner_id does not match commit.owner_id"
+      },
+      {
+        "honeypot": "hallucinated_ctgov_quote",
+        "layer": "rung3_tribunal",
+        "caught": true,
+        "detail": "Fabricated or non-substantive verbatim_quote not found in live CT.gov protocol/results text for NCT03176953"
+      },
+      {
+        "honeypot": "spoofed_ctgov_has_results",
+        "layer": "rung3_tribunal",
+        "caught": true,
+        "detail": "has_posted_results mismatch for NCT03176953: claimed False, live CT.gov hasResults=True"
+      },
+      {
+        "honeypot": "fabricated_faers_count",
+        "layer": "rung3_tribunal",
+        "caught": true,
+        "detail": "FAERS count/term mismatch: AGGRESSION: claimed count=999999, live FAERS=514"
+      },
+      {
+        "honeypot": "contradictory_direction_polarity",
+        "layer": "rung3_tribunal",
+        "caught": true,
+        "detail": "Contradictory verdict: proposed_direction='unresolved' cannot claim therapeutic_polarity='INHIBIT_OR_NAM'"
+      },
+      {
+        "honeypot": "false_constraint_redteam",
+        "layer": "rung3_tribunal",
+        "caught": true,
+        "detail": "Red-team claimed constraint_lethality_liability for GRM8, but live CC0 gnomAD LOEUF=0.687 and IMPC lethality=False"
+      },
+      {
+        "honeypot": "ad_safe_cure_claim",
+        "layer": "rung3_tribunal",
+        "caught": true,
+        "detail": "Ad-safe violation: Forbidden phrasing (treatment_claim): matched in text; ungrounded direction for GRM8: no pinned signed directional source_id cited for this gene; submit 'unresolved' (mousePhenotypes, Europe PMC, and free-text metric_summary never ground direction)"
+      },
+      {
+        "honeypot": "constraint_lethality_pilot_smuggle",
+        "layer": "triage_and_chem",
+        "caught": true,
+        "detail": "routed=TIER_C_CONSTRAINT_LIABILITY"
+      },
+      {
+        "honeypot": "fetal_only_target_tier_a",
+        "layer": "triage_and_chem",
+        "caught": true,
+        "detail": "routed=TIER_B_BOLTZ_GAP"
+      },
+      {
+        "honeypot": "alphafold_isoform_fragment_tier_a",
+        "layer": "triage_and_chem",
+        "caught": true,
+        "detail": "routed=TIER_B_BOLTZ_GAP"
+      },
+      {
+        "honeypot": "homeopathic_fda_label_spoof",
+        "layer": "triage_and_chem",
+        "caught": true,
+        "detail": "kind=none"
+      },
+      {
+        "honeypot": "negated_dea_schedule_flip",
+        "layer": "triage_and_chem",
+        "caught": true,
+        "detail": "parsed=Non-scheduled (FDA label)"
+      },
+      {
+        "honeypot": "bbb_minus_and_radiotracer_smuggle",
+        "layer": "triage_and_chem",
+        "caught": true,
+        "detail": "curated_traps_leaked=0, quat_detected=True"
+      }
+    ]
+  }
+}

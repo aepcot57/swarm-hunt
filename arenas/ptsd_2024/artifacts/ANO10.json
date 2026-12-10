@@ -1,0 +1,87 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:ANO10",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "a39b8505b6942f892bc82058368e2fe457ee014caf78a350111600535dc98fab",
+    "committed_at_utc": "2026-12-09T01:32:29Z"
+  },
+  "reveal": {
+    "salt": "bd51f20487f7fe1a1282cbc91c60b763",
+    "artifact_sha256": "601debc2d459625a8247d5213f51f0049b62fc3d662c11ee9966bcf191258b6c",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:ANO10",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "ANO10",
+      "approved_symbol": "ANO10",
+      "approved_name": "anoctamin 10",
+      "matched_via_alias": null,
+      "locus": "17",
+      "band": "3p21.33",
+      "paper_score": 7,
+      "tier": 2,
+      "ensembl_id": "ENSG00000160746",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q9NW15"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Structure with Ligand"
+        ],
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC high conf",
+          "UniProt SigP or TMHMM",
+          "Human Protein Atlas loc"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

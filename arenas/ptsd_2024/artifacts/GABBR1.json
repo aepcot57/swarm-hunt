@@ -1,0 +1,556 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:55Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:GABBR1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "961ad426b305f568cdd33c0672de0df879025c73d332d8bb2b7faaf49679bf45",
+    "committed_at_utc": "2026-12-09T01:32:55Z"
+  },
+  "reveal": {
+    "salt": "22c4419cac182d6d57cfaf741be5bd91",
+    "artifact_sha256": "754e875af515b0828e9f10d5fb8aad6b74a0a579a2d374eef72861fe3eca1632",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:GABBR1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "GABBR1",
+      "approved_symbol": "GABBR1",
+      "approved_name": "gamma-aminobutyric acid type B receptor subunit 1",
+      "matched_via_alias": null,
+      "locus": "35",
+      "band": "6p22.1",
+      "paper_score": 25,
+      "tier": 2,
+      "ensembl_id": "ENSG00000204681",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q9UBS5"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Approved Drug",
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC high conf",
+          "UniProt loc med conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 7,
+        "unique_molecules": 7,
+        "unique_parent_molecules": 6,
+        "late_stage_molecules": 5,
+        "molecules_with_ctgov_hits": 3,
+        "total_ctgov_study_links": 3,
+        "drug_intervention_ctgov_studies": 1
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL1342",
+          "name": "OXYBATE",
+          "parent_chembl_id": "CHEMBL1342",
+          "parent_name": "OXYBATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "GABA-B receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct GABBR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:23065655",
+            "DailyMed:setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca#nlm34090-1",
+            "FDA:label/2020/212690s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "respiratory toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "misuse",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 2,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT00330291",
+              "brief_title": "Xyrem for Treatment Refractory Insomnia Due to PTSD",
+              "overall_status": "WITHDRAWN",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2005-08",
+              "interventions": [
+                "DRUG:Xyrem"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT04508166",
+              "brief_title": "Towards a Post-exposition Pharmacological Prophylaxis for Post-traumatic Stress Disorder",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2021-10-01",
+              "interventions": [
+                "DRUG:Dexmedetomidine",
+                "DRUG:Gamma-Hydroxybutyrate",
+                "DRUG:Placebo",
+                "BEHAVIORAL:Experimental Model Trauma Film"
+              ],
+              "is_drug_intervention_match": false
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "[Combo-product FDA label only] WARNING: CENTRAL NERVOUS SYSTEM (CNS) DEPRESSION and ABUSE AND MISUSE. Central Nervous System Depression Sodium oxybate is a CNS depressant. In clinical trials at recommended doses…",
+          "fda_label_match_kind": "combination_only",
+          "controlled_substance_label": "Schedule III (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200682",
+          "name": "SODIUM OXYBATE",
+          "parent_chembl_id": "CHEMBL1342",
+          "parent_name": "OXYBATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "GABA-B receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct GABBR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:23065655",
+            "DailyMed:setid=926eb076-a4a8-45e4-91ef-411f0aa4f3ca#nlm34090-1",
+            "FDA:label/2020/212690s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "N01AX11",
+            "N07XX04"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1305"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "respiratory toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "misuse",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 2,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT00330291",
+              "brief_title": "Xyrem for Treatment Refractory Insomnia Due to PTSD",
+              "overall_status": "WITHDRAWN",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2005-08",
+              "interventions": [
+                "DRUG:Xyrem"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT04508166",
+              "brief_title": "Towards a Post-exposition Pharmacological Prophylaxis for Post-traumatic Stress Disorder",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2021-10-01",
+              "interventions": [
+                "DRUG:Dexmedetomidine",
+                "DRUG:Gamma-Hydroxybutyrate",
+                "DRUG:Placebo",
+                "BEHAVIORAL:Experimental Model Trauma Film"
+              ],
+              "is_drug_intervention_match": false
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "[Combo-product FDA label only] WARNING: CENTRAL NERVOUS SYSTEM (CNS) DEPRESSION and ABUSE AND MISUSE. Central Nervous System Depression Sodium oxybate is a CNS depressant. In clinical trials at recommended doses…",
+          "fda_label_match_kind": "combination_only",
+          "controlled_substance_label": "Schedule III (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL701",
+          "name": "BACLOFEN",
+          "parent_chembl_id": "CHEMBL701",
+          "parent_name": "BACLOFEN",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "GABA-B receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct GABBR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:11168554",
+            "Wikipedia:Baclofen"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "M03BX01"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1306"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "musculoskeletal toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "psychiatric toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 1,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT05877807",
+              "brief_title": "Effect of Baclofen to Prevent Post-Traumatic Stress Disorder",
+              "overall_status": "COMPLETED",
+              "phases": [],
+              "start_date": "2023-09-03",
+              "interventions": [
+                "DRUG:Baclofen",
+                "OTHER:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": -1.52,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "Abrupt discontinuation of intrathecal baclofen, regardless of the cause, has resulted in sequelae that include high fever, altered mental status, exaggerated rebound spasticity, an…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL301742",
+          "name": "ARBACLOFEN",
+          "parent_chembl_id": "CHEMBL301742",
+          "parent_name": "ARBACLOFEN",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "GABA-B receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct GABBR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:24272415"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5670"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2107312",
+          "name": "ARBACLOFEN PLACARBIL",
+          "parent_chembl_id": "CHEMBL2107312",
+          "parent_name": "ARBACLOFEN PLACARBIL",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "GABA-B receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct GABBR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:19502531"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5694"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL448343",
+          "name": "LESOGABERAN",
+          "parent_chembl_id": "CHEMBL448343",
+          "parent_name": "LESOGABERAN",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "GABA-B receptor 1 agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:20655487",
+            "Other:http://www.ncats.nih.gov/files/AZD3355.pdf"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5105",
+            "5106"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL112797",
+          "name": "SGS-742",
+          "parent_chembl_id": "CHEMBL112797",
+          "parent_name": "SGS-742",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "GABA-B receptor antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct GABBR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:19616185",
+            "PubMed:15451390",
+            "PubMed:15857622"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8113"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

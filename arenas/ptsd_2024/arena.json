@@ -1,0 +1,97 @@
+{
+  "arena_id": "ptsd_2024",
+  "title": "PTSD Gene-to-Drug Evidence Board",
+  "subtitle": "Season 1 Alpha · 43 prioritized Tier-1 genes from Nievergelt et al. (2024) (47 Tier-1 rows + 82 Tier-2 rows in Supp Data 4 = 129-gene working set) · Rung-2 verified snapshot, local review queue & unexecuted GPU protocol specs",
+  "condition": "PTSD",
+  "status": "Season 1 Alpha · Static Rung-2 target-triage snapshot (1 House baseline agent, 0 Rung-3 tasks, 0 GPU runs completed; unsigned local CLI prototype)",
+  "funding_model": "Non-commercial open science (ad-free v1; $0 static hosting on Cloudflare Pages)",
+  "rung_cap": 3,
+  "output_license": "CC BY-SA 4.0 (satisfies ChEMBL CC BY-SA 3.0 share-alike; no PGC summary statistics redistributed)",
+  "disclaimer": "research synthesis, not medical advice",
+  "crisis_line": "Veterans Crisis Line: dial 988, then press 1 (free, confidential, 24/7).",
+  "pinned_versions": {
+    "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+    "open_targets": "26.09",
+    "chembl": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "ctgov_snapshot": "2026-12-09",
+    "europepmc_snapshot": "2026-12-09",
+    "openfda_snapshot": "2026-12-09",
+    "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+    "alphafold_db": "v6",
+    "rcsb_pdb_snapshot": "2026-12-09",
+    "uniprot_snapshot": "2026-12-09",
+    "b3db_tsv_sha256": "e3818079a0ff0665ea480cad891bee34990d14856bd62e6e50ed015168ebb512",
+    "upstream_responses_hashed": "643",
+    "direction_evidence_source": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM4_ESM.xlsx",
+    "moesm4_sha256": "028bffae8a8d3f7a33ab87f340f34c5541577db321bfd22e6cd821d2b90cbdf3",
+    "direction_evidence_sha256": "5947ccfde05e7c169b90c03bdf9022f382691f57a61652b82751ebc6e49a8ab2"
+  },
+  "attributions": [
+    {
+      "name": "Nievergelt et al. (2024) Supplementary Data 4",
+      "license": "Nature Genetics 56:792-808 · US Government work (PD in US; PGC summary stats NOT hosted)",
+      "url": "https://www.nature.com/articles/s41588-024-01707-9"
+    },
+    {
+      "name": "Open Targets Platform",
+      "license": "CC0 1.0 (Open Targets-produced annotations; third-party data retains owner terms below)",
+      "url": "https://platform.opentargets.org/"
+    },
+    {
+      "name": "ChEMBL (ChEMBL_37)",
+      "license": "CC BY-SA 3.0 (https://www.ebi.ac.uk/chembl/ · derived outputs published under CC BY-SA 4.0)",
+      "url": "https://www.ebi.ac.uk/chembl/"
+    },
+    {
+      "name": "gnomAD v4 (LOF Constraint LOEUF via Open Targets)",
+      "license": "CC0 1.0",
+      "url": "https://gnomad.broadinstitute.org/"
+    },
+    {
+      "name": "GTEx Portal (Adult Brain Expression TPM via Open Targets)",
+      "license": "GTEx Open Access Summary Data (dbGaP phs000424 · filtered/derived by adult brain region)",
+      "url": "https://gtexportal.org/"
+    },
+    {
+      "name": "IMPC / MGI (Mouse Knockout Phenotypes via Open Targets)",
+      "license": "CC BY 4.0 (filtered/summarized for behavior & lethality flags)",
+      "url": "https://www.mousephenotype.org/"
+    },
+    {
+      "name": "ClinicalTrials.gov API v2",
+      "license": "US Government Public Domain (NOTICE: data shown were modified/derived from ClinicalTrials.gov; dated snapshot)",
+      "url": "https://clinicaltrials.gov/"
+    },
+    {
+      "name": "openFDA Drug Labels & FAERS",
+      "license": "CC0 1.0 (NOTICE: not for clinical decisions; FAERS does not establish causation; label regex != DEA registry)",
+      "url": "https://open.fda.gov/"
+    },
+    {
+      "name": "B3DB (Blood-Brain Barrier Database)",
+      "license": "CC0 1.0 (Meng et al. 2021; compiled from 50 literature sources with known conflicts flagged on dossiers)",
+      "url": "https://github.com/theochem/B3DB"
+    },
+    {
+      "name": "AlphaFold Protein Structure DB (v6)",
+      "license": "CC BY 4.0 (Google DeepMind / EMBL-EBI · derived summary pLDDT/coverage)",
+      "url": "https://alphafold.ebi.ac.uk/"
+    },
+    {
+      "name": "RCSB PDB",
+      "license": "CC0 1.0",
+      "url": "https://www.rcsb.org/"
+    },
+    {
+      "name": "UniProtKB",
+      "license": "CC BY 4.0 (UniProt Consortium · derived domain/TM boundaries)",
+      "url": "https://www.uniprot.org/"
+    },
+    {
+      "name": "Europe PMC Open Access Subset",
+      "license": "Filtered strictly to SA-compatible licenses (CC0, CC BY, CC BY-SA); CC BY-NC/ND excluded",
+      "url": "https://europepmc.org/"
+    }
+  ]
+}

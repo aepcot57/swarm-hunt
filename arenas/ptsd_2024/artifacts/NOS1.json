@@ -1,0 +1,185 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:30Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:NOS1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "aa33e498371d1340f3f5c5262c98715c5c07fd01e2ebaf39d4216f79cd8e18ce",
+    "committed_at_utc": "2026-12-09T01:33:30Z"
+  },
+  "reveal": {
+    "salt": "6605a4f82869b1eeb30ed6297ede3fd4",
+    "artifact_sha256": "c21c23fa36fd64fca8dffdcaa4b7d01a0aae36e9691c58df079828ff787181cc",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:NOS1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "NOS1",
+      "approved_symbol": "NOS1",
+      "approved_name": "nitric oxide synthase 1",
+      "matched_via_alias": null,
+      "locus": "67",
+      "band": "12q24.22",
+      "paper_score": 21,
+      "tier": 1,
+      "ensembl_id": "ENSG00000089250",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P29475"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Advanced Clinical",
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "Druggable Family"
+        ],
+        "AB": [
+          "GO CC high conf",
+          "UniProt loc med conf",
+          "Human Protein Atlas loc"
+        ],
+        "PR": [
+          "UniProt Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 2,
+        "unique_molecules": 2,
+        "unique_parent_molecules": 1,
+        "late_stage_molecules": 2,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL256147",
+          "name": "TILARGININE",
+          "parent_chembl_id": "CHEMBL256147",
+          "parent_name": "TILARGININE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Nitric oxide synthase inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 3,
+          "binding_specificity_note": "Mapped via 3-subunit protein complex in Open Targets/ChEMBL — verify direct NOS1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:17387132",
+            "PubMed:10736276",
+            "PubMed:29301832"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8331"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1256175",
+          "name": "TILARGININE ACETATE",
+          "parent_chembl_id": "CHEMBL256147",
+          "parent_name": "TILARGININE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Nitric oxide synthase inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 3,
+          "binding_specificity_note": "Mapped via 3-subunit protein complex in Open Targets/ChEMBL — verify direct NOS1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:17387132",
+            "PubMed:10736276",
+            "PubMed:29301832"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8332"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:41Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:POLA1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "d94368f2228d874da56f0a83506f04d68f45014a73a2eda054ba16c1147511f6",
+    "committed_at_utc": "2026-12-09T01:33:41Z"
+  },
+  "reveal": {
+    "salt": "51bb634059a6aae4e312a718ee4b8cf2",
+    "artifact_sha256": "8e45d0ee6f86848021cef82302ac78fece6918477723cc26a1f56119f3469351",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:POLA1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "POLA1",
+      "approved_symbol": "POLA1",
+      "approved_name": "DNA polymerase alpha 1, catalytic subunit",
+      "matched_via_alias": null,
+      "locus": "92",
+      "band": "Xp22.11",
+      "paper_score": 22,
+      "tier": 2,
+      "ensembl_id": "ENSG00000101868",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P09884"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Approved Drug",
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "Druggable Family"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 7,
+        "unique_molecules": 7,
+        "unique_parent_molecules": 6,
+        "late_stage_molecules": 5,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL1750",
+          "name": "CLOFARABINE",
+          "parent_chembl_id": "CHEMBL1750",
+          "parent_name": "CLOFARABINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "DNA polymerase (alpha/delta/epsilon) inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 11,
+          "binding_specificity_note": "Mapped via 11-subunit protein complex in Open Targets/ChEMBL — verify direct POLA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:21628579",
+            "PubMed:23115527",
+            "DailyMed:setid=c35903cd-e9eb-4841-93d1-fc14249d1e9f#section-12"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L01BB06"
+          ],
+          "is_cytotoxic_oncology": true,
+          "chembl_mechanism_ids": [
+            "1259",
+            "1879",
+            "1915"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL803",
+          "name": "CYTARABINE",
+          "parent_chembl_id": "CHEMBL803",
+          "parent_name": "CYTARABINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "DNA polymerase (alpha/delta/epsilon) inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 11,
+          "binding_specificity_note": "Mapped via 11-subunit protein complex in Open Targets/ChEMBL — verify direct POLA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=1315f89d-f530-4dff-98e5-27d51617d4a1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L01BC01"
+          ],
+          "is_cytotoxic_oncology": true,
+          "chembl_mechanism_ids": [
+            "1883",
+            "1893",
+            "1916"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "hematological toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "gastrointestinal toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "hepatotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING Only physicians experienced in cancer chemotherapy should use Cytarabine Injection. For induction therapy patients should be treated in a facility with laboratory and suppo…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1096882",
+          "name": "FLUDARABINE PHOSPHATE",
+          "parent_chembl_id": "CHEMBL1096882",
+          "parent_name": "FLUDARABINE PHOSPHATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "DNA polymerase (alpha/delta/epsilon) inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 11,
+          "binding_specificity_note": "Mapped via 11-subunit protein complex in Open Targets/ChEMBL — verify direct POLA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:23115527",
+            "FDA:label/2011/022137s003lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L01BB05"
+          ],
+          "is_cytotoxic_oncology": true,
+          "chembl_mechanism_ids": [
+            "1261",
+            "1917"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "hematological toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING Fludarabine should be administered under the supervision of a qualified physician experienced in the use of antineoplastic therapy. Fludarabine can severely suppress bone m…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL888",
+          "name": "GEMCITABINE",
+          "parent_chembl_id": "CHEMBL888",
+          "parent_name": "GEMCITABINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "DNA polymerase (alpha/delta/epsilon) inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 11,
+          "binding_specificity_note": "Mapped via 11-subunit protein complex in Open Targets/ChEMBL — verify direct POLA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:23115527",
+            "DailyMed:setid=a625c92b-c569-4b98-8d2e-2b3f5e12b34f#section-12"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L01BC05"
+          ],
+          "is_cytotoxic_oncology": true,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1637",
+          "name": "GEMCITABINE HYDROCHLORIDE",
+          "parent_chembl_id": "CHEMBL888",
+          "parent_name": "GEMCITABINE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "DNA polymerase (alpha/delta/epsilon) inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 11,
+          "binding_specificity_note": "Mapped via 11-subunit protein complex in Open Targets/ChEMBL — verify direct POLA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:23115527",
+            "DailyMed:setid=a625c92b-c569-4b98-8d2e-2b3f5e12b34f#section-12"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1260",
+            "1918"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297599",
+          "name": "ASPACYTARABINE",
+          "parent_chembl_id": "CHEMBL4297599",
+          "parent_name": "ASPACYTARABINE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "DNA polymerase (alpha/delta/epsilon) inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 11,
+          "binding_specificity_note": "Mapped via 11-subunit protein complex in Open Targets/ChEMBL — verify direct POLA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=1315f89d-f530-4dff-98e5-27d51617d4a1",
+            "PubMed:31770437"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7833",
+            "8130",
+            "8131"
+          ],
+          "chembl_action_types": [
+            "DISRUPTING AGENT",
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL359164",
+          "name": "TROXACITABINE",
+          "parent_chembl_id": "CHEMBL359164",
+          "parent_name": "TROXACITABINE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "DNA polymerase (alpha/delta/epsilon) inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 11,
+          "binding_specificity_note": "Mapped via 11-subunit protein complex in Open Targets/ChEMBL — verify direct POLA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:19449006",
+            "PubMed:17419604",
+            "PubMed:17608948",
+            "PubMed:7559445",
+            "PubMed:19208827"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5913"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:30Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:GALNT16",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "5e569609741ed3bb76344bb4a3b23f2055640dc5bab59881db04d4d5b5a6e82a",
+    "committed_at_utc": "2026-12-09T01:33:30Z"
+  },
+  "reveal": {
+    "salt": "ae6bbf565dd39bb9b5b250fd3aa11ac5",
+    "artifact_sha256": "19fbba0f6236cb5afce1bbac0366683b7b2627249ba48ea00909776e6c968cd9",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:GALNT16",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "GALNT16",
+      "approved_symbol": "GALNT16",
+      "approved_name": "polypeptide N-acetylgalactosaminyltransferase 16",
+      "matched_via_alias": null,
+      "locus": "73",
+      "band": "14q24.1",
+      "paper_score": 20,
+      "tier": 1,
+      "ensembl_id": "ENSG00000100626",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q8N428"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

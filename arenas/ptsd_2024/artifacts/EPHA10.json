@@ -1,0 +1,145 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:21Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:EPHA10",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "46790700db7bbefcbe23feea827831b40520dfabbf4b447adea51dacc1ec360a",
+    "committed_at_utc": "2026-12-09T01:32:21Z"
+  },
+  "reveal": {
+    "salt": "000eb05549980b0b6407cfd8586df54f",
+    "artifact_sha256": "2ed44c534baf8593f6383daf3910d1ab6b5a78076c950af9ba88a6e79c8d1d63",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:EPHA10",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "EPHA10",
+      "approved_symbol": "EPHA10",
+      "approved_name": "EPH receptor A10",
+      "matched_via_alias": null,
+      "locus": "2",
+      "band": "1p34.3",
+      "paper_score": 21,
+      "tier": 2,
+      "ensembl_id": "ENSG00000183317",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q5JZY3"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Approved Drug",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC high conf",
+          "UniProt SigP or TMHMM"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 1,
+        "unique_molecules": 1,
+        "unique_parent_molecules": 1,
+        "late_stage_molecules": 1,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL24828",
+          "name": "VANDETANIB",
+          "parent_chembl_id": "CHEMBL24828",
+          "parent_name": "VANDETANIB",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "INHIBITOR",
+          "mechanism_of_action": "Ephrin receptor inhibitor",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 13,
+          "binding_specificity_note": "Mapped via 13-subunit protein complex in Open Targets/ChEMBL — verify direct EPHA10 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=4dc7f0af-77fb-4eec-46b9-dd1c2dcb4525#section-13"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L01EX04"
+          ],
+          "is_cytotoxic_oncology": true,
+          "chembl_mechanism_ids": [
+            "683",
+            "984",
+            "1034",
+            "1265",
+            "1519",
+            "1541",
+            "1546"
+          ],
+          "chembl_action_types": [
+            "INHIBITOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: QT PROLONGATION, TORSADES DE POINTES, AND SUDDEN DEATH CAPRELSA can prolong the QT interval. Torsades de pointes and sudden death have occurred in patients receiving CAPRE…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

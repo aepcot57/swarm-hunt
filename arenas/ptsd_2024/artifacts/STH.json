@@ -1,0 +1,73 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:36Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:STH",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "d92f998ae15e6d1db0986f1a038098c091ad9bf7675c84f27e8d5ba51b50d10e",
+    "committed_at_utc": "2026-12-09T01:33:36Z"
+  },
+  "reveal": {
+    "salt": "9c1acb3eb4f0660acfe8639536d6c945",
+    "artifact_sha256": "677350522da6cb037b4cc8757bb979727459a66e5f9b45815fddf6b2886db679",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:STH",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "STH",
+      "approved_symbol": "STH",
+      "approved_name": "saitohin",
+      "matched_via_alias": null,
+      "locus": "82",
+      "band": "17q21.31",
+      "paper_score": 23,
+      "tier": 2,
+      "ensembl_id": "ENSG00000256762",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q8IWL8"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {},
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

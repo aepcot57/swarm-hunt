@@ -1,0 +1,86 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:36Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:WNT3",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "1fe7e638c9bc006a70bbca8c3d599bfaa6355cc3c43831188e7115853aab71a1",
+    "committed_at_utc": "2026-12-09T01:33:36Z"
+  },
+  "reveal": {
+    "salt": "4ec50670fa7917df17a47168fd83cdbf",
+    "artifact_sha256": "75bee96790f0e5b46af668018d6f894e3c0006f1499536307d1fd814eb16ee21",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:WNT3",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "WNT3",
+      "approved_symbol": "WNT3",
+      "approved_name": "Wnt family member 3",
+      "matched_via_alias": null,
+      "locus": "82",
+      "band": "17q21.32",
+      "paper_score": 32,
+      "tier": 2,
+      "ensembl_id": "ENSG00000108379",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P56703"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Structure with Ligand",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC high conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

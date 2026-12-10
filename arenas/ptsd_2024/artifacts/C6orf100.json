@@ -1,0 +1,71 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:38Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:C6orf100",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "2d524acdef1cafc3eeea26b5802f18407800f062545d7ff4fc831c2fa1de5c69",
+    "committed_at_utc": "2026-12-09T01:32:38Z"
+  },
+  "reveal": {
+    "salt": "700efe416610793b69cc77412e8fc775",
+    "artifact_sha256": "83303cef04e034a756167d084495835273d54f0dcdfc06dacac44c98b9f51374",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:C6orf100",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "C6orf100",
+      "approved_symbol": "LINC01556",
+      "approved_name": "long independently transcribed non-coding RNA 1556",
+      "matched_via_alias": "LINC01556",
+      "locus": "35",
+      "band": "6p22.1",
+      "paper_score": 21,
+      "tier": 2,
+      "ensembl_id": "ENSG00000204709",
+      "biotype": "lncRNA",
+      "uniprot_ids": [],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {},
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

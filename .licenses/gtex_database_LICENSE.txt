@@ -1,0 +1,6 @@
+GTEx Portal API v2 License Notification
+Recorded: 2026-12-09
+Please review GTEx Portal terms of use at:
+- https://gtexportal.org/home/license
+- https://gtexportal.org/home/documentationPage#gtexApi
+Used in Swarm Hunt (ptsd_2024) strictly for non-commercial open-science adult brain baseline median TPM queries (normal non-diseased tissues).

@@ -1,0 +1,82 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:34Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:DIMT1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "b47d12088d9a9f99aeb0c66ea9a631d7c3a2e2a8c00b48b1d36b74d32173c072",
+    "committed_at_utc": "2026-12-09T01:32:34Z"
+  },
+  "reveal": {
+    "salt": "02d892a11f541260318260d39237f914",
+    "artifact_sha256": "785e9a07ea30ee9cb8dd75e7d116a0863d7ef07deb85725b86e73cb91b9d250c",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:DIMT1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "DIMT1",
+      "approved_symbol": "DIMT1",
+      "approved_name": "DIM1 rRNA methyltransferase and ribosome maturation factor",
+      "matched_via_alias": null,
+      "locus": "23",
+      "band": "5q12.1",
+      "paper_score": 4,
+      "tier": 2,
+      "ensembl_id": "ENSG00000086189",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q9UNQ2"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Structure with Ligand",
+          "High-Quality Pocket"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

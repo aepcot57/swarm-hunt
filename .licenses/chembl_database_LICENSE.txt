@@ -1,0 +1,4 @@
+ChEMBL Database Terms Notice
+Recorded: 2026-12-08T00:05:00-05:00
+Please review ChEMBL data licensing and terms (CC BY-SA 3.0) at:
+https://chembl.gitbook.io/chembl-interface-documentation/about

@@ -1,0 +1,622 @@
+{
+  "manifest": {
+    "schema_version": "1.0",
+    "benchmark_id": "ptsd_2024_pde4b_vs_pde4d_cr3_selectivity_v1",
+    "arena_id": "ptsd_2024",
+    "built_at_utc": "2026-12-10T04:18:00Z",
+    "maturity_status": "PRE_REGISTERED_BENCHMARK_MANIFEST",
+    "disclaimer": "Research synthesis and computational physics capability benchmark only; zero clinical or therapeutic claims. PDE4B PTSD genetic direction is UNRESOLVED (highest_pip=0.035, gtex_brain_eqtl=False in Supp4; polarity paradox between psychiatric brain eQTL downregulation and mouse Pde4b KO fear-extinction enhancement). GRIA1 holds stronger causal PTSD genetics; PDE4B is selected as the flagship falsifiable isoform-selectivity physics benchmark.",
+    "structures": {
+      "pde4b_intact_cr3": {
+        "pdb_id": "4MYQ",
+        "chain": "A",
+        "resolution_angstrom": 1.9,
+        "modeled_residues": "324..680",
+        "cr3_motif_verified_3d": "671-CQGLMEKFQF-680 (Leu674 at 3.40 A, Phe678 at 3.82 A from co-ligand 19T/A-33)",
+        "metals_retained": [
+          "MG:A:702",
+          "ZN:A:703"
+        ],
+        "co_ligand": "19T (A-33, CHEMBL1782306)"
+      },
+      "pde4d_intact_cr3": {
+        "pdb_id": "4WCU",
+        "chain": "B",
+        "resolution_angstrom": 2.35,
+        "modeled_residues": "85..436",
+        "cr3_motif_verified_3d": "427-GQTEKFQFEL-436 (Gln428 [=Gln594 long isoform] at 8.98 A, Phe432 at 3.32 A from co-ligand 3KQ)",
+        "metals_retained": [
+          "MG:B:501_or_chainB",
+          "ZN:B:chainB"
+        ],
+        "co_ligand": "3KQ"
+      },
+      "ablation_construct": {
+        "description": "Same human PDE4B (4MYQ Chain A) and PDE4D (4WCU Chain B) catalytic domains with BOTH C-terminal CR3 helix truncated prior to CQGL/GQTE AND catalytic ZN/MG ions stripped."
+      },
+      "crhr1_clinical_failure_control": {
+        "pdb_id": "4K5Y",
+        "chain": "A",
+        "resolution_angstrom": 2.98,
+        "co_ligand": "1Q5 (CP-376395, CHEMBL270948)",
+        "clinical_failure_anchors": [
+          {
+            "name": "VERUCERFONT",
+            "chembl_id": "CHEMBL1287935",
+            "smiles": "CC[C@H](Nc1cc(C)nc2c(-c3ccc(OC)cc3C)c(C)nn12)c1nc(C)no1",
+            "note": "Failed Phase 2 PTSD NCT01018992"
+          },
+          {
+            "name": "PEXACERFONT",
+            "chembl_id": "CHEMBL482950",
+            "smiles": "CC[C@@H](C)Nc1nc(C)nc2c(-c3ccc(OC)nc3C)c(C)nn12",
+            "note": "Failed Phase 2 GAD/anxious AUD NCT01227980"
+          },
+          {
+            "name": "CRINECERFONT",
+            "chembl_id": "CHEMBL291657",
+            "smiles": "C#CCN(c1nc(-c2cc(C)c(OC)cc2Cl)c(C)s1)[C@@H](CC1CC1)c1ccc(C)c(F)c1",
+            "note": "Failed Phase 2 MDD; approved for CAH"
+          },
+          {
+            "name": "CP-376395",
+            "chembl_id": "CHEMBL270948",
+            "smiles": "CCC(CC)Nc1cc(C)nc(Oc2c(C)cc(C)cc2C)c1C",
+            "note": "4K5Y co-crystal CRF1 antagonist"
+          }
+        ]
+      }
+    },
+    "counts": {
+      "total_paired_panel": 34,
+      "pde4b_selective_including_nerandomilast": 12,
+      "pan_pde4": 12,
+      "pde4d_selective_reverse_controls": 10,
+      "unique_source_documents": 57,
+      "chembl_total_exact_nm_ic50_pde4b": 2813,
+      "chembl_total_exact_nm_ic50_pde4d": 2022,
+      "chembl_total_same_doc_paired_molecules": 625
+    },
+    "data_attributions": [
+      "ChEMBL Database (CHEMBL275 PDE4B, CHEMBL288 PDE4D; https://chembl.gitbook.io/chembl-interface-documentation/about)",
+      "RCSB PDB (4MYQ, 4WCU, 4K5Y; CC0 1.0)",
+      "FDA NDA 218764 (Jascayd / nerandomilast label) & EMA EPAR",
+      "GTEx Portal API v2 (gtex_v10; https://gtexportal.org/home/license)"
+    ],
+    "panel": [
+      {
+        "chembl_id": "CHEMBL1782306",
+        "pref_name": null,
+        "smiles": "CCc1c(C)nc(-c2ccc(Cl)s2)nc1Nc1ccc(CC(=O)O)cc1",
+        "pde4b_ic50_nm": 29.776,
+        "pde4d_ic50_nm": 1842.525,
+        "sr_4d_over_4b": 61.8793,
+        "log10_sr": 1.7915,
+        "shared_docs": [
+          "CHEMBL1782001",
+          "CHEMBL3351246"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "alias": "A-33 (4MYQ co-crystal ligand 19T)",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL5314532",
+        "pref_name": "NERANDOMILAST",
+        "smiles": "[O-][S+]1CCc2nc(N3CCC(c4ncc(Cl)cn4)CC3)nc(NC3(CO)CCC3)c21",
+        "pde4b_ic50_nm": 10.3,
+        "pde4d_ic50_nm": 91.4,
+        "sr_4d_over_4b": 8.8738,
+        "log10_sr": 0.9481,
+        "shared_docs": [
+          "FDA_NDA_218764_JASCAYD_LABEL"
+        ],
+        "evidence_source": "FDA_NDA_218764_Jascayd_label_and_EMA_EPAR",
+        "clinical_note": "FDA-approved 2025 (IPF); ~8.9x PDE4B-preferring in vitro, but clinical unbound Cmax (~107 nM at 18 mg BID) substantially inhibits PDE4D and GI/emetic/depression AEs persist.",
+        "selectivity_class": "PDE4B_PREFERRING_CLINICAL_ANCHOR"
+      },
+      {
+        "chembl_id": "CHEMBL5171560",
+        "pref_name": null,
+        "smiles": "CCn1c(=O)c2c(c3ccc(C)nc31)O[C@@](C)(CCO)C[C@H]2C=C(C)C",
+        "pde4b_ic50_nm": 3.2,
+        "pde4d_ic50_nm": 3100.0,
+        "sr_4d_over_4b": 968.75,
+        "log10_sr": 2.9862,
+        "shared_docs": [
+          "CHEMBL5154753"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL3114956",
+        "pref_name": null,
+        "smiles": "COc1ccc(-c2nc3c(c(Nc4ccc(CC(=O)O)c(F)c4)n2)S(=O)(=O)CCC3)cc1Cl",
+        "pde4b_ic50_nm": 3.0,
+        "pde4d_ic50_nm": 1300.0,
+        "sr_4d_over_4b": 433.3333,
+        "log10_sr": 2.6368,
+        "shared_docs": [
+          "CHEMBL3112394"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL5998923",
+        "pref_name": null,
+        "smiles": "O=C(c1nn2c(c1-c1ccc(Cl)c(Cl)c1)OCCC2)N1CCC1",
+        "pde4b_ic50_nm": 37.1,
+        "pde4d_ic50_nm": 12700.0,
+        "sr_4d_over_4b": 342.3181,
+        "log10_sr": 2.5344,
+        "shared_docs": [
+          "CHEMBL5727117",
+          "CHEMBL5727888"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL5816332",
+        "pref_name": null,
+        "smiles": "O=C(NC1CC1)c1nc2cccnn2c1-c1ccc(Cl)c(Cl)c1",
+        "pde4b_ic50_nm": 1.6,
+        "pde4d_ic50_nm": 334.0,
+        "sr_4d_over_4b": 208.75,
+        "log10_sr": 2.3196,
+        "shared_docs": [
+          "CHEMBL5725695",
+          "CHEMBL5727753"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL4468513",
+        "pref_name": null,
+        "smiles": "C=CCn1cc(-c2nc3ccccc3nc2Cl)c2cc(OC)ccc21",
+        "pde4b_ic50_nm": 64.296,
+        "pde4d_ic50_nm": 10690.0,
+        "sr_4d_over_4b": 166.2618,
+        "log10_sr": 2.2208,
+        "shared_docs": [
+          "CHEMBL4393686"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL5908096",
+        "pref_name": null,
+        "smiles": "Cn1ccc(NC(=O)c2nc3cccnc3n2-c2ccc(Cl)c(F)c2)n1",
+        "pde4b_ic50_nm": 54.1,
+        "pde4d_ic50_nm": 5640.0,
+        "sr_4d_over_4b": 104.2514,
+        "log10_sr": 2.0181,
+        "shared_docs": [
+          "CHEMBL5726592"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL4789722",
+        "pref_name": null,
+        "smiles": "COc1ccc(-c2nc3c(c(Nc4ccc(CC(=O)O)cc4)n2)SCCC3)cc1F",
+        "pde4b_ic50_nm": 5.5,
+        "pde4d_ic50_nm": 440.0,
+        "sr_4d_over_4b": 80.0,
+        "log10_sr": 1.9031,
+        "shared_docs": [
+          "CHEMBL4725222",
+          "CHEMBL5385892"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL565768",
+        "pref_name": null,
+        "smiles": "CCCCCC1CCc2c(sc(NC(=O)c3ccccc3[N+](=O)[O-])c2C(N)=O)C1",
+        "pde4b_ic50_nm": 100.0,
+        "pde4d_ic50_nm": 2511.89,
+        "sr_4d_over_4b": 25.1189,
+        "log10_sr": 1.4,
+        "shared_docs": [
+          "CHEMBL1155252"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL1830647",
+        "pref_name": null,
+        "smiles": "CCN(C)c1nc2oc3c(NCc4cccnc4)ncnc3c2c2c1CCC(C)(C)C2",
+        "pde4b_ic50_nm": 9.7,
+        "pde4d_ic50_nm": 240.0,
+        "sr_4d_over_4b": 24.7423,
+        "log10_sr": 1.3934,
+        "shared_docs": [
+          "CHEMBL1828553"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL1258123",
+        "pref_name": null,
+        "smiles": "CC1(C)Cc2c(c(N3CCOCC3)nc3sc4c(NCCN5CCOCC5)ncnc4c23)CO1",
+        "pde4b_ic50_nm": 26.0,
+        "pde4d_ic50_nm": 604.0,
+        "sr_4d_over_4b": 23.2308,
+        "log10_sr": 1.3661,
+        "shared_docs": [
+          "CHEMBL1255195"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4B_SELECTIVE"
+      },
+      {
+        "chembl_id": "CHEMBL193240",
+        "pref_name": "ROFLUMILAST",
+        "smiles": "O=C(Nc1c(Cl)cncc1Cl)c1ccc(OC(F)F)c(OCC2CC2)c1",
+        "pde4b_ic50_nm": 0.995,
+        "pde4d_ic50_nm": 1.079,
+        "sr_4d_over_4b": 1.0848,
+        "log10_sr": 0.0354,
+        "shared_docs": [
+          "CHEMBL1828553",
+          "CHEMBL2016435",
+          "CHEMBL3351837",
+          "CHEMBL4184310",
+          "CHEMBL4196041",
+          "CHEMBL4393686",
+          "CHEMBL4425088",
+          "CHEMBL4706524",
+          "CHEMBL4725222",
+          "CHEMBL5236544",
+          "CHEMBL5385892",
+          "CHEMBL5614392",
+          "CHEMBL6103568"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL63",
+        "pref_name": "ROLIPRAM",
+        "smiles": "COc1ccc(C2CNC(=O)C2)cc1OC1CCCC1",
+        "pde4b_ic50_nm": 520.059,
+        "pde4d_ic50_nm": 399.515,
+        "sr_4d_over_4b": 0.7682,
+        "log10_sr": -0.1145,
+        "shared_docs": [
+          "CHEMBL1131452",
+          "CHEMBL1138125",
+          "CHEMBL1141501",
+          "CHEMBL1151934",
+          "CHEMBL1157355",
+          "CHEMBL1255195",
+          "CHEMBL2169806",
+          "CHEMBL3217415",
+          "CHEMBL3351837",
+          "CHEMBL3352280",
+          "CHEMBL3627623",
+          "CHEMBL3875154",
+          "CHEMBL3992548",
+          "CHEMBL4043220",
+          "CHEMBL4184310",
+          "CHEMBL4251656",
+          "CHEMBL4265881",
+          "CHEMBL4265882",
+          "CHEMBL4304825",
+          "CHEMBL4393686",
+          "CHEMBL4425088",
+          "CHEMBL4706524",
+          "CHEMBL4725427",
+          "CHEMBL4732047",
+          "CHEMBL4765459",
+          "CHEMBL5614392"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL514800",
+        "pref_name": "APREMILAST",
+        "smiles": "CCOc1cc([C@@H](CS(C)(=O)=O)N2C(=O)c3cccc(NC(C)=O)c3C2=O)ccc1OC",
+        "pde4b_ic50_nm": 29.859,
+        "pde4d_ic50_nm": 67.458,
+        "sr_4d_over_4b": 2.2592,
+        "log10_sr": 0.354,
+        "shared_docs": [
+          "CHEMBL4393686",
+          "CHEMBL4396869"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL19449",
+        "pref_name": "IBUDILAST",
+        "smiles": "CC(C)C(=O)c1c(C(C)C)nn2ccccc12",
+        "pde4b_ic50_nm": 192.499,
+        "pde4d_ic50_nm": 166.0,
+        "sr_4d_over_4b": 0.8623,
+        "log10_sr": -0.0643,
+        "shared_docs": [
+          "CHEMBL1157355",
+          "CHEMBL4725222",
+          "CHEMBL5723035"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL484785",
+        "pref_name": "CRISABOROLE",
+        "smiles": "N#Cc1ccc(Oc2ccc3c(c2)COB3O)cc1",
+        "pde4b_ic50_nm": 266.025,
+        "pde4d_ic50_nm": 268.83,
+        "sr_4d_over_4b": 1.0105,
+        "log10_sr": 0.0046,
+        "shared_docs": [
+          "CHEMBL4270575"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL1801067",
+        "pref_name": null,
+        "smiles": "O=C(NC1CC1)c1cn(-c2cccc(-c3ccc(C4CC4C(=O)O)cc3)c2)c2ncccc2c1=O",
+        "pde4b_ic50_nm": 0.955,
+        "pde4d_ic50_nm": 0.955,
+        "sr_4d_over_4b": 1.0,
+        "log10_sr": 0.0,
+        "shared_docs": [
+          "CHEMBL1799977"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL197392",
+        "pref_name": null,
+        "smiles": "Cc1ccc(/C(=C/c2cccc(-c3cc(C(C)C)cc4cccnc34)c2)c2ccc(S(C)(=O)=O)cc2)nc1",
+        "pde4b_ic50_nm": 0.2,
+        "pde4d_ic50_nm": 0.2,
+        "sr_4d_over_4b": 1.0,
+        "log10_sr": 0.0,
+        "shared_docs": [
+          "CHEMBL1141872"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL217899",
+        "pref_name": "TOFIMILAST",
+        "smiles": "CCc1nn(C2CCCC2)c2c1CCn1c(-c3cccs3)nnc1-2",
+        "pde4b_ic50_nm": 13.0,
+        "pde4d_ic50_nm": 13.0,
+        "sr_4d_over_4b": 1.0,
+        "log10_sr": 0.0,
+        "shared_docs": [
+          "CHEMBL1139839"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL5193314",
+        "pref_name": null,
+        "smiles": "CC(C)OCCOc1ncc(Oc2ccc3c(c2)B(O)OC3)cc1C#N",
+        "pde4b_ic50_nm": 2.1,
+        "pde4d_ic50_nm": 2.1,
+        "sr_4d_over_4b": 1.0,
+        "log10_sr": 0.0,
+        "shared_docs": [
+          "CHEMBL5104111"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL3315263",
+        "pref_name": null,
+        "smiles": "CC(C)c1nc(Nc2ccc(C(=O)O)cc2)nc(-c2ccc(Cl)s2)n1",
+        "pde4b_ic50_nm": 220.0,
+        "pde4d_ic50_nm": 219.0,
+        "sr_4d_over_4b": 0.9955,
+        "log10_sr": -0.002,
+        "shared_docs": [
+          "CHEMBL3351246"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL5287106",
+        "pref_name": null,
+        "smiles": "N#CC(c1ccc(OC(F)F)c(OC2CCCC2)c1)c1ccc(Cl)nn1",
+        "pde4b_ic50_nm": 290.0,
+        "pde4d_ic50_nm": 310.0,
+        "sr_4d_over_4b": 1.069,
+        "log10_sr": 0.029,
+        "shared_docs": [
+          "CHEMBL5226285"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL383762",
+        "pref_name": null,
+        "smiles": "[O-][n+]1cccc(C[C@H](c2ccc(OC(F)F)c(OC3CC3)c2)c2cnc(C(O)(C(F)(F)F)C(F)(F)F)s2)c1",
+        "pde4b_ic50_nm": 40.0,
+        "pde4d_ic50_nm": 43.0,
+        "sr_4d_over_4b": 1.075,
+        "log10_sr": 0.0314,
+        "shared_docs": [
+          "CHEMBL1138159"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PAN_PDE4"
+      },
+      {
+        "chembl_id": "CHEMBL4541964",
+        "pref_name": "ZATOLMILAST",
+        "smiles": "O=C(O)Cc1ccc(Cc2cc(-c3cccc(Cl)c3)nc(C(F)(F)F)c2)cc1",
+        "pde4b_ic50_nm": 2013.0,
+        "pde4d_ic50_nm": 13.554,
+        "sr_4d_over_4b": 0.0067,
+        "log10_sr": -2.1718,
+        "shared_docs": [
+          "CHEMBL4396869"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL380321",
+        "pref_name": null,
+        "smiles": "CC(C)(C#N)c1cc(-c2cccc(CN(C(=O)Nc3ccccc3)c3ccc(S(C)(=O)=O)cc3)c2)c2ncccc2c1",
+        "pde4b_ic50_nm": 40.0,
+        "pde4d_ic50_nm": 0.1,
+        "sr_4d_over_4b": 0.0025,
+        "log10_sr": -2.6021,
+        "shared_docs": [
+          "CHEMBL1147684"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL204449",
+        "pref_name": null,
+        "smiles": "C[C@@H](NC(=O)c1cccnc1Oc1ccc(F)cc1)c1cccs1",
+        "pde4b_ic50_nm": 413.673,
+        "pde4d_ic50_nm": 1.888,
+        "sr_4d_over_4b": 0.0046,
+        "log10_sr": -2.3406,
+        "shared_docs": [
+          "CHEMBL1138125"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL1221434",
+        "pref_name": null,
+        "smiles": "CC(C)(O)CCc1ccc(OCc2cc(-c3cccc(OC(F)F)c3)c3ncccc3c2)cc1",
+        "pde4b_ic50_nm": 45.0,
+        "pde4d_ic50_nm": 0.6,
+        "sr_4d_over_4b": 0.0133,
+        "log10_sr": -1.8751,
+        "shared_docs": [
+          "CHEMBL1221357"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL74078",
+        "pref_name": null,
+        "smiles": "O=C(O)c1ccc(-c2cc3cccnc3c(-c3cccc([N+](=O)[O-])c3)n2)cc1",
+        "pde4b_ic50_nm": 178.466,
+        "pde4d_ic50_nm": 4.886,
+        "sr_4d_over_4b": 0.0274,
+        "log10_sr": -1.5626,
+        "shared_docs": [
+          "CHEMBL1135378",
+          "CHEMBL4425088"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL251785",
+        "pref_name": null,
+        "smiles": "COc1ccc(C2=Nn3c(nnc3-c3ccccc3OC)SC2)cc1OC",
+        "pde4b_ic50_nm": 540.0,
+        "pde4d_ic50_nm": 18.0,
+        "sr_4d_over_4b": 0.0333,
+        "log10_sr": -1.4771,
+        "shared_docs": [
+          "CHEMBL1141501"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL3182164",
+        "pref_name": null,
+        "smiles": "C[C@@H](Oc1ccc(CNC(=O)c2cccnc2Oc2ccc3c(c2)OCO3)c(F)c1)C(=O)O",
+        "pde4b_ic50_nm": 287.0,
+        "pde4d_ic50_nm": 10.536,
+        "sr_4d_over_4b": 0.0367,
+        "log10_sr": -1.4352,
+        "shared_docs": [
+          "CHEMBL4706524"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL2172368",
+        "pref_name": null,
+        "smiles": "O=C(O)C1CCN(c2cc3cccnc3c(-c3cccc(F)c3)n2)CC1",
+        "pde4b_ic50_nm": 1333.0,
+        "pde4d_ic50_nm": 51.0,
+        "sr_4d_over_4b": 0.0383,
+        "log10_sr": -1.4173,
+        "shared_docs": [
+          "CHEMBL2169833"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL3313945",
+        "pref_name": null,
+        "smiles": "CCc1nc(Nc2ccc(CC#N)cc2)nc(-c2cccc(Cl)c2)n1",
+        "pde4b_ic50_nm": 165.0,
+        "pde4d_ic50_nm": 7.0,
+        "sr_4d_over_4b": 0.0424,
+        "log10_sr": -1.3724,
+        "shared_docs": [
+          "CHEMBL3351246"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      },
+      {
+        "chembl_id": "CHEMBL3628685",
+        "pref_name": null,
+        "smiles": "COc1ccc(CNC(=O)c2ccc(OC(F)F)c(OC3CCCC3)c2)cc1",
+        "pde4b_ic50_nm": 976.0,
+        "pde4d_ic50_nm": 94.0,
+        "sr_4d_over_4b": 0.0963,
+        "log10_sr": -1.0163,
+        "shared_docs": [
+          "CHEMBL3627623"
+        ],
+        "evidence_source": "ChEMBL_37_same_document_paired_IC50",
+        "selectivity_class": "PDE4D_SELECTIVE_REVERSE_CONTROL"
+      }
+    ]
+  },
+  "canonical_jcs_sha256": "2fc2ee48052a702525bf356d20d1c631eeb240238d7cde0cc6572cb6e39500a0",
+  "rfc8785_jcs_sha256": "c7713d28241ba595d617f5ec73c4e22a39252b46e081d1e6b264f6e37573f00c",
+  "signature": {
+    "algorithm": "Ed25519-RFC8032-JCS",
+    "domain": "swarm-hunt:pde4b-selectivity-benchmark:v1",
+    "key_id": "fac71a31e36d3696",
+    "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+    "signature_hex": "ee958a46f12a76c77a5a4d2ea5ad9a3601015defe2728c0ccbb93ab35d909a7745b074a275b7c4101852acfdca2cbc3fce7cef4cb480340fc98b4d739307740a",
+    "signed_at_utc": "2026-12-10T04:43:21Z"
+  }
+}

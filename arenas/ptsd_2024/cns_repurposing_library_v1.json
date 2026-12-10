@@ -1,0 +1,392 @@
+{
+  "library_id": "CNS_REPURPOSING_LIBRARY_V1",
+  "built_at_utc": "2026-12-08T22:10:47Z",
+  "sources": {
+    "chembl": "ChEMBL 37 (CC BY-SA 3.0) max_phase >= 3 Small molecules",
+    "b3db": "B3DB Blood-Brain Barrier dataset (CC0 1.0; SMILES + quality-group resolved name match)",
+    "scoring": "4-parameter ChEMBL 37 CNS desirability (cLogP, MW, TPSA, HBD; 0.00–4.00) because ChEMBL 37 REST API omits ChemAxon cx_logd and cx_most_bpka; full 6-parameter Pfizer CNS MPO (with pH 7.4 logD & basic pKa) is computed inside the RDKit GPU worker container."
+  },
+  "filters": {
+    "min_max_phase": 3,
+    "mw_range": [
+      120.0,
+      550.0
+    ],
+    "min_cns_mpo_4param": 2.6,
+    "bbb_plus_override_min_4param": 1.75,
+    "exclude_withdrawn": true,
+    "exclude_empirical_bbb_minus": true,
+    "exclude_salts_metals_radioisotopes_cations": true,
+    "exclude_atc_prefixes": [
+      "L01",
+      "V08",
+      "V09",
+      "V10",
+      "P03",
+      "D08"
+    ]
+  },
+  "counts": {
+    "raw_chembl_queried": 3673,
+    "curated_total": 1054,
+    "phase_4_approved": 682,
+    "empirical_bbb_plus": 470,
+    "empirical_bbb_minus": 0,
+    "high_cns_desirability_4param_ge_3_0": 710,
+    "scored_4param_chembl37": 1054,
+    "scored_6param_pfizer": 0,
+    "no_black_box_warning": 867
+  },
+  "rejected": {
+    "withdrawn": 0,
+    "no_smiles_or_mixture": 1178,
+    "inorganic_or_metal": 39,
+    "radioisotope": 26,
+    "permanently_charged_cation": 81,
+    "excluded_atc_chemo_diagnostic_topical": 179,
+    "reactive_heuristic": 14,
+    "missing_props_or_mw_range": 61,
+    "empirical_bbb_minus": 512,
+    "low_cns_desirability": 527,
+    "duplicate_smiles_or_parent": 2
+  },
+  "smi_file": "cns_repurposing_library_v1.smi",
+  "smi_sha256": "9ab46c6bd24eebc91d45759923ea4fc6d97585c41fdc661a82746e59be75af86",
+  "sample_top_15": [
+    {
+      "chembl_id": "CHEMBL1100",
+      "parent_chembl_id": "CHEMBL1100",
+      "name": "PARAMETHADIONE",
+      "max_phase": 4.0,
+      "smiles": "CCC1(C)OC(=O)N(C)C1=O",
+      "mw": 157.17,
+      "alogp": 0.76,
+      "tpsa": 46.61,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N03AC01"
+      ],
+      "oral": true,
+      "black_box_warning": false
+    },
+    {
+      "chembl_id": "CHEMBL113",
+      "parent_chembl_id": "CHEMBL113",
+      "name": "CAFFEINE",
+      "max_phase": 4.0,
+      "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "mw": 194.19,
+      "alogp": -1.03,
+      "tpsa": 61.82,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": -0.1,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N06BC01",
+        "D11AX26"
+      ],
+      "oral": true,
+      "black_box_warning": false
+    },
+    {
+      "chembl_id": "CHEMBL1521",
+      "parent_chembl_id": "CHEMBL1521",
+      "name": "ZALEPLON",
+      "max_phase": 4.0,
+      "smiles": "CCN(C(C)=O)c1cccc(-c2ccnc3c(C#N)cnn23)c1",
+      "mw": 305.34,
+      "alogp": 2.64,
+      "tpsa": 74.29,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N05CF03"
+      ],
+      "oral": true,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL284092",
+      "parent_chembl_id": "CHEMBL284092",
+      "name": "GEPIRONE",
+      "max_phase": 4.0,
+      "smiles": "CC1(C)CC(=O)N(CCCCN2CCN(c3ncccn3)CC2)C(=O)C1",
+      "mw": 359.47,
+      "alogp": 1.55,
+      "tpsa": 69.64,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N06AX19"
+      ],
+      "oral": true,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL370805",
+      "parent_chembl_id": "CHEMBL370805",
+      "name": "COCAINE",
+      "max_phase": 4.0,
+      "smiles": "COC(=O)[C@H]1[C@@H](OC(=O)c2ccccc2)C[C@@H]2CC[C@H]1N2C",
+      "mw": 303.36,
+      "alogp": 1.87,
+      "tpsa": 55.84,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": 0.6,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N01BC01",
+        "S02DA02",
+        "S01HA01",
+        "R02AD03"
+      ],
+      "oral": false,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL407",
+      "parent_chembl_id": "CHEMBL407",
+      "name": "FLUMAZENIL",
+      "max_phase": 4.0,
+      "smiles": "CCOC(=O)c1ncn2c1CN(C)C(=O)c1cc(F)ccc1-2",
+      "mw": 303.29,
+      "alogp": 1.77,
+      "tpsa": 64.43,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": -0.3,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "V03AB25"
+      ],
+      "oral": false,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL681",
+      "parent_chembl_id": "CHEMBL681",
+      "name": "ETOMIDATE",
+      "max_phase": 4.0,
+      "smiles": "CCOC(=O)c1cncn1[C@H](C)c1ccccc1",
+      "mw": 244.29,
+      "alogp": 2.67,
+      "tpsa": 44.12,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N01AX07"
+      ],
+      "oral": false,
+      "black_box_warning": false
+    },
+    {
+      "chembl_id": "CHEMBL695",
+      "parent_chembl_id": "CHEMBL695",
+      "name": "TRIMETHADIONE",
+      "max_phase": 4.0,
+      "smiles": "CN1C(=O)OC(C)(C)C1=O",
+      "mw": 143.14,
+      "alogp": 0.37,
+      "tpsa": 46.61,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N03AC02"
+      ],
+      "oral": true,
+      "black_box_warning": false
+    },
+    {
+      "chembl_id": "CHEMBL976",
+      "parent_chembl_id": "CHEMBL976",
+      "name": "PRAZIQUANTEL",
+      "max_phase": 4.0,
+      "smiles": "O=C(C1CCCCC1)N1CC(=O)N2CCc3ccccc3C2C1",
+      "mw": 312.41,
+      "alogp": 2.53,
+      "tpsa": 40.62,
+      "hbd": 0,
+      "cns_mpo_4param": 4.0,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "P02BA01"
+      ],
+      "oral": true,
+      "black_box_warning": false
+    },
+    {
+      "chembl_id": "CHEMBL1457",
+      "parent_chembl_id": "CHEMBL1457",
+      "name": "HYDROCODONE",
+      "max_phase": 4.0,
+      "smiles": "COc1ccc2c3c1O[C@H]1C(=O)CC[C@H]4[C@@H](C2)N(C)CC[C@]314",
+      "mw": 299.37,
+      "alogp": 1.93,
+      "tpsa": 38.77,
+      "hbd": 0,
+      "cns_mpo_4param": 3.94,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": 0.32,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "R05DA03"
+      ],
+      "oral": true,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL46",
+      "parent_chembl_id": "CHEMBL46",
+      "name": "ONDANSETRON",
+      "max_phase": 4.0,
+      "smiles": "Cc1nccn1CC1CCc2c(c3ccccc3n2C)C1=O",
+      "mw": 293.37,
+      "alogp": 3.13,
+      "tpsa": 39.82,
+      "hbd": 0,
+      "cns_mpo_4param": 3.93,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": 0.28,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "A04AA01"
+      ],
+      "oral": true,
+      "black_box_warning": false
+    },
+    {
+      "chembl_id": "CHEMBL621",
+      "parent_chembl_id": "CHEMBL621",
+      "name": "TRAZODONE",
+      "max_phase": 4.0,
+      "smiles": "O=c1n(CCCN2CCN(c3cccc(Cl)c3)CC2)nc2ccccn12",
+      "mw": 371.87,
+      "alogp": 2.36,
+      "tpsa": 45.78,
+      "hbd": 0,
+      "cns_mpo_4param": 3.92,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": -0.2,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N06AX05"
+      ],
+      "oral": true,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL1005",
+      "parent_chembl_id": "CHEMBL1005",
+      "name": "REMIFENTANIL",
+      "max_phase": 4.0,
+      "smiles": "CCC(=O)N(c1ccccc1)C1(C(=O)OC)CCN(CCC(=O)OC)CC1",
+      "mw": 376.45,
+      "alogp": 2.0,
+      "tpsa": 76.15,
+      "hbd": 0,
+      "cns_mpo_4param": 3.88,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N01AH06"
+      ],
+      "oral": false,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL285674",
+      "parent_chembl_id": "CHEMBL285674",
+      "name": "ESTAZOLAM",
+      "max_phase": 4.0,
+      "smiles": "Clc1ccc2c(c1)C(c1ccccc1)=NCc1nncn1-2",
+      "mw": 294.75,
+      "alogp": 3.27,
+      "tpsa": 43.07,
+      "hbd": 0,
+      "cns_mpo_4param": 3.87,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N05CD04"
+      ],
+      "oral": true,
+      "black_box_warning": true
+    },
+    {
+      "chembl_id": "CHEMBL697",
+      "parent_chembl_id": "CHEMBL697",
+      "name": "METHSUXIMIDE",
+      "max_phase": 4.0,
+      "smiles": "CN1C(=O)CC(C)(c2ccccc2)C1=O",
+      "mw": 203.24,
+      "alogp": 1.33,
+      "tpsa": 37.38,
+      "hbd": 0,
+      "cns_mpo_4param": 3.87,
+      "cns_mpo_6param": null,
+      "cns_mpo_basis": "chembl37_4param",
+      "bbb_class": "BBB+",
+      "log_bb": null,
+      "bbb_conflict": false,
+      "atc_codes": [
+        "N03AD03"
+      ],
+      "oral": true,
+      "black_box_warning": false
+    }
+  ],
+  "manifest_sha256": "9587c2493bcdd251330f45a04d04335e16f5ce3e0f64a1c31dcfea347b05d11c"
+}

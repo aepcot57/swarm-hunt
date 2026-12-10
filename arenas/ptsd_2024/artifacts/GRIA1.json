@@ -1,0 +1,971 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:32:38Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:GRIA1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "8b6b167a361fa3c21775fe2f46b287a805ae54ac5d2d0253a15efe89e1d528c2",
+    "committed_at_utc": "2026-12-09T01:32:38Z"
+  },
+  "reveal": {
+    "salt": "0f42689eec2c1779d6089dcca575f102",
+    "artifact_sha256": "2bec8f7eb33b54530db109328468df3c8b9b5808c4cc39d7d7559e7834055f35",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:GRIA1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "GRIA1",
+      "approved_symbol": "GRIA1",
+      "approved_name": "glutamate ionotropic receptor AMPA type subunit 1",
+      "matched_via_alias": null,
+      "locus": "31,32",
+      "band": "5q33.2",
+      "paper_score": 27,
+      "tier": 1,
+      "ensembl_id": "ENSG00000155511",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P42261"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Approved Drug",
+          "High-Quality Ligand",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC high conf",
+          "UniProt SigP or TMHMM"
+        ],
+        "PR": [
+          "Database Ubiquitination",
+          "Half-life Data",
+          "Small Molecule Binder"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 14,
+        "unique_molecules": 14,
+        "unique_parent_molecules": 13,
+        "late_stage_molecules": 2,
+        "molecules_with_ctgov_hits": 2,
+        "total_ctgov_study_links": 14,
+        "drug_intervention_ctgov_studies": 13
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL220492",
+          "name": "TOPIRAMATE",
+          "parent_chembl_id": "CHEMBL220492",
+          "parent_name": "TOPIRAMATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:10768292",
+            "DailyMed:setid=21628112-0c47-11df-95b3-498d55d89593#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "N03AX11"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "91",
+            "958",
+            "1039",
+            "1155",
+            "1630",
+            "1968"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "BLOCKER",
+            "INHIBITOR",
+            "POSITIVE MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 11,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT03176953",
+              "brief_title": "Topiramate and Prolonged Exposure",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE2",
+                "PHASE3"
+              ],
+              "start_date": "2017-11-01",
+              "interventions": [
+                "DRUG:topiramate",
+                "BEHAVIORAL:prolonged exposure",
+                "DRUG:placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT00204386",
+              "brief_title": "Safety & Efficacy Study Using Topiramate in Posttraumatic Stress Disorder",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE2",
+                "PHASE3"
+              ],
+              "start_date": "2002-09",
+              "interventions": [
+                "DRUG:Topiramate"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT01408641",
+              "brief_title": "Topiramate for Alcohol Use in Posttraumatic Stress Disorder",
+              "overall_status": "TERMINATED",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2012-09",
+              "interventions": [
+                "DRUG:Topiramate",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT00208130",
+              "brief_title": "Topiramate in the Treatment of Posttraumatic Stress Disorder in Civilians",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE4"
+              ],
+              "start_date": "2001-10",
+              "interventions": [
+                "DRUG:Topiramate"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT00203463",
+              "brief_title": "Topiramate in the Treatment of Post Traumatic Stress Disorder (PTSD)",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE4"
+              ],
+              "start_date": "2001-07",
+              "interventions": [
+                "DRUG:topiramate"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT01749215",
+              "brief_title": "A Controlled Trial of Topiramate Treatment for Alcohol Dependence in Veterans With PTSD",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE4"
+              ],
+              "start_date": "2013-02",
+              "interventions": [
+                "DRUG:Topiramate",
+                "DRUG:placebo",
+                "BEHAVIORAL:Medical Management"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT03667846",
+              "brief_title": "Leveraging Biomarkers for Personalized Treatment of Alcohol Use Disorder Comorbid With PTSD",
+              "overall_status": "RECRUITING",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2019-10-10",
+              "interventions": [
+                "DRUG:Topiramate",
+                "OTHER:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT07802158",
+              "brief_title": "Discontinuing Psychotropic Medication Before Psychotherapy for PTSD",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [],
+              "start_date": "2026-09-01",
+              "interventions": [],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT00725920",
+              "brief_title": "Placebo Controled Clinical Trial Using Topiramate To Treat Posttraumatic Stress Disorder (PTSD) Patients.",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE4"
+              ],
+              "start_date": "2007-01",
+              "interventions": [
+                "DRUG:Topiramate",
+                "DRUG:placebo control group"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT00571246",
+              "brief_title": "The Use of Anticonvulsants for Treatment of Patients With Alcohol Dependence and Post Traumatic Stress Disorder",
+              "overall_status": "WITHDRAWN",
+              "phases": [
+                "PHASE3"
+              ],
+              "start_date": "2012-06",
+              "interventions": [
+                "DRUG:Topiramate",
+                "DRUG:lamotrigine",
+                "OTHER:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT01087736",
+              "brief_title": "Topiramate Treatment of Alcohol Use Disorders in Veterans With Post Traumatic Stress Disorder (PTSD): A Pilot Controlled Trial of Augmentation Therapy",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE4"
+              ],
+              "start_date": "2010-04",
+              "interventions": [
+                "DRUG:Topiramate",
+                "OTHER:Placebo administration"
+              ],
+              "is_drug_intervention_match": true
+            }
+          ],
+          "europepmc_oa_hit_count": 5,
+          "europepmc_oa_sample": [
+            {
+              "pmid": "38161909",
+              "pmcid": "PMC10755637",
+              "title": "Psychological Testing in a Complex Case: Psychosis in Co-occurring PTSD, Gender Dysphoria, and Bipolar Disorder.",
+              "pub_year": "2023",
+              "journal": "",
+              "license": "cc by"
+            },
+            {
+              "pmid": "37885535",
+              "pmcid": "PMC10599262",
+              "title": "Transcranial Magnetic Stimulation in Bipolar II Disorder Treatment: A Case Report.",
+              "pub_year": "2023",
+              "journal": "",
+              "license": "cc by"
+            },
+            {
+              "pmid": "35115944",
+              "pmcid": "PMC8804358",
+              "title": "Effectiveness, Acceptability and Safety of Pharmaceutical Management for Combat-Related PTSD in Adults Based on Systematic Review of Twenty-Two Randomized Controlled Trials.",
+              "pub_year": "2021",
+              "journal": "",
+              "license": "cc by"
+            }
+          ],
+          "bbb_class": "BBB+",
+          "log_bb": -0.07,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1214124",
+          "name": "PERAMPANEL",
+          "parent_chembl_id": "CHEMBL1214124",
+          "parent_name": "PERAMPANEL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Expert:PERAMPANEL"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "N03AX22"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1038"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 3,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT05786066",
+              "brief_title": "The Impact of AMPA Receptor Blockade on Ketamine's Anti-Suicidal Effects",
+              "overall_status": "RECRUITING",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2023-04-03",
+              "interventions": [
+                "DRUG:Perampanel 6 MG",
+                "DRUG:Ketamine",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT03367533",
+              "brief_title": "Alpha-Amino-3-Hydroxy-5-Methyl-4- Isoxazole Propionic Acid Receptor Components of the Anti-Depressant Ketamine Response, Pilot Trial",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE1"
+              ],
+              "start_date": "2018-11-29",
+              "interventions": [
+                "DRUG:Ketamine",
+                "DRUG:Perampanel",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT05915013",
+              "brief_title": "Alpha-Amino-3-Hydroxy-5-Methyl-4- Isoxazole Propionic Acid Receptor Components of the Anti-Depressant Ketamine Response",
+              "overall_status": "RECRUITING",
+              "phases": [
+                "PHASE1"
+              ],
+              "start_date": "2023-09-07",
+              "interventions": [
+                "DRUG:Ketamine",
+                "DRUG:Perampanel",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: SERIOUS PSYCHIATRIC AND BEHAVIORAL REACTIONS Serious or life-threatening psychiatric and behavioral adverse reactions including aggression, hostility, irritability, anger,…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Schedule III (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3989682",
+          "name": "BECAMPANEL",
+          "parent_chembl_id": "CHEMBL3989682",
+          "parent_name": "BECAMPANEL",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:16892196",
+            "PubMed:20356304",
+            "Wikipedia:Becampanel"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5198"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3707399",
+          "name": "CX1739",
+          "parent_chembl_id": "CHEMBL3707399",
+          "parent_name": "CX1739",
+          "drug_type": "Unknown",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA positive allosteric modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Other:http://www.respirerx.com/development/cx1739.html"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4547"
+          ],
+          "chembl_action_types": [
+            "POSITIVE ALLOSTERIC MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1276138",
+          "name": "FARAMPATOR",
+          "parent_chembl_id": "CHEMBL1276138",
+          "parent_name": "FARAMPATOR",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA positive allosteric modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:17119538",
+            "Wikipedia:Farampator"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5199"
+          ],
+          "chembl_action_types": [
+            "POSITIVE ALLOSTERIC MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1277001",
+          "name": "MIBAMPATOR",
+          "parent_chembl_id": "CHEMBL1277001",
+          "parent_name": "MIBAMPATOR",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA positive allosteric modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:17851540",
+            "PubMed:16554450"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5200"
+          ],
+          "chembl_action_types": [
+            "POSITIVE ALLOSTERIC MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3707401",
+          "name": "MK-8777",
+          "parent_chembl_id": "CHEMBL3707401",
+          "parent_name": "MK-8777",
+          "drug_type": "Unknown",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA positive allosteric modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:15993447",
+            "PubMed:22068461",
+            "Wikipedia:Org_26576"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5211"
+          ],
+          "chembl_action_types": [
+            "POSITIVE ALLOSTERIC MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4594403",
+          "name": "OSAVAMPATOR",
+          "parent_chembl_id": "CHEMBL4594403",
+          "parent_name": "OSAVAMPATOR",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA positive allosteric modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:31699965",
+            "Other:https://www.takeda.com/siteassets/system/investors/report/quarterlyannouncements/fy2018/3_ns_e.pdf"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8112"
+          ],
+          "chembl_action_types": [
+            "POSITIVE ALLOSTERIC MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL5095022",
+          "name": "PESAMPATOR",
+          "parent_chembl_id": "CHEMBL5095022",
+          "parent_name": "PESAMPATOR",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA positive allosteric modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:25905800"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4548"
+          ],
+          "chembl_action_types": [
+            "POSITIVE ALLOSTERIC MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3545042",
+          "name": "SELURAMPANEL",
+          "parent_chembl_id": "CHEMBL3545042",
+          "parent_name": "SELURAMPANEL",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:23963355",
+            "Wikipedia:Selurampanel"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5160",
+            "5161"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL61872",
+          "name": "TALAMPANEL",
+          "parent_chembl_id": "CHEMBL61872",
+          "parent_name": "TALAMPANEL",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic, AMPA 1 antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:23402301"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8662",
+            "9012"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3989703",
+          "name": "TEZAMPANEL",
+          "parent_chembl_id": "CHEMBL14935",
+          "parent_name": "TEZAMPANEL ANHYDROUS",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:16470401",
+            "PubMed:18793656",
+            "PubMed:8609884",
+            "PubMed:15033339"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5169",
+            "5170"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL14935",
+          "name": "TEZAMPANEL ANHYDROUS",
+          "parent_chembl_id": "CHEMBL14935",
+          "parent_name": "TEZAMPANEL ANHYDROUS",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:16470401",
+            "PubMed:18793656",
+            "PubMed:8609884",
+            "PubMed:15033339"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL119625",
+          "name": "ZONAMPANEL",
+          "parent_chembl_id": "CHEMBL119625",
+          "parent_name": "ZONAMPANEL",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Glutamate receptor ionotropic AMPA antagonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 4,
+          "binding_specificity_note": "Mapped via 4-subunit protein complex in Open Targets/ChEMBL — verify direct GRIA1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:12481190",
+            "PubMed:9720630",
+            "Other:https://en.wikipedia.org/wiki/Zonampanel"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5980"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

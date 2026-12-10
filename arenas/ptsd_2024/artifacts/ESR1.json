@@ -1,0 +1,3207 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:22Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:ESR1",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "0e30f072c23b38b2944573a2ce45df5841a3dc45cf1752459f86f153e272e09a",
+    "committed_at_utc": "2026-12-09T01:33:22Z"
+  },
+  "reveal": {
+    "salt": "8cb026c530591b8e21e408e8529af851",
+    "artifact_sha256": "f1af5550ad62695f363fe5f5c3127059ff4abd81acf38abac080f31492654a1b",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:ESR1",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "ESR1",
+      "approved_symbol": "ESR1",
+      "approved_name": "estrogen receptor 1",
+      "matched_via_alias": null,
+      "locus": "37",
+      "band": "6q25.1",
+      "paper_score": 23,
+      "tier": 1,
+      "ensembl_id": "ENSG00000091831",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "P03372"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "SM": [
+          "Approved Drug",
+          "Structure with Ligand",
+          "High-Quality Ligand",
+          "High-Quality Pocket",
+          "Druggable Family"
+        ],
+        "AB": [
+          "UniProt loc high conf",
+          "GO CC high conf",
+          "UniProt loc med conf"
+        ],
+        "PR": [
+          "Advanced Clinical",
+          "Literature",
+          "UniProt Ubiquitination",
+          "Database Ubiquitination",
+          "Small Molecule Binder"
+        ],
+        "OC": [
+          "Approved Drug"
+        ]
+      },
+      "chemical_probes": [
+        {
+          "id": "AZD-9496",
+          "is_high_quality": true,
+          "mechanism": [
+            "antagonist"
+          ]
+        },
+        {
+          "id": "CAMIZESTRANT",
+          "is_high_quality": true,
+          "mechanism": [
+            "degrader",
+            "antagonist"
+          ]
+        },
+        {
+          "id": "ERD-308",
+          "is_high_quality": true,
+          "mechanism": [
+            "degrader",
+            "antagonist"
+          ]
+        },
+        {
+          "id": "GIREDESTRANT",
+          "is_high_quality": true,
+          "mechanism": [
+            "degrader",
+            "antagonist"
+          ]
+        }
+      ],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 51,
+        "unique_molecules": 51,
+        "unique_parent_molecules": 44,
+        "late_stage_molecules": 45,
+        "molecules_with_ctgov_hits": 4,
+        "total_ctgov_study_links": 6,
+        "drug_intervention_ctgov_studies": 5
+      },
+      "drugs": [
+        {
+          "chembl_id": "CHEMBL135",
+          "name": "ESTRADIOL",
+          "parent_chembl_id": "CHEMBL135",
+          "parent_name": "ESTRADIOL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=0f943869-41a2-4f7e-943d-dd8c17996dd8#nlm34090-1",
+            "Wikipedia:Estrogen_receptor"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03CA03"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "858"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "respiratory toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 6,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT07868536",
+              "brief_title": "Post-traumatic Estradiol Administration and Care Evaluation (PEACE)",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2026-09-28",
+              "interventions": [
+                "DRUG:17β-estradiol",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT03416764",
+              "brief_title": "Estradiol-mediated Neural Plasticity as Potential Mediator of Neurofeedback Treatment Change for Traumatized Women",
+              "overall_status": "UNKNOWN",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2019-01-13",
+              "interventions": [
+                "DEVICE:EFP-NF training"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT07419594",
+              "brief_title": "Estradiol and Intrusive Memories",
+              "overall_status": "RECRUITING",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2024-08-19",
+              "interventions": [
+                "DRUG:Estradiol Valerate",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT03973229",
+              "brief_title": "Neuroendocrine Risk for PTSD in Women",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2019-11-11",
+              "interventions": [
+                "DRUG:Estradiol patch",
+                "OTHER:Placebo patch"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT07737613",
+              "brief_title": "Acute Effects of Estradiol Administration on Brain Function During Fear Learning",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2026-08",
+              "interventions": [
+                "DRUG:estradiol"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT04192266",
+              "brief_title": "Estrogen and Fear in PTSD",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE3"
+              ],
+              "start_date": "2020-06-24",
+              "interventions": [
+                "DRUG:Estradiol",
+                "DRUG:Placebo oral tablet",
+                "BEHAVIORAL:Prolonged Exposure (PE) therapy"
+              ],
+              "is_drug_intervention_match": true
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: ENDOMETRIAL CANCER, CARDIOVASCULAR DISORDERS, BREAST CANCER and PROBABLE DEMENTIA Estrogen-Alone Therapy Endometrial Cancer There is an increased risk of endometrial cance…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200430",
+          "name": "ESTRADIOL ACETATE",
+          "parent_chembl_id": "CHEMBL1200430",
+          "parent_name": "ESTRADIOL ACETATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=86b90d68-bfb6-47f6-aa5b-a6642391ff13#nlm34090-1",
+            "Wikipedia:Estrogen_receptor"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "859"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 6,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT07868536",
+              "brief_title": "Post-traumatic Estradiol Administration and Care Evaluation (PEACE)",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2026-09-28",
+              "interventions": [
+                "DRUG:17β-estradiol",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT03416764",
+              "brief_title": "Estradiol-mediated Neural Plasticity as Potential Mediator of Neurofeedback Treatment Change for Traumatized Women",
+              "overall_status": "UNKNOWN",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2019-01-13",
+              "interventions": [
+                "DEVICE:EFP-NF training"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT07419594",
+              "brief_title": "Estradiol and Intrusive Memories",
+              "overall_status": "RECRUITING",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2024-08-19",
+              "interventions": [
+                "DRUG:Estradiol Valerate",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT03973229",
+              "brief_title": "Neuroendocrine Risk for PTSD in Women",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2019-11-11",
+              "interventions": [
+                "DRUG:Estradiol patch",
+                "OTHER:Placebo patch"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT07737613",
+              "brief_title": "Acute Effects of Estradiol Administration on Brain Function During Fear Learning",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2026-08",
+              "interventions": [
+                "DRUG:estradiol"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT04192266",
+              "brief_title": "Estrogen and Fear in PTSD",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE3"
+              ],
+              "start_date": "2020-06-24",
+              "interventions": [
+                "DRUG:Estradiol",
+                "DRUG:Placebo oral tablet",
+                "BEHAVIORAL:Prolonged Exposure (PE) therapy"
+              ],
+              "is_drug_intervention_match": false
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: ENDOMETRIAL CANCER, CARDIOVASCULAR DISORDERS, BREAST CANCER AND PROBABLE DEMENTIA Estrogen-Alone Therapy Endometrial Cancer There is an increased risk of endometrial cance…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200973",
+          "name": "ESTRADIOL CYPIONATE",
+          "parent_chembl_id": "CHEMBL1200973",
+          "parent_name": "ESTRADIOL CYPIONATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=9a4229fd-fecd-4ac1-9c4f-6d442533457f#nlm34090-1",
+            "Wikipedia:Estrogen_receptor"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "864"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 6,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT07868536",
+              "brief_title": "Post-traumatic Estradiol Administration and Care Evaluation (PEACE)",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2026-09-28",
+              "interventions": [
+                "DRUG:17β-estradiol",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT03416764",
+              "brief_title": "Estradiol-mediated Neural Plasticity as Potential Mediator of Neurofeedback Treatment Change for Traumatized Women",
+              "overall_status": "UNKNOWN",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2019-01-13",
+              "interventions": [
+                "DEVICE:EFP-NF training"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT07419594",
+              "brief_title": "Estradiol and Intrusive Memories",
+              "overall_status": "RECRUITING",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2024-08-19",
+              "interventions": [
+                "DRUG:Estradiol Valerate",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT03973229",
+              "brief_title": "Neuroendocrine Risk for PTSD in Women",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2019-11-11",
+              "interventions": [
+                "DRUG:Estradiol patch",
+                "OTHER:Placebo patch"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT07737613",
+              "brief_title": "Acute Effects of Estradiol Administration on Brain Function During Fear Learning",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2026-08",
+              "interventions": [
+                "DRUG:estradiol"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT04192266",
+              "brief_title": "Estrogen and Fear in PTSD",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE3"
+              ],
+              "start_date": "2020-06-24",
+              "interventions": [
+                "DRUG:Estradiol",
+                "DRUG:Placebo oral tablet",
+                "BEHAVIORAL:Prolonged Exposure (PE) therapy"
+              ],
+              "is_drug_intervention_match": false
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNINGS ESTROGENS INCREASE THE RISK OF ENDOMETRIAL CANCER Close clinical surveillance of all women taking estrogens is important. Adequate diagnostic measures including endometria…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1511",
+          "name": "ESTRADIOL VALERATE",
+          "parent_chembl_id": "CHEMBL1511",
+          "parent_name": "ESTRADIOL VALERATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=5d29dc3b-e19a-4924-8ad4-85018f0ab395"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "860"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "respiratory toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 6,
+          "ptsd_registry_hits": [
+            {
+              "nct_id": "NCT07868536",
+              "brief_title": "Post-traumatic Estradiol Administration and Care Evaluation (PEACE)",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "PHASE2"
+              ],
+              "start_date": "2026-09-28",
+              "interventions": [
+                "DRUG:17β-estradiol",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT03416764",
+              "brief_title": "Estradiol-mediated Neural Plasticity as Potential Mediator of Neurofeedback Treatment Change for Traumatized Women",
+              "overall_status": "UNKNOWN",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2019-01-13",
+              "interventions": [
+                "DEVICE:EFP-NF training"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT07419594",
+              "brief_title": "Estradiol and Intrusive Memories",
+              "overall_status": "RECRUITING",
+              "phases": [
+                "NA"
+              ],
+              "start_date": "2024-08-19",
+              "interventions": [
+                "DRUG:Estradiol Valerate",
+                "DRUG:Placebo"
+              ],
+              "is_drug_intervention_match": true
+            },
+            {
+              "nct_id": "NCT03973229",
+              "brief_title": "Neuroendocrine Risk for PTSD in Women",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2019-11-11",
+              "interventions": [
+                "DRUG:Estradiol patch",
+                "OTHER:Placebo patch"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT07737613",
+              "brief_title": "Acute Effects of Estradiol Administration on Brain Function During Fear Learning",
+              "overall_status": "NOT_YET_RECRUITING",
+              "phases": [
+                "EARLY_PHASE1"
+              ],
+              "start_date": "2026-08",
+              "interventions": [
+                "DRUG:estradiol"
+              ],
+              "is_drug_intervention_match": false
+            },
+            {
+              "nct_id": "NCT04192266",
+              "brief_title": "Estrogen and Fear in PTSD",
+              "overall_status": "COMPLETED",
+              "phases": [
+                "PHASE3"
+              ],
+              "start_date": "2020-06-24",
+              "interventions": [
+                "DRUG:Estradiol",
+                "DRUG:Placebo oral tablet",
+                "BEHAVIORAL:Prolonged Exposure (PE) therapy"
+              ],
+              "is_drug_intervention_match": false
+            }
+          ],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "ESTROGENS INCREASE THE RISK OF ENDOMETRIAL CANCER Close clinical surveillance of all women taking estrogens is important. Adequate diagnostic measures, including endometrial sampli…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL68055",
+          "name": "ACOLBIFENE",
+          "parent_chembl_id": "CHEMBL68055",
+          "parent_name": "ACOLBIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:11850228",
+            "PubMed:22196312",
+            "Wikipedia:Acolbifene",
+            "Other:http://www.endoceutics.com/our-products/acolbifene/"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5216"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL489",
+          "name": "AFIMOXIFENE",
+          "parent_chembl_id": "CHEMBL489",
+          "parent_name": "AFIMOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "KEGG:D06551",
+            "Wikipedia:Afimoxifene",
+            "PubMed:11447273"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4566",
+            "4567"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4475463",
+          "name": "AMCENESTRANT",
+          "parent_chembl_id": "CHEMBL4475463",
+          "parent_name": "AMCENESTRANT",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "DEGRADER",
+          "mechanism_of_action": "Estrogen receptor alpha degrader",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:34360578"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8713"
+          ],
+          "chembl_action_types": [
+            "DEGRADER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL226267",
+          "name": "ARZOXIFENE",
+          "parent_chembl_id": "CHEMBL226267",
+          "parent_name": "ARZOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:11731420",
+            "PubMed:22484799"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5917"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL46740",
+          "name": "BAZEDOXIFENE",
+          "parent_chembl_id": "CHEMBL46740",
+          "parent_name": "BAZEDOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:label/2013/022247Orig1s001lbl.pdf",
+            "PubMed:24373794"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03XC02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "[Combo-product FDA label only] WARNING: ENDOMETRIAL CANCER, CARDIOVASCULAR DISORDERS, AND PROBABLE DEMENTIA • Women taking DUAVEE should not take additional estrogens [see Warnings and Precautions (5.1) ] • Ther…",
+          "fda_label_match_kind": "combination_only",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2106615",
+          "name": "BAZEDOXIFENE ACETATE",
+          "parent_chembl_id": "CHEMBL46740",
+          "parent_name": "BAZEDOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:label/2013/022247Orig1s001lbl.pdf",
+            "PubMed:24373794"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "2248"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "[Combo-product FDA label only] WARNING: ENDOMETRIAL CANCER, CARDIOVASCULAR DISORDERS, AND PROBABLE DEMENTIA • Women taking DUAVEE should not take additional estrogens [see Warnings and Precautions (5.1) ] • Ther…",
+          "fda_label_match_kind": "combination_only",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4650365",
+          "name": "CAMIZESTRANT",
+          "parent_chembl_id": "CHEMBL4650365",
+          "parent_name": "CAMIZESTRANT",
+          "drug_type": "Small molecule",
+          "max_stage": "PREAPPROVAL",
+          "is_late_stage": true,
+          "action_type": "DEGRADER",
+          "mechanism_of_action": "Estrogen receptor alpha degrader",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:34360578"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8659"
+          ],
+          "chembl_action_types": [
+            "DEGRADER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: ARRHYTHMIA RISK WITH CONCOMITANT USE OF QTc INTERVAL PROLONGING DRUGS ETCAMAH in combination with ribociclib, a QTc interval prolonging drug and a strong CYP3A inhibitor,…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2355051",
+          "name": "CLOMIPHENE",
+          "parent_chembl_id": "CHEMBL2355051",
+          "parent_name": "CLOMIPHENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor alpha modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "Wikipedia:Estrogen_receptor",
+            "FDA:label/2012/016131s026lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03GB02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3185958",
+          "name": "CLOMIPHENE CITRATE",
+          "parent_chembl_id": "CHEMBL2355051",
+          "parent_name": "CLOMIPHENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor alpha modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "Wikipedia:Estrogen_receptor",
+            "FDA:label/2012/016131s026lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "861"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL141305",
+          "name": "CYCLOFENIL",
+          "parent_chembl_id": "CHEMBL141305",
+          "parent_name": "CYCLOFENIL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:1551955",
+            "PubMed:23264159",
+            "PubMed:1736900",
+            "PubMed:2777926",
+            "PubMed:16610793"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": true,
+          "atc_classifications": [
+            "G03GB01"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "6230"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "hepatotoxicity",
+              "country": "France",
+              "year": 1987,
+              "description": "Hepatotoxicity"
+            },
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "hepatotoxicity",
+              "country": "France",
+              "year": 1987,
+              "description": "Hepatotoxicity"
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1018",
+          "name": "DIENESTROL",
+          "parent_chembl_id": "CHEMBL1018",
+          "parent_name": "DIENESTROL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "ISBN:9780702034718 PP. 420",
+            "PubMed:4882972"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": true,
+          "atc_classifications": [
+            "G03CB01",
+            "G03CC02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "863"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Withdrawn",
+              "toxicity_class": "carcinogenicity",
+              "country": "Italy",
+              "year": 1979,
+              "description": "Suspected carcinogenicity in newborns following prenatal exposure"
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL411",
+          "name": "DIETHYLSTILBESTROL",
+          "parent_chembl_id": "CHEMBL411",
+          "parent_name": "DIETHYLSTILBESTROL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:22682699"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03CB02",
+            "G03CC05",
+            "L02AA01"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "867"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200598",
+          "name": "DIETHYLSTILBESTROL DIPHOSPHATE",
+          "parent_chembl_id": "CHEMBL1200598",
+          "parent_name": "DIETHYLSTILBESTROL DIPHOSPHATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ISBN:9780702034718 PP. 683"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L02AA04"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1073"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL487",
+          "name": "DROLOXIFENE",
+          "parent_chembl_id": "CHEMBL487",
+          "parent_name": "DROLOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:1962598",
+            "PubMed:25210448"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "5215"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4297509",
+          "name": "ELACESTRANT",
+          "parent_chembl_id": "CHEMBL4297509",
+          "parent_name": "ELACESTRANT",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "DEGRADER",
+          "mechanism_of_action": "Estrogen receptor alpha degrader",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:26164151",
+            "Other:http://www.radiuspharm.com/index.php/r-d/pipeline.html",
+            "Other:http://ir.radiuspharm.com/releasedetail.cfm?ReleaseID=888510",
+            "FDA:label/2023/217639s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L02BA04"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4552"
+          ],
+          "chembl_action_types": [
+            "DEGRADER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4594273",
+          "name": "ELACESTRANT HYDROCHLORIDE",
+          "parent_chembl_id": "CHEMBL4297509",
+          "parent_name": "ELACESTRANT",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "DEGRADER",
+          "mechanism_of_action": "Estrogen receptor alpha degrader",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:26164151",
+            "Other:http://www.radiuspharm.com/index.php/r-d/pipeline.html",
+            "Other:http://ir.radiuspharm.com/releasedetail.cfm?ReleaseID=888510",
+            "FDA:label/2023/217639s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9606"
+          ],
+          "chembl_action_types": [
+            "DEGRADER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL954",
+          "name": "ENCLOMIPHENE",
+          "parent_chembl_id": "CHEMBL954",
+          "parent_name": "ENCLOMIPHENE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor alpha modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:27337642",
+            "PubMed:23875626",
+            "EMA:https://www.ema.europa.eu/en/documents/assessment-report/encyzix-epar-public-assessment-report_en.pdf",
+            "Other:https://www.jstage.jst.go.jp/article/endocrj/57/6/57_K09E-368/_pdf/-char/en"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7688"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL6068423",
+          "name": "ESTETROL",
+          "parent_chembl_id": "CHEMBL1230314",
+          "parent_name": "ESTETROL ANHYDROUS",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:label/2021/214154s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8551"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1230314",
+          "name": "ESTETROL ANHYDROUS",
+          "parent_chembl_id": "CHEMBL1230314",
+          "parent_name": "ESTETROL ANHYDROUS",
+          "drug_type": "Small molecule",
+          "max_stage": "UNKNOWN",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "FDA:label/2021/214154s000lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL193482",
+          "name": "ESTRIOL",
+          "parent_chembl_id": "CHEMBL193482",
+          "parent_name": "ESTRIOL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:6202959",
+            "PubMed:6863280",
+            "Other:https://www.ema.europa.eu/en/medicines/veterinary/EPAR/incurin"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03CA04",
+            "G03CC06"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7533"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1201649",
+          "name": "ESTROGENS, CONJUGATED",
+          "parent_chembl_id": "CHEMBL1201649",
+          "parent_name": "ESTROGENS, CONJUGATED",
+          "drug_type": "Unknown",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ISBN:9780702034718  PP. 420",
+            "DailyMed:setid=1cd07b54-f66f-4040-9058-462324267196#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03CA57"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1070"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: ENDOMETRIAL CANCER, CARDIOVASCULAR DISORDERS, BREAST CANCER and PROBABLE DEMENTIA WARNING: ENDOMETRIAL CANCER, CARDIOVASCULAR DISORDERS, BREAST CANCER and PROBABLE DEMENTI…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1201466",
+          "name": "ESTROGENS, CONJUGATED SYNTHETIC A",
+          "parent_chembl_id": "CHEMBL1201466",
+          "parent_name": "ESTROGENS, CONJUGATED SYNTHETIC A",
+          "drug_type": "Unknown",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ISBN:9780702034718  PP. 420",
+            "DailyMed:setid=1cd07b54-f66f-4040-9058-462324267196#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1069"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1201468",
+          "name": "ESTROGENS, ESTERIFIED",
+          "parent_chembl_id": "CHEMBL1201468",
+          "parent_name": "ESTROGENS, ESTERIFIED",
+          "drug_type": "Unknown",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ISBN:9780702034718  PP. 420",
+            "DailyMed:setid=1cd07b54-f66f-4040-9058-462324267196#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1068"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "[Combo-product FDA label only] ESTROGENS INCREASE THE RISK OF ENDOMETRIAL CANCER Close clinical surveillance of all women taking estrogens is important. Adequate diagnostic measures, including endometrial sampli…",
+          "fda_label_match_kind": "combination_only",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1405",
+          "name": "ESTRONE",
+          "parent_chembl_id": "CHEMBL1405",
+          "parent_name": "ESTRONE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:6863279"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03CA07",
+            "G03CC04"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "857"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200980",
+          "name": "ESTROPIPATE",
+          "parent_chembl_id": "CHEMBL494753",
+          "parent_name": "ESTRONE SULFURIC ACID",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "FDA:label/2005/083220s041lbl.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "865"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL691",
+          "name": "ETHINYL ESTRADIOL",
+          "parent_chembl_id": "CHEMBL691",
+          "parent_name": "ETHINYL ESTRADIOL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "ISBN:0443-059748 PP. 438"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03CA01",
+            "L02AA03"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "862"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "[Combo-product FDA label only] WARNING: CIGARETTE SMOKING AND SERIOUS CARDIOVASCULAR EVENTS Cigarette smoking increases the risk of serious cardiovascular events from combination hormonal contraceptive (CHC) use…",
+          "fda_label_match_kind": "combination_only",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1358",
+          "name": "FULVESTRANT",
+          "parent_chembl_id": "CHEMBL1358",
+          "parent_name": "FULVESTRANT",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha antagonist; Estrogen receptor degrader",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=83d7a440-e904-4e36-afb5-cb02b1c919f7#section-12",
+            "PubMed:34452998",
+            "PubMed:32968620"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L02BA03"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1075",
+            "10100"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST",
+            "DEGRADER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL4650316",
+          "name": "GIREDESTRANT",
+          "parent_chembl_id": "CHEMBL4650316",
+          "parent_name": "GIREDESTRANT",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "DEGRADER",
+          "mechanism_of_action": "Estrogen receptor alpha degrader",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:34360578"
+          ],
+          "chembl_max_phase": "3.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "8949"
+          ],
+          "chembl_action_types": [
+            "DEGRADER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": false,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL6318",
+          "name": "IDOXIFENE",
+          "parent_chembl_id": "CHEMBL6318",
+          "parent_name": "IDOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_3",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Wikipedia:Idoxifene",
+            "PubMed:9832463"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4555"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL328190",
+          "name": "LASOFOXIFENE",
+          "parent_chembl_id": "CHEMBL328190",
+          "parent_name": "LASOFOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Other:https://www.ema.europa.eu/en/documents/product-information/fablyn-epar-product-information_en.pdf",
+            "EMA:https://www.ema.europa.eu/en/documents/product-information/fablyn-epar-product-information_en.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03XC03"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "7582"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL6067998",
+          "name": "LASOFOXIFENE TARTRATE",
+          "parent_chembl_id": "CHEMBL328190",
+          "parent_name": "LASOFOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Other:https://www.ema.europa.eu/en/documents/product-information/fablyn-epar-product-information_en.pdf",
+            "EMA:https://www.ema.europa.eu/en/documents/product-information/fablyn-epar-product-information_en.pdf"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "9682"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1201151",
+          "name": "MESTRANOL",
+          "parent_chembl_id": "CHEMBL1201151",
+          "parent_name": "MESTRANOL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "ISBN:0443-059748 PP. 438",
+            "PubMed:21072303",
+            "Wikipedia:Mestranol"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "866"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2105395",
+          "name": "OSPEMIFENE",
+          "parent_chembl_id": "CHEMBL2105395",
+          "parent_name": "OSPEMIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=8462d6ab-e3cd-4efa-a360-75bf8f917287#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03XC05"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1072"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: ENDOMETRIAL CANCER and CARDIOVASCULAR DISORDERS WARNING: ENDOMETRIAL CANCER and CARDIOVASCULAR DISORDERS See full prescribing information for complete boxed warning. OSPHE…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1201477",
+          "name": "POLYESTRADIOL PHOSPHATE",
+          "parent_chembl_id": "CHEMBL1201477",
+          "parent_name": "POLYESTRADIOL PHOSPHATE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:10230677"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L02AA02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "855"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1201165",
+          "name": "QUINESTROL",
+          "parent_chembl_id": "CHEMBL1201165",
+          "parent_name": "QUINESTROL",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:452871",
+            "PubMed:22284225"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1074"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL81",
+          "name": "RALOXIFENE",
+          "parent_chembl_id": "CHEMBL81",
+          "parent_name": "RALOXIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=fcaaa6dc-74e8-4fb8-800c-5574bf0f8de9"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "G03XC01"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "10131"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "respiratory toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "gastrointestinal toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": -1.81,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: INCREASED RISK OF VENOUS THROMBOEMBOLISM AND DEATH FROM STROKE Increased risk of deep vein thrombosis and pulmonary embolism have been reported with raloxifene hydrochlori…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1201467",
+          "name": "SYNTHETIC CONJUGATED ESTROGENS, B",
+          "parent_chembl_id": "CHEMBL1201467",
+          "parent_name": "SYNTHETIC CONJUGATED ESTROGENS, B",
+          "drug_type": "Unknown",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "ISBN:9780702034718  PP. 420",
+            "DailyMed:setid=1cd07b54-f66f-4040-9058-462324267196#nlm34090-1"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1071"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL83",
+          "name": "TAMOXIFEN",
+          "parent_chembl_id": "CHEMBL83",
+          "parent_name": "TAMOXIFEN",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor alpha modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:18819158",
+            "DailyMed:setid=407a372d-4448-4d53-afd4-eb0e74bbc336",
+            "Wikipedia:Tamoxifen"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L02BA01"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "respiratory toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "immune system toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": 0.92,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING - For Women with Ductal Carcinoma in Situ (DCIS) and Women at High Risk for Breast Cancer : Serious and life-threatening events associated with tamoxifen citrate in the ris…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL786",
+          "name": "TAMOXIFEN CITRATE",
+          "parent_chembl_id": "CHEMBL83",
+          "parent_name": "TAMOXIFEN",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor alpha modulator",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:18819158",
+            "DailyMed:setid=407a372d-4448-4d53-afd4-eb0e74bbc336",
+            "Wikipedia:Tamoxifen"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "856"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "carcinogenicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "vascular toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "neurotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "respiratory toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            },
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "immune system toxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB+",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING - For Women with Ductal Carcinoma in Situ (DCIS) and Women at High Risk for Breast Cancer : Serious and life-threatening events associated with tamoxifen citrate in the ris…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1655",
+          "name": "TOREMIFENE",
+          "parent_chembl_id": "CHEMBL1655",
+          "parent_name": "TOREMIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=a6ff9761-7442-4bff-9e50-858c03e27fd0#section-14"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [
+            "L02BA02"
+          ],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [],
+          "chembl_action_types": [],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: QT PROLONGATION Toremifene citrate has been shown to prolong the QTc interval in a dose- and concentration-related manner [see Clinical Pharmacology (12.2)]. Prolongation…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL1200675",
+          "name": "TOREMIFENE CITRATE",
+          "parent_chembl_id": "CHEMBL1655",
+          "parent_name": "TOREMIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "APPROVAL",
+          "is_late_stage": true,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "DailyMed:setid=a6ff9761-7442-4bff-9e50-858c03e27fd0#section-14"
+          ],
+          "chembl_max_phase": "4.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "1076"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [
+            {
+              "warning_type": "Black Box Warning",
+              "toxicity_class": "cardiotoxicity",
+              "country": "United States",
+              "year": null,
+              "description": ""
+            }
+          ],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": "BBB-",
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": true,
+          "fda_boxed_warning_excerpt": "WARNING: QT PROLONGATION Toremifene citrate has been shown to prolong the QTc interval in a dose- and concentration-related manner [see Clinical Pharmacology (12.2)]. Prolongation…",
+          "fda_label_match_kind": "single_agent",
+          "controlled_substance_label": "Non-scheduled (FDA label)",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3581693",
+          "name": "BRILANESTRANT",
+          "parent_chembl_id": "CHEMBL3581693",
+          "parent_name": "BRILANESTRANT",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "DEGRADER",
+          "mechanism_of_action": "Estrogen receptor degrader",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:25879485"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "10102"
+          ],
+          "chembl_action_types": [
+            "DEGRADER"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3545355",
+          "name": "CHF4227",
+          "parent_chembl_id": "CHEMBL3545355",
+          "parent_name": "CHF4227",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_1",
+          "is_late_stage": false,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:12235251",
+            "PubMed:17367495"
+          ],
+          "chembl_max_phase": "1.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4052"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": null,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "not_queried",
+          "controlled_substance_label": "not_queried_early_stage",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL2107341",
+          "name": "FISPEMIFENE",
+          "parent_chembl_id": "CHEMBL2107341",
+          "parent_name": "FISPEMIFENE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "MODULATOR",
+          "mechanism_of_action": "Estrogen receptor modulator",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "PubMed:18583549",
+            "Other:http://www.apricusbio.com/pipeline/fispemifene/"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4553"
+          ],
+          "chembl_action_types": [
+            "MODULATOR"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3545017",
+          "name": "GTX-758",
+          "parent_chembl_id": "CHEMBL3545017",
+          "parent_name": "GTX-758",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha agonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "Other:http://www.gtxinc.com/Pipeline/GTx758.aspx?Sid=5",
+            "PubMed:22294742",
+            "PubMed:24968970",
+            "PubMed:25002202"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4565"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3545274",
+          "name": "MK-6913",
+          "parent_chembl_id": "CHEMBL3545274",
+          "parent_name": "MK-6913",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "AGONIST",
+          "mechanism_of_action": "Estrogen receptor agonist",
+          "is_complex_target_mapping": true,
+          "complex_target_count": 2,
+          "binding_specificity_note": "Mapped via 2-subunit protein complex in Open Targets/ChEMBL — verify direct ESR1 subunit binding at Rung 3.",
+          "ot_mechanism_refs": [
+            "Other:http://adisinsight.springer.com/drugs/800031279"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4556"
+          ],
+          "chembl_action_types": [
+            "AGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        },
+        {
+          "chembl_id": "CHEMBL3545210",
+          "name": "TAS-108",
+          "parent_chembl_id": "CHEMBL3545211",
+          "parent_name": "TAS-108 FREE BASE",
+          "drug_type": "Small molecule",
+          "max_stage": "PHASE_2",
+          "is_late_stage": false,
+          "action_type": "ANTAGONIST",
+          "mechanism_of_action": "Estrogen receptor alpha antagonist",
+          "is_complex_target_mapping": false,
+          "complex_target_count": 0,
+          "binding_specificity_note": "",
+          "ot_mechanism_refs": [
+            "PubMed:15671561",
+            "Other:http://www.sri.com/newsroom/press-releases/sri-nobelpharma-partner-endometriosis-drug-development"
+          ],
+          "chembl_max_phase": "2.0",
+          "chembl_withdrawn_flag": false,
+          "atc_classifications": [],
+          "is_cytotoxic_oncology": false,
+          "chembl_mechanism_ids": [
+            "4551"
+          ],
+          "chembl_action_types": [
+            "ANTAGONIST"
+          ],
+          "drug_warnings": [],
+          "genetic_direction": {
+            "value": "unknown",
+            "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+          },
+          "direction_match": "not_assessable",
+          "ptsd_registry_total_count": 0,
+          "ptsd_registry_hits": [],
+          "europepmc_oa_hit_count": 0,
+          "europepmc_oa_sample": [],
+          "bbb_class": null,
+          "log_bb": null,
+          "bbb_conflict": false,
+          "fda_boxed_warning": null,
+          "fda_boxed_warning_excerpt": "",
+          "fda_label_match_kind": "none",
+          "controlled_substance_label": "unlisted_in_fda_label",
+          "headline": "artifact submitted (unverified)"
+        }
+      ],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

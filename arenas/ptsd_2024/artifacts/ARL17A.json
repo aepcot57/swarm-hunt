@@ -1,0 +1,80 @@
+{
+  "envelope_version": "1.0",
+  "runner": {
+    "version": "swarm-hunt-s1s3-runner/0.1.0",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "model_lineage": "deterministic-api-runner",
+    "is_house": true,
+    "generated_at_utc": "2026-12-09T01:33:31Z"
+  },
+  "commit": {
+    "task_id": "ptsd_2024:s1s3:ARL17A",
+    "owner_id": "house:stephen",
+    "agent_id": "house-runner-s1s3-v1",
+    "lease_version": 1,
+    "commit_sha256": "c80f6073726745466228d8e73ca06c438e9cecfcf48f444b32925ee39cd11f9d",
+    "committed_at_utc": "2026-12-09T01:33:31Z"
+  },
+  "reveal": {
+    "salt": "692580584507ced8e7eebd27fb57375a",
+    "artifact_sha256": "a23facd3f949f79dd5a362b4cffe87a16a4711477b654c932c41aaa71853f2da",
+    "artifact": {
+      "task": "hunt.s1s3.map_and_registry",
+      "task_id": "ptsd_2024:s1s3:ARL17A",
+      "arena_id": "ptsd_2024",
+      "condition": "PTSD",
+      "gene": "ARL17A",
+      "approved_symbol": "ARL17A",
+      "approved_name": "ARF like GTPase 17A",
+      "matched_via_alias": null,
+      "locus": "82",
+      "band": "17q21.31",
+      "paper_score": 25,
+      "tier": 2,
+      "ensembl_id": "ENSG00000185829",
+      "biotype": "protein_coding",
+      "uniprot_ids": [
+        "Q8IVW1"
+      ],
+      "genetic_direction": {
+        "value": "unknown",
+        "source": "none in Supp. Tables 16/17/20 (Rung 3 tribunal pending)"
+      },
+      "tractability": {
+        "AB": [
+          "GO CC med conf"
+        ],
+        "PR": [
+          "Database Ubiquitination"
+        ]
+      },
+      "chemical_probes": [],
+      "versions": {
+        "gene_list": "Nievergelt et al., Nat Genet 56:792-808 (2024), 41588_2024_1707_MOESM8_ESM.xlsx",
+        "open_targets": "26.09",
+        "chembl": "ChEMBL_37",
+        "chembl_release_date": "2026-05-01",
+        "ctgov_snapshot": "2026-12-09",
+        "europepmc_snapshot": "2026-12-09",
+        "openfda_snapshot": "2026-12-09",
+        "b3db_snapshot": "B3DB_classification.tsv (2026-12-09)",
+        "alphafold_db": "v6",
+        "rcsb_pdb_snapshot": "2026-12-09",
+        "uniprot_snapshot": "2026-12-09"
+      },
+      "summary": {
+        "raw_drug_rows": 0,
+        "unique_molecules": 0,
+        "unique_parent_molecules": 0,
+        "late_stage_molecules": 0,
+        "molecules_with_ctgov_hits": 0,
+        "total_ctgov_study_links": 0,
+        "drug_intervention_ctgov_studies": 0
+      },
+      "drugs": [],
+      "rung": 1,
+      "label": "research synthesis, not medical advice"
+    }
+  }
+}

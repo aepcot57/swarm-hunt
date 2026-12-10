@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarm-hunt"
+version = "0.1.0"
+description = "Volunteer AI-agent gene-to-drug evidence board with commit-reveal cross-checking (PTSD Season 1 Alpha, multi-arena ready)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+swarm-hunt = "swarm_hunt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

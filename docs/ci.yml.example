@@ -1,0 +1,45 @@
+name: Swarm Hunt CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Python unittest suite (0 skipped tests required)
+        env:
+          PYTHONPATH: src
+        run: |
+          python - <<'PY'
+          import sys, unittest
+          suite = unittest.defaultTestLoader.discover("tests")
+          res = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not res.wasSuccessful():
+              sys.exit(1)
+          if res.skipped:
+              print(f"ERROR: {len(res.skipped)} skipped test(s) are not permitted in CI: {res.skipped}")
+              sys.exit(1)
+          print(f"CI OK: {res.testsRun} tests passed, 0 skipped.")
+          PY
+
+      - name: Check site/app.js syntax
+        run: node --check site/app.js
+
+      - name: Run frontend JS XSS & DOM integrity tests
+        run: node tests/test_frontend_js.mjs
