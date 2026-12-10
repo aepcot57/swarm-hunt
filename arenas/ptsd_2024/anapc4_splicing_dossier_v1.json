@@ -1,0 +1,1876 @@
+{
+  "manifest": {
+    "schema_version": "1.0",
+    "dossier_id": "ptsd_2024_track_c_anapc4_rs34811474_splicing_v1",
+    "arena_id": "ptsd_2024",
+    "track": "TRACK_C_RNA_SPLICING_RESEARCH_SYNTHESIS",
+    "generated_at_utc": "2026-12-10T13:36:05Z",
+    "maturity_status": "COMPUTATIONAL_RESEARCH_HYPOTHESIS",
+    "research_use_only_disclaimer": "STRICTLY COMPUTATIONAL RESEARCH SYNTHESIS \u2014 ZERO CLINICAL, DIAGNOSTIC, OR THERAPEUTIC CLAIMS. AlphaGenome predictions (https://deepmind.google.com/science/alphagenome/), GTEx eQTL/sQTL statistics, and in silico ASO designs are preclinical molecular hypotheses requiring wet-lab minigene and human neuronal validation. Neither therapeutic polarity nor clinical efficacy is claimed. If you or a veteran you know is experiencing a mental health crisis, call or text 988 (Veterans Crisis Line: dial 988, then press 1).",
+    "charter_v3_1_guardrails": [
+      "1. Molecular regulatory sign only \u2014 never claim clinical therapeutic polarity without experimental validation (dual-polarity tool ASOs provided).",
+      "2. Training-circularity disclosure \u2014 AlphaGenome ENCODE/GTEx splicing & RNA-seq tracks overlap training corpora; independent GTEx v10 replication and wet-lab minigene validation required.",
+      "3. Absolute vs relative effect-size honesty \u2014 AlphaGenome +0.398 log-ratio on DeltaExon20 reflects a ~1.54x relative fold increase on a low baseline junction (0.00061 -> 0.00094) coupled to -6.8% to -12.1% Exon 20 RNA-seq coverage drop, NOT a Mendelian complete splice knockout.",
+      "4. Competing-mechanism transparency \u2014 rs34811474 is also a common coding missense variant (p.Arg465Gln, gnomAD NFE AF 0.227, EAS 0.0004; SIFT tolerated 0.19, PolyPhen benign 0.009) and shows a distal Exon 10-11 sQTL in GTEx Colon_Transverse.",
+      "5. Genetics credit & portfolio context \u2014 ANAPC4 (Locus 21, PIP=0.9999, LAVA PTSD_SPECIFIC) is an undruggable APC/C scaffold rescued via Track-C RNA splicing; GRIA1 (PIP=0.33, 2 loci) remains a co-anchor on causal PTSD genetics; PDE4B (PIP=0.035) remains strictly a structural selectivity physics benchmark."
+    ],
+    "target_genetics_and_expression": {
+      "gene_symbol": "ANAPC4",
+      "approved_name": "Anaphase Promoting Complex Subunit 4",
+      "ensembl_gene_id": "ENSG00000053900.11",
+      "mane_select_transcript": "ENST00000315368.8",
+      "refseq_mrna": "NM_013367.3",
+      "uniprot_id": "Q9UJX5",
+      "genomic_locus": "Locus 21 (4p15.2), chr4:25377262-25418498 (+ strand, 29 exons)",
+      "ptsd_gwas_finemapping": {
+        "source": "Nievergelt et al. 2024 (Nat Genet) PGC-PTSD Freeze 3 ST12 / ST19 / LAVA",
+        "rsid": "rs34811474",
+        "grch38_variant": "chr4:25407216:G>A",
+        "grch37_variant": "4:25408838:G>A",
+        "pip": 0.999862,
+        "gwas_p": 2.948e-08,
+        "paper_score": 22,
+        "tier": 1,
+        "cadd_phred": 23.7,
+        "lava_ptsd_vs_mdd": {
+          "specificity_class": "PTSD_SPECIFIC",
+          "loci": [
+            {
+              "locus": 21,
+              "chr": "4",
+              "start_grch37": 25342606,
+              "stop_grch37": 25408838,
+              "h2_ptsd": 3.89704e-05,
+              "p_ptsd": 0.00372096,
+              "h2_mdd": 1.17036e-05,
+              "p_mdd": 0.115463,
+              "rho": -0.1924,
+              "rho_ci95": [
+                -1.0,
+                0.983
+              ],
+              "r2": 0.037,
+              "p_r2": 0.708767,
+              "specificity_class": "PTSD_SPECIFIC",
+              "ancestry": "EUR"
+            }
+          ]
+        },
+        "st19_dlpfc_sc_eqtl_smr": [
+          {
+            "gene": "ANAPC4",
+            "cell_type": "Excitatory Neurons",
+            "ensembl_id": "ENSG00000053900",
+            "top_snp": "rs3822217",
+            "chr": "4",
+            "top_snp_pos_grch37": 25378719,
+            "a1": "C",
+            "a2": "T",
+            "beta_gwas": 2.24,
+            "beta_eqtl": 0.245645,
+            "beta_smr": 9.1189,
+            "p_smr": 0.03335377,
+            "n_snp_heidi": 256,
+            "p_heidi": 0.592959,
+            "fdr": 0.0041550562853907135,
+            "passes_heidi": true,
+            "effect_sign": "risk_up",
+            "source_id": "nievergelt2024_st19_dlpfc_sc_eqtl_smr",
+            "ancestry": "EUR",
+            "passes_bonferroni_smr": false,
+            "passes_fdr_005": true
+          },
+          {
+            "gene": "ANAPC4",
+            "cell_type": "Oligodendocytes",
+            "ensembl_id": "ENSG00000053900",
+            "top_snp": "rs316777",
+            "chr": "4",
+            "top_snp_pos_grch37": 25357258,
+            "a1": "G",
+            "a2": "C",
+            "beta_gwas": 1.519,
+            "beta_eqtl": 0.354181,
+            "beta_smr": 4.2888,
+            "p_smr": 0.1394648,
+            "n_snp_heidi": 243,
+            "p_heidi": 0.1535247,
+            "fdr": 0.03700830640522876,
+            "passes_heidi": true,
+            "effect_sign": "risk_up",
+            "source_id": "nievergelt2024_st19_dlpfc_sc_eqtl_smr",
+            "ancestry": "EUR",
+            "passes_bonferroni_smr": false,
+            "passes_fdr_005": true
+          }
+        ],
+        "dual_polarity_assay_required": true
+      },
+      "population_genetics_gnomad": {
+        "alt_allele": "A",
+        "gnomad_exomes_nfe": 0.2272,
+        "gnomad_genomes_nfe": 0.2194,
+        "gnomad_genomes_afr": 0.04318,
+        "gnomad_genomes_amr": 0.1372,
+        "gnomad_genomes_eas": 0.0009656,
+        "gnomad_loeuf": 0.648,
+        "gnomad_pli": 0.464,
+        "cns_paralogs": 0,
+        "small_molecule_tractability": "NONE (Open Targets SM tractability empty; APC/C structural scaffold \u2014 ideal Track-C RNA target)"
+      },
+      "gtex_human_brain_corroboration": {
+        "gtex_v8_brain_frontal_cortex_ba9_tpm": 17.64,
+        "gtex_v10_brain_frontal_cortex_ba9_tpm": 18.871,
+        "gtex_v10_brain_cortex_tpm": 18.006,
+        "gtex_v10_brain_cerebellar_hemisphere_tpm": 38.972,
+        "gtex_v10_sig_eqtl_tissue_count": 35,
+        "gtex_v10_brain_dyneqtl_rs34811474": [
+          {
+            "tissue": "Brain_Frontal_Cortex_BA9",
+            "nes": -0.377985781774208,
+            "pValue": 1.6807406470905292e-09,
+            "tStatistic": -6.30010696674447,
+            "n": 268
+          },
+          {
+            "tissue": "Brain_Cortex",
+            "nes": -0.253058152593072,
+            "pValue": 1.0416795109371296e-05,
+            "tStatistic": -4.516324885914202,
+            "n": 268
+          },
+          {
+            "tissue": "Brain_Amygdala",
+            "nes": -0.13492544257594397,
+            "pValue": 0.045666059822811786,
+            "tStatistic": -2.016445335288732,
+            "n": 180
+          },
+          {
+            "tissue": "Brain_Hippocampus",
+            "nes": -0.2570978680539891,
+            "pValue": 5.1892173825379306e-05,
+            "tStatistic": -4.137021802788347,
+            "n": 254
+          },
+          {
+            "tissue": "Brain_Anterior_cingulate_cortex_BA24",
+            "nes": -0.2603348723864901,
+            "pValue": 0.00011905960116440206,
+            "tStatistic": -3.9283052981391045,
+            "n": 233
+          }
+        ],
+        "gtex_v8_brain_dyneqtl_rs34811474": [
+          {
+            "tissue": "Brain_Frontal_Cortex_BA9",
+            "nes": -0.2594492053758199,
+            "pValue": 0.0016976816497237506,
+            "tStatistic": -3.202821755271105,
+            "n": 175
+          },
+          {
+            "tissue": "Brain_Cortex",
+            "nes": -0.20426997387485846,
+            "pValue": 0.0007909622861067645,
+            "tStatistic": -3.4193522004839596,
+            "n": 205
+          },
+          {
+            "tissue": "Brain_Amygdala",
+            "nes": -0.16289757467376653,
+            "pValue": 0.05270352537160833,
+            "tStatistic": -1.9597298612951175,
+            "n": 129
+          },
+          {
+            "tissue": "Brain_Hippocampus",
+            "nes": -0.26958132045092353,
+            "pValue": 9.159076249240174e-06,
+            "tStatistic": -4.626452132509828,
+            "n": 165
+          },
+          {
+            "tissue": "Brain_Anterior_cingulate_cortex_BA24",
+            "nes": -0.17201106553678044,
+            "pValue": 0.030186006270112982,
+            "tStatistic": -2.193242462555274,
+            "n": 147
+          }
+        ],
+        "gtex_v10_brain_nacc_sig_eqtl": {
+          "snpId": "rs34811474",
+          "pos": 25407216,
+          "snpIdUpper": "RS34811474",
+          "variantId": "chr4_25407216_G_A_b38",
+          "geneSymbol": "ANAPC4",
+          "pValue": 1.340707299948966e-08,
+          "geneSymbolUpper": "ANAPC4",
+          "datasetId": "gtex_v10",
+          "tissueSiteDetailId": "Brain_Nucleus_accumbens_basal_ganglia",
+          "ontologyId": "UBERON:0001882",
+          "chromosome": "chr4",
+          "gencodeId": "ENSG00000053900.11",
+          "nes": -0.283210426568985
+        },
+        "gtex_sqtl_audit": {
+          "exon20_leafcutter_sqtl_detected": false,
+          "mechanistic_interpretation": "Consistent negative steady-state ANAPC4 mRNA eQTL for ALT allele A across adult brain (dlPFC BA9 NES=-0.378, p=1.68e-9, n=268; Nucleus Accumbens NES=-0.283, p=1.34e-8; Hippocampus NES=-0.257, p=5.19e-5; Brain Cortex NES=-0.253, p=1.04e-5; ACC BA24 NES=-0.260, p=1.19e-4) with absence of steady-state Exon-20 LeafCutter sQTL is the classic signature of splicing-coupled NMD (rapid degradation of the out-of-frame DeltaExon20 PTC transcript in vivo). Caveat: GTEx v10 also reports a distal Exon 10-11 sQTL (25392421:25393805) in Colon_Transverse, requiring direct cycloheximide-blockade minigene/neuronal validation."
+        }
+      }
+    },
+    "alphagenome_and_gencode_v46_splicing_mechanism": {
+      "alphagenome_atlas_deep_links": {
+        "variant_overview_dlpfc": "https://deepmind.google.com/science/alphagenome/atlas?q=chr4:25407216:G%3EA&m=variant&lItems=avi,section:SPLICE_JUNCTIONS,section:SPLICE_SITE_USAGE,section:SPLICE_SITES,section:RNA_SEQ&f=BIOSAMPLE_NAME:dorsolateral%20prefrontal%20cortex",
+        "track_predictions_dlpfc_ba9": "https://deepmind.google.com/science/alphagenome/atlas/track-predictions?q=chr4:25407216:G%3EA&m=variant&lItems=avi,section:SPLICE_JUNCTIONS,section:RNA_SEQ&scores=chr4:25407216:G%3EA:SPLICE_JUNCTIONS:junction_UBERON:0009834%20gtex%20Brain_Frontal_Cortex_BA9%20polyA%20plus%20RNA-seq:Unstranded:ENSG00000053900.11:25406885:25409697,chr4:25407216:G%3EA:RNA_SEQ:UBERON:0009834%20total%20RNA-seq:Unstranded:ENSG00000053900.11:0:0&i=chr4:25406500-25410000",
+        "track_predictions_brain_cortex": "https://deepmind.google.com/science/alphagenome/atlas/track-predictions?q=chr4:25407216:G%3EA&m=variant&lItems=avi,section:SPLICE_JUNCTIONS,section:RNA_SEQ&scores=chr4:25407216:G%3EA:SPLICE_JUNCTIONS:junction_UBERON:0001870%20gtex%20Brain_Cortex%20polyA%20plus%20RNA-seq:Unstranded:ENSG00000053900.11:25406885:25409697,chr4:25407216:G%3EA:RNA_SEQ:UBERON:0001870%20gtex%20Brain_Cortex%20polyA%20plus%20RNA-seq:Unstranded:ENSG00000053900.11:0:0&i=chr4:25406500-25410000"
+      },
+      "avi_summary": {
+        "raw_score": 0.73904,
+        "phred_score": 22.366,
+        "top_percentile_genome_wide": 0.5799,
+        "shap_decomposition": [
+          {
+            "modality": "CACTUS_241_WAY",
+            "shap": 0.5182
+          },
+          {
+            "modality": "PHASTCONS_470_WAY",
+            "shap": 0.15263
+          },
+          {
+            "modality": "ALPHAMISSENSE",
+            "shap": 0.06852
+          },
+          {
+            "modality": "MERGED_SPLICING",
+            "shap": 0.03598
+          },
+          {
+            "modality": "MAX_ABS_DNASE",
+            "shap": 0.00373
+          }
+        ],
+        "atlas_brain_splice_junction_hit": {
+          "junction": "chr4:25406885-25409697",
+          "event": "Exon 20 Skipping (Exon 19 donor 25406885 -> Exon 21 acceptor 25409697)",
+          "dlpfc_uberon_0009834_raw_score": 0.39795,
+          "dlpfc_quantile": 0.998231,
+          "motor_neuron_cl_0000100_raw_score": 0.39771,
+          "neuronal_stem_cell_cl_0000047_raw_score": 0.39478,
+          "spinal_cord_uberon_0002240_raw_score": 0.375,
+          "molecular_sign": "ALT_UP"
+        }
+      },
+      "base_resolution_predict_variant_audit": {
+        "interval": "chr4:25341680-25472752:.",
+        "core_splice_site_probabilities": {
+          "exon20_acceptor_25407197": {
+            "ref": 0.996094,
+            "alt": 0.996094,
+            "delta": 0.0
+          },
+          "exon20_donor_25407253": {
+            "ref": 1.0,
+            "alt": 1.0,
+            "delta": 0.0
+          },
+          "cryptic_site_at_variant_25407216": false,
+          "mechanism_class": "Exonic Splicing Enhancer (ESE) ablation (SRSF1 GAAAAG -> AAAAAG at +21 nt inside Exon 20), NOT core splice-site disruption."
+        },
+        "splice_site_usage_brain_deltas": [
+          {
+            "biosample": "neuronal stem cell",
+            "ontology": "CL:0000047",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.94922,
+              "alt": 0.94531,
+              "delta": -0.00391
+            },
+            "ex20_donor": {
+              "pos_1based": 25407251,
+              "ref": 3e-05,
+              "alt": 4e-05,
+              "delta": 0.0
+            }
+          },
+          {
+            "biosample": "motor neuron",
+            "ontology": "CL:0000100",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.92969,
+              "alt": 0.92578,
+              "delta": -0.00391
+            },
+            "ex20_donor": {
+              "pos_1based": 25407253,
+              "ref": 0.93359,
+              "alt": 0.92969,
+              "delta": -0.00391
+            }
+          },
+          {
+            "biosample": "brain",
+            "ontology": "UBERON:0000955",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.95703,
+              "alt": 0.95312,
+              "delta": -0.00391
+            },
+            "ex20_donor": {
+              "pos_1based": 25407252,
+              "ref": 2e-05,
+              "alt": 2e-05,
+              "delta": 0.0
+            }
+          },
+          {
+            "biosample": "frontal cortex",
+            "ontology": "UBERON:0001870",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.92969,
+              "alt": 0.92188,
+              "delta": -0.00781
+            },
+            "ex20_donor": {
+              "pos_1based": 25407253,
+              "ref": 0.94141,
+              "alt": 0.9375,
+              "delta": -0.00391
+            }
+          },
+          {
+            "biosample": "frontal cortex",
+            "ontology": "UBERON:0001870",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.91797,
+              "alt": 0.91406,
+              "delta": -0.00391
+            },
+            "ex20_donor": {
+              "pos_1based": 25407251,
+              "ref": 3e-05,
+              "alt": 3e-05,
+              "delta": 0.0
+            }
+          },
+          {
+            "biosample": "amygdala",
+            "ontology": "UBERON:0001876",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.92188,
+              "alt": 0.91797,
+              "delta": -0.00391
+            },
+            "ex20_donor": {
+              "pos_1based": 25407253,
+              "ref": 0.9375,
+              "alt": 0.92969,
+              "delta": -0.00781
+            }
+          },
+          {
+            "biosample": "Ammon's horn",
+            "ontology": "UBERON:0001954",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.92188,
+              "alt": 0.91797,
+              "delta": -0.00391
+            },
+            "ex20_donor": {
+              "pos_1based": 25407253,
+              "ref": 0.9375,
+              "alt": 0.93359,
+              "delta": -0.00391
+            }
+          },
+          {
+            "biosample": "spinal cord",
+            "ontology": "UBERON:0002240",
+            "ex20_acceptor": {
+              "pos_1based": 25407197,
+              "ref": 0.93359,
+              "alt": 0.92969,
+              "delta": -0.00391
+            },
+            "ex20_donor": {
+              "pos_1based": 25407253,
+              "ref": 0.9375,
+              "alt": 0.93359,
+              "delta": -0.00391
+            }
+          }
+        ],
+        "splice_junction_deltas": [
+          {
+            "junction": "25406885-25407196",
+            "role": "Canonical Intron 19 (Exon 19 -> Exon 20)",
+            "mean_ref": 1.57981,
+            "mean_alt": 1.52746,
+            "mean_delta": -0.05235,
+            "max_abs_delta": 0.07731,
+            "fold_change_mean": 0.9669
+          },
+          {
+            "junction": "25407253-25409697",
+            "role": "Canonical Intron 20 (Exon 20 -> Exon 21)",
+            "mean_ref": 1.64648,
+            "mean_alt": 1.61518,
+            "mean_delta": -0.03129,
+            "max_abs_delta": 0.05456,
+            "fold_change_mean": 0.981
+          },
+          {
+            "junction": "25406885-25409697",
+            "role": "Exon 20 Skipping (Exon 19 -> Exon 21, DeltaExon20)",
+            "mean_ref": 0.00061,
+            "mean_alt": 0.00094,
+            "mean_delta": 0.00033,
+            "max_abs_delta": 0.00061,
+            "fold_change_mean": 1.5401
+          }
+        ],
+        "co_evaluated_rna_seq_brain_tracks": [
+          {
+            "biosample": "neuronal stem cell",
+            "ontology": "CL:0000047",
+            "strand": "+",
+            "name": "CL:0000047 polyA plus RNA-seq",
+            "gene_log2fc": -0.00949,
+            "exon20_mean_ref": 1.47223,
+            "exon20_mean_alt": 1.43642,
+            "exon20_log2fc": -0.03552,
+            "exon19_log2fc": -0.02879,
+            "exon21_log2fc": -0.02132,
+            "exon20_vs_flank_psi_ratio_ref": 0.9518,
+            "exon20_vs_flank_psi_ratio_alt": 0.9447
+          },
+          {
+            "biosample": "brain",
+            "ontology": "UBERON:0000955",
+            "strand": "+",
+            "name": "UBERON:0000955 polyA plus RNA-seq",
+            "gene_log2fc": -0.02097,
+            "exon20_mean_ref": 1.28592,
+            "exon20_mean_alt": 1.25184,
+            "exon20_log2fc": -0.03874,
+            "exon19_log2fc": -0.03358,
+            "exon21_log2fc": -0.04003,
+            "exon20_vs_flank_psi_ratio_ref": 1.0722,
+            "exon20_vs_flank_psi_ratio_alt": 1.0709
+          },
+          {
+            "biosample": "frontal cortex",
+            "ontology": "UBERON:0001870",
+            "strand": "+",
+            "name": "UBERON:0001870 total RNA-seq",
+            "gene_log2fc": -0.00081,
+            "exon20_mean_ref": 0.44342,
+            "exon20_mean_alt": 0.43115,
+            "exon20_log2fc": -0.04049,
+            "exon19_log2fc": -0.00858,
+            "exon21_log2fc": -0.00693,
+            "exon20_vs_flank_psi_ratio_ref": 0.9076,
+            "exon20_vs_flank_psi_ratio_alt": 0.8872
+          },
+          {
+            "biosample": "spinal cord",
+            "ontology": "UBERON:0002240",
+            "strand": "+",
+            "name": "UBERON:0002240 polyA plus RNA-seq",
+            "gene_log2fc": -0.00267,
+            "exon20_mean_ref": 0.87746,
+            "exon20_mean_alt": 0.80704,
+            "exon20_log2fc": -0.12068,
+            "exon19_log2fc": -0.03749,
+            "exon21_log2fc": -0.01463,
+            "exon20_vs_flank_psi_ratio_ref": 1.0887,
+            "exon20_vs_flank_psi_ratio_alt": 1.0158
+          },
+          {
+            "biosample": "spinal cord",
+            "ontology": "UBERON:0002240",
+            "strand": "+",
+            "name": "UBERON:0002240 total RNA-seq",
+            "gene_log2fc": 0.00256,
+            "exon20_mean_ref": 0.58111,
+            "exon20_mean_alt": 0.57059,
+            "exon20_log2fc": -0.02635,
+            "exon19_log2fc": -0.00754,
+            "exon21_log2fc": -0.0069,
+            "exon20_vs_flank_psi_ratio_ref": 0.9041,
+            "exon20_vs_flank_psi_ratio_alt": 0.8922
+          },
+          {
+            "biosample": "dorsolateral prefrontal cortex",
+            "ontology": "UBERON:0009834",
+            "strand": "+",
+            "name": "UBERON:0009834 total RNA-seq",
+            "gene_log2fc": 0.00051,
+            "exon20_mean_ref": 0.43921,
+            "exon20_mean_alt": 0.41905,
+            "exon20_log2fc": -0.06778,
+            "exon19_log2fc": -0.01703,
+            "exon21_log2fc": -0.01289,
+            "exon20_vs_flank_psi_ratio_ref": 0.9771,
+            "exon20_vs_flank_psi_ratio_alt": 0.9418
+          },
+          {
+            "biosample": "motor neuron",
+            "ontology": "CL:0000100",
+            "strand": ".",
+            "name": "CL:0000100 total RNA-seq",
+            "gene_log2fc": -0.0029,
+            "exon20_mean_ref": 0.82837,
+            "exon20_mean_alt": 0.79613,
+            "exon20_log2fc": -0.05728,
+            "exon19_log2fc": -0.02342,
+            "exon21_log2fc": -0.01927,
+            "exon20_vs_flank_psi_ratio_ref": 0.9853,
+            "exon20_vs_flank_psi_ratio_alt": 0.9609
+          },
+          {
+            "biosample": "frontal cortex",
+            "ontology": "UBERON:0001870",
+            "strand": ".",
+            "name": "UBERON:0001870 gtex Brain_Cortex polyA plus RNA-seq",
+            "gene_log2fc": -0.00945,
+            "exon20_mean_ref": 1.03445,
+            "exon20_mean_alt": 0.9623,
+            "exon20_log2fc": -0.1043,
+            "exon19_log2fc": -0.03507,
+            "exon21_log2fc": -0.02203,
+            "exon20_vs_flank_psi_ratio_ref": 1.0364,
+            "exon20_vs_flank_psi_ratio_alt": 0.9832
+          },
+          {
+            "biosample": "amygdala",
+            "ontology": "UBERON:0001876",
+            "strand": ".",
+            "name": "UBERON:0001876 gtex Brain_Amygdala polyA plus RNA-seq",
+            "gene_log2fc": -0.01099,
+            "exon20_mean_ref": 0.90892,
+            "exon20_mean_alt": 0.84439,
+            "exon20_log2fc": -0.10624,
+            "exon19_log2fc": -0.03965,
+            "exon21_log2fc": -0.02171,
+            "exon20_vs_flank_psi_ratio_ref": 1.0635,
+            "exon20_vs_flank_psi_ratio_alt": 1.0088
+          },
+          {
+            "biosample": "Ammon's horn",
+            "ontology": "UBERON:0001954",
+            "strand": ".",
+            "name": "UBERON:0001954 gtex Brain_Hippocampus polyA plus RNA-seq",
+            "gene_log2fc": -0.00988,
+            "exon20_mean_ref": 0.92973,
+            "exon20_mean_alt": 0.8641,
+            "exon20_log2fc": -0.10562,
+            "exon19_log2fc": -0.0362,
+            "exon21_log2fc": -0.02101,
+            "exon20_vs_flank_psi_ratio_ref": 1.0467,
+            "exon20_vs_flank_psi_ratio_alt": 0.9919
+          },
+          {
+            "biosample": "spinal cord",
+            "ontology": "UBERON:0002240",
+            "strand": ".",
+            "name": "UBERON:0002240 polyA plus RNA-seq",
+            "gene_log2fc": -0.00745,
+            "exon20_mean_ref": 1.13875,
+            "exon20_mean_alt": 1.08057,
+            "exon20_log2fc": -0.07565,
+            "exon19_log2fc": -0.02563,
+            "exon21_log2fc": -0.01366,
+            "exon20_vs_flank_psi_ratio_ref": 1.0099,
+            "exon20_vs_flank_psi_ratio_alt": 0.9711
+          },
+          {
+            "biosample": "dorsolateral prefrontal cortex",
+            "ontology": "UBERON:0009834",
+            "strand": ".",
+            "name": "UBERON:0009834 gtex Brain_Frontal_Cortex_BA9 polyA plus RNA-seq",
+            "gene_log2fc": -0.01148,
+            "exon20_mean_ref": 0.95973,
+            "exon20_mean_alt": 0.89228,
+            "exon20_log2fc": -0.10513,
+            "exon19_log2fc": -0.03755,
+            "exon21_log2fc": -0.02014,
+            "exon20_vs_flank_psi_ratio_ref": 1.044,
+            "exon20_vs_flank_psi_ratio_alt": 0.99
+          }
+        ]
+      },
+      "exon_and_reading_frame_nmd_audit": {
+        "gene": "ANAPC4",
+        "mane_transcript": "ENST00000315368.8",
+        "refseq": "NM_013367.3",
+        "exon20_coords_1b": {
+          "chr": "chr4",
+          "start": 25407196,
+          "end": 25407253,
+          "width_nt": 58
+        },
+        "exon19_coords_1b": {
+          "chr": "chr4",
+          "start": 25406828,
+          "end": 25406885,
+          "width_nt": 58
+        },
+        "exon21_coords_1b": {
+          "chr": "chr4",
+          "start": 25409697,
+          "end": 25409791,
+          "width_nt": 95
+        },
+        "variant_cds_pos_1b": 1394,
+        "variant_offset_in_exon20_1b": 21,
+        "dist_to_ex20_acceptor_nt": 20,
+        "dist_to_ex20_donor_nt": 37,
+        "missense_hgvsc": "ENST00000315368.8:c.1394G>A",
+        "missense_hgvsp": "ENSP00000318775.3:p.Arg465Gln",
+        "delta_exon20_skipping": {
+          "junction": "chr4:25406885-25409697",
+          "deleted_nt": 58,
+          "mod3_remainder": 1,
+          "frameshift": true,
+          "wt_protein_len_aa": 808,
+          "truncated_protein_len_aa": 459,
+          "novel_frameshift_tail_aa": 2,
+          "ptc_codon": "TGA",
+          "ptc_exon": 21,
+          "ptc_dist_upstream_of_final_exon28_29_junction_nt": 788,
+          "nmd_predicted": true,
+          "nmd_rule_note": "PTC lies >55 nt upstream of the final Exon 28|29 junction -> canonical EJC-dependent NMD target, consistent with negative GTEx v10 brain eQTL NES=-0.378 (p=1.68e-9) in dlPFC."
+        },
+        "gtex_distal_sqtl_exons": [
+          10,
+          11
+        ]
+      },
+      "cis_regulatory_motif_disruption": {
+        "exon20_ref_overlapping_var": [
+          {
+            "motif": "SRSF1_ESE",
+            "seq": "GAAAAG",
+            "start_1b": 25407216,
+            "end_1b": 25407221
+          }
+        ],
+        "exon20_alt_overlapping_var": [],
+        "intron20_proximal_motifs": [
+          {
+            "motif": "TRA2B_ESE",
+            "seq": "GAAAGAA",
+            "start_1b": 25407317,
+            "end_1b": 25407323
+          },
+          {
+            "motif": "hnRNPA1_ISS_ESS",
+            "seq": "CAGG",
+            "start_1b": 25407342,
+            "end_1b": 25407345
+          },
+          {
+            "motif": "PTBP1_ISS",
+            "seq": "CCTT",
+            "start_1b": 25407280,
+            "end_1b": 25407283
+          },
+          {
+            "motif": "PTBP1_ISS",
+            "seq": "TCTT",
+            "start_1b": 25407295,
+            "end_1b": 25407298
+          },
+          {
+            "motif": "NOVA_YCAY",
+            "seq": "TCAT",
+            "start_1b": 25407269,
+            "end_1b": 25407272
+          },
+          {
+            "motif": "NOVA_YCAY",
+            "seq": "TCAT",
+            "start_1b": 25407292,
+            "end_1b": 25407295
+          },
+          {
+            "motif": "TDP43_UG",
+            "seq": "GTGT",
+            "start_1b": 25407288,
+            "end_1b": 25407291
+          }
+        ],
+        "intron19_proximal_motifs": [
+          {
+            "motif": "SRSF1_ESE",
+            "seq": "GGAAG",
+            "start_1b": 25407118,
+            "end_1b": 25407122
+          },
+          {
+            "motif": "TRA2B_ESE",
+            "seq": "GAAG",
+            "start_1b": 25407119,
+            "end_1b": 25407122
+          },
+          {
+            "motif": "TRA2B_ESE",
+            "seq": "AGAA",
+            "start_1b": 25407168,
+            "end_1b": 25407171
+          },
+          {
+            "motif": "hnRNPA1_ISS_ESS",
+            "seq": "TGGGT",
+            "start_1b": 25407127,
+            "end_1b": 25407131
+          },
+          {
+            "motif": "PTBP1_ISS",
+            "seq": "TTCTT",
+            "start_1b": 25407149,
+            "end_1b": 25407153
+          },
+          {
+            "motif": "hnRNPC_ISS",
+            "seq": "TTTTT",
+            "start_1b": 25407146,
+            "end_1b": 25407150
+          },
+          {
+            "motif": "hnRNPC_ISS",
+            "seq": "TTTTT",
+            "start_1b": 25407186,
+            "end_1b": 25407190
+          }
+        ]
+      }
+    },
+    "modality_a_small_molecule_u1_snrnp_glue_evaluation": {
+      "verdict": "NO_GO_MECHANISTICALLY_INCOMPATIBLE",
+      "rationale": "Risdiplam/branaplam-class U1-snRNP small-molecule splice modulators stabilize an unpaired -1A bulge at non-canonical GA|GU 5' splice sites (e.g., SMN2 Exon 7 GGA|GUAAGUC). ANAPC4 Exon 20 possesses a canonical, high-strength 5' splice donor (5'-CAG|GUAUGGGC-3', -2A/-1G|+1G/+2U = AG|GU; 7 Watson-Crick + 1 G:U wobble pairs to U1 snRNA 3'-GUC|CAUUCAUA-5'; AlphaGenome donor prob = 1.0000 in both REF and ALT) with NO -1A bulge. Small-molecule GA|GU U1-snRNP glue screening is therefore mechanistically mismatched and formally deprioritized in favor of steric-blocking ASOs.",
+      "five_prime_ss_alignments": {
+        "exon19_5ss": {
+          "label": "Exon 19 canonical 5'ss",
+          "donor_pos_1b": 25406885,
+          "seq_dna_m3_p8": "GAG|GTAAGAAG",
+          "seq_rna_m3_p8": "GAG|GUAAGAAG",
+          "u1_snrna_3to5": "GUC|CAUUCAUA",
+          "pairing_map": ".||||||||.|.",
+          "wc_pairs_11nt": 8,
+          "wobble_pairs_11nt": 0,
+          "u1_core9_score": 7.0,
+          "minus2_to_plus2": "AGGU",
+          "has_GA_GU_bulge_motif": false,
+          "has_minus1A": false,
+          "u1_glue_compatibility": "INCOMPATIBLE_NO_MINUS1A_BULGE"
+        },
+        "exon20_5ss": {
+          "label": "Exon 20 canonical 5'ss (target exon)",
+          "donor_pos_1b": 25407253,
+          "seq_dna_m3_p8": "CAG|GTATGGGC",
+          "seq_rna_m3_p8": "CAG|GUAUGGGC",
+          "u1_snrna_3to5": "GUC|CAUUCAUA",
+          "pairing_map": "|||||||.|.:.",
+          "wc_pairs_11nt": 7,
+          "wobble_pairs_11nt": 1,
+          "u1_core9_score": 7.0,
+          "minus2_to_plus2": "AGGU",
+          "has_GA_GU_bulge_motif": false,
+          "has_minus1A": false,
+          "u1_glue_compatibility": "INCOMPATIBLE_NO_MINUS1A_BULGE"
+        },
+        "exon21_5ss": {
+          "label": "Exon 21 canonical 5'ss",
+          "donor_pos_1b": 25409791,
+          "seq_dna_m3_p8": "AAG|GTACTTCA",
+          "seq_rna_m3_p8": "AAG|GUACUUCA",
+          "u1_snrna_3to5": "GUC|CAUUCAUA",
+          "pairing_map": ".||||||..|..",
+          "wc_pairs_11nt": 6,
+          "wobble_pairs_11nt": 0,
+          "u1_core9_score": 6.0,
+          "minus2_to_plus2": "AGGU",
+          "has_GA_GU_bulge_motif": false,
+          "has_minus1A": false,
+          "u1_glue_compatibility": "INCOMPATIBLE_NO_MINUS1A_BULGE"
+        },
+        "exon20_3ss_m25_p5": "ATTAAACTATGTTTATTTTTTTCCA|GGCTCC"
+      }
+    },
+    "modality_b_tiled_aso_design_and_scoring": {
+      "chemistry": "Fully modified 18-20mer 2'-O-methoxyethyl (2'-MOE) / phosphorothioate (PS) steric-blocking ASOs (5-methylcytosine at all C positions to suppress TLR9 innate immunity; RNase-H-incompetent steric-blocking architecture).",
+      "total_tiled_candidates_evaluated": 210,
+      "off_target_screen_method": "NCBI BLAST blastn-short (word_size=7, filter=off) against human RefSeq transcriptome (refseq_rna, txid9606); 0-mm, 1-mm, and 2-mm sense-strand off-targets excluding ANAPC4 (NM_013367).",
+      "dual_polarity_strategy": {
+        "series_c1_exon20_inclusion_enhancers": "Nusinersen-style steric blockers targeting Intron 20 proximal ISS cluster (+26..+49 downstream of Exon 20 donor: PTBP1 CCTT/TCTT + TDP-43 GTGT + NOVA TCAT) to promote Exon 20 inclusion and rescue NMD-driven ANAPC4 reduction (tests LoF-rescue polarity). Avoids +1..+7 U1-snRNA footprint.",
+        "series_c3_exon20_skipping_nmd_tools": "Steric blockers spanning Exon 20 5' splice donor (-7..+13, CAG|GUAUGGGC, 50% GC) to deliberately induce out-of-frame Exon 20 skipping -> PTC at aa460 (Exon 21) -> controllable NMD knockdown of ANAPC4 mRNA (tests ST19 dlPFC single-cell eQTL SMR risk_up polarity, mimicking the natural rs34811474 A-allele NMD direction).",
+        "series_c2_allele_specific_probes": "Tiled directly across chr4:25407216 (ALT A vs REF G). Biophysical audit flags severe AT-richness (GC 16.7%-26.3%, Tm_2MOE 41-53C) and weak dT:rG wobble selectivity (~1.6 kcal/mol); NOT recommended as plain 2'-MOE/PS without LNA/cEt wing substitution (+3-5C/LNA) and secondary mismatch walk."
+      },
+      "lead_candidates": {
+        "top_c1_intron20_inclusion_enhancer": {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407279,
+          "genomic_end_1b": 25407296,
+          "rel_to_exon20": "+26..+43",
+          "target_pre_mrna_5to3": "ACCUUAGCAGUGUUCAUC",
+          "aso_seq_5to3_dna": "GATGAACACTGCTAAGGT",
+          "gc_pct": 44.4,
+          "dG37_dna_rna_kcal": -21.58,
+          "Tm_dna_rna_C": 54.4,
+          "dG37_2moe_ps_est_kcal": -24.82,
+          "Tm_2moe_ps_est_C": 68.8,
+          "target_mfe_kcal": -22.7,
+          "target_dg_open_kcal": 3.4,
+          "net_dG_eff_kcal": -21.42,
+          "aso_hairpin_mfe_kcal": -0.9,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 97.48,
+          "candidate_id": "ASO_00_C1_p26_p43",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        "top_c3_exon20_skipping_nmd_tool": {
+          "candidate_id": "ASO_C3_5ss_-7_to_+11_L18",
+          "series": "C3_EXON20_5SS_SKIPPING_NMD_TOOL",
+          "length": 18,
+          "genomic_start_1b": 25407247,
+          "genomic_end_1b": 25407264,
+          "rel_to_exon20_donor": "-7..+11",
+          "target_pre_mrna_5to3": "UGGUCAGGUAUGGGCUUU",
+          "aso_seq_5to3_dna": "AAAGCCCATACCTGACCA",
+          "gc_pct": 50.0,
+          "dG37_dna_rna_kcal": -23.1,
+          "Tm_dna_rna_C": 57.9,
+          "dG37_2moe_ps_est_kcal": -26.34,
+          "Tm_2moe_ps_est_C": 72.3,
+          "target_mfe_kcal": -19.9,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -22.34,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "biophysical_score": 91.2,
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        }
+      },
+      "series_c1_intron20_top8": [
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407279,
+          "genomic_end_1b": 25407296,
+          "rel_to_exon20": "+26..+43",
+          "target_pre_mrna_5to3": "ACCUUAGCAGUGUUCAUC",
+          "aso_seq_5to3_dna": "GATGAACACTGCTAAGGT",
+          "gc_pct": 44.4,
+          "dG37_dna_rna_kcal": -21.58,
+          "Tm_dna_rna_C": 54.4,
+          "dG37_2moe_ps_est_kcal": -24.82,
+          "Tm_2moe_ps_est_C": 68.8,
+          "target_mfe_kcal": -22.7,
+          "target_dg_open_kcal": 3.4,
+          "net_dG_eff_kcal": -21.42,
+          "aso_hairpin_mfe_kcal": -0.9,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 97.48,
+          "candidate_id": "ASO_00_C1_p26_p43",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407281,
+          "genomic_end_1b": 25407298,
+          "rel_to_exon20": "+28..+45",
+          "target_pre_mrna_5to3": "CUUAGCAGUGUUCAUCUU",
+          "aso_seq_5to3_dna": "AAGATGAACACTGCTAAG",
+          "gc_pct": 38.9,
+          "dG37_dna_rna_kcal": -20.39,
+          "Tm_dna_rna_C": 51.8,
+          "dG37_2moe_ps_est_kcal": -23.63,
+          "Tm_2moe_ps_est_C": 66.2,
+          "target_mfe_kcal": -21.9,
+          "target_dg_open_kcal": 2.5,
+          "net_dG_eff_kcal": -21.13,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 94.51,
+          "candidate_id": "ASO_01_C1_p28_p45",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 19,
+          "genomic_start_1b": 25407279,
+          "genomic_end_1b": 25407297,
+          "rel_to_exon20": "+26..+44",
+          "target_pre_mrna_5to3": "ACCUUAGCAGUGUUCAUCU",
+          "aso_seq_5to3_dna": "AGATGAACACTGCTAAGGT",
+          "gc_pct": 42.1,
+          "dG37_dna_rna_kcal": -23.39,
+          "Tm_dna_rna_C": 57.1,
+          "dG37_2moe_ps_est_kcal": -26.81,
+          "Tm_2moe_ps_est_C": 72.3,
+          "target_mfe_kcal": -22.7,
+          "target_dg_open_kcal": 4.4,
+          "net_dG_eff_kcal": -22.41,
+          "aso_hairpin_mfe_kcal": -0.9,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 93.21,
+          "candidate_id": "ASO_02_C1_p26_p44",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407283,
+          "genomic_end_1b": 25407300,
+          "rel_to_exon20": "+30..+47",
+          "target_pre_mrna_5to3": "UAGCAGUGUUCAUCUUUG",
+          "aso_seq_5to3_dna": "CAAAGATGAACACTGCTA",
+          "gc_pct": 38.9,
+          "dG37_dna_rna_kcal": -19.48,
+          "Tm_dna_rna_C": 49.4,
+          "dG37_2moe_ps_est_kcal": -22.72,
+          "Tm_2moe_ps_est_C": 63.8,
+          "target_mfe_kcal": -24.0,
+          "target_dg_open_kcal": 3.7,
+          "net_dG_eff_kcal": -19.02,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 91.87,
+          "candidate_id": "ASO_03_C1_p30_p47",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407285,
+          "genomic_end_1b": 25407302,
+          "rel_to_exon20": "+32..+49",
+          "target_pre_mrna_5to3": "GCAGUGUUCAUCUUUGUU",
+          "aso_seq_5to3_dna": "AACAAAGATGAACACTGC",
+          "gc_pct": 38.9,
+          "dG37_dna_rna_kcal": -21.08,
+          "Tm_dna_rna_C": 53.7,
+          "dG37_2moe_ps_est_kcal": -24.32,
+          "Tm_2moe_ps_est_C": 68.1,
+          "target_mfe_kcal": -24.1,
+          "target_dg_open_kcal": 3.8,
+          "net_dG_eff_kcal": -20.52,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": 0.0,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 91.65,
+          "candidate_id": "ASO_04_C1_p32_p49",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 20,
+          "genomic_start_1b": 25407277,
+          "genomic_end_1b": 25407296,
+          "rel_to_exon20": "+24..+43",
+          "target_pre_mrna_5to3": "AAACCUUAGCAGUGUUCAUC",
+          "aso_seq_5to3_dna": "GATGAACACTGCTAAGGTTT",
+          "gc_pct": 40.0,
+          "dG37_dna_rna_kcal": -22.0,
+          "Tm_dna_rna_C": 51.7,
+          "dG37_2moe_ps_est_kcal": -25.6,
+          "Tm_2moe_ps_est_C": 67.7,
+          "target_mfe_kcal": -22.7,
+          "target_dg_open_kcal": 4.3,
+          "net_dG_eff_kcal": -21.3,
+          "aso_hairpin_mfe_kcal": -1.0,
+          "aso_homodimer_mfe_kcal": -0.5,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 91.54,
+          "candidate_id": "ASO_05_C1_p24_p43",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 20,
+          "genomic_start_1b": 25407279,
+          "genomic_end_1b": 25407298,
+          "rel_to_exon20": "+26..+45",
+          "target_pre_mrna_5to3": "ACCUUAGCAGUGUUCAUCUU",
+          "aso_seq_5to3_dna": "AAGATGAACACTGCTAAGGT",
+          "gc_pct": 40.0,
+          "dG37_dna_rna_kcal": -24.4,
+          "Tm_dna_rna_C": 57.8,
+          "dG37_2moe_ps_est_kcal": -28.0,
+          "Tm_2moe_ps_est_C": 73.8,
+          "target_mfe_kcal": -22.7,
+          "target_dg_open_kcal": 4.4,
+          "net_dG_eff_kcal": -23.6,
+          "aso_hairpin_mfe_kcal": -0.9,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "NOVA_YCAY",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 91.32,
+          "candidate_id": "ASO_06_C1_p26_p45",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON20_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407277,
+          "genomic_end_1b": 25407294,
+          "rel_to_exon20": "+24..+41",
+          "target_pre_mrna_5to3": "AAACCUUAGCAGUGUUCA",
+          "aso_seq_5to3_dna": "TGAACACTGCTAAGGTTT",
+          "gc_pct": 38.9,
+          "dG37_dna_rna_kcal": -19.8,
+          "Tm_dna_rna_C": 49.0,
+          "dG37_2moe_ps_est_kcal": -23.04,
+          "Tm_2moe_ps_est_C": 63.4,
+          "target_mfe_kcal": -22.7,
+          "target_dg_open_kcal": 4.3,
+          "net_dG_eff_kcal": -18.74,
+          "aso_hairpin_mfe_kcal": -1.0,
+          "aso_homodimer_mfe_kcal": -0.5,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS",
+            "TDP43_UG"
+          ],
+          "snp_info": null,
+          "biophysical_score": 90.55,
+          "candidate_id": "ASO_07_C1_p24_p41",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        }
+      ],
+      "series_c1_intron19_top4": [
+        {
+          "series": "C1_INTRON19_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407149,
+          "genomic_end_1b": 25407166,
+          "rel_to_exon20": "-47..-30",
+          "target_pre_mrna_5to3": "UUCUUCGUGAGUUGACUU",
+          "aso_seq_5to3_dna": "AAGTCAACTCACGAAGAA",
+          "gc_pct": 38.9,
+          "dG37_dna_rna_kcal": -19.83,
+          "Tm_dna_rna_C": 49.7,
+          "dG37_2moe_ps_est_kcal": -23.07,
+          "Tm_2moe_ps_est_C": 64.1,
+          "target_mfe_kcal": -22.3,
+          "target_dg_open_kcal": 4.7,
+          "net_dG_eff_kcal": -18.37,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.77,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 1,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS"
+          ],
+          "snp_info": null,
+          "biophysical_score": 82.67,
+          "candidate_id": "ASO_08_C1_m47_m30",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON19_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407147,
+          "genomic_end_1b": 25407164,
+          "rel_to_exon20": "-49..-32",
+          "target_pre_mrna_5to3": "UUUUCUUCGUGAGUUGAC",
+          "aso_seq_5to3_dna": "GTCAACTCACGAAGAAAA",
+          "gc_pct": 38.9,
+          "dG37_dna_rna_kcal": -19.02,
+          "Tm_dna_rna_C": 47.8,
+          "dG37_2moe_ps_est_kcal": -22.26,
+          "Tm_2moe_ps_est_C": 62.2,
+          "target_mfe_kcal": -22.5,
+          "target_dg_open_kcal": 5.8,
+          "net_dG_eff_kcal": -16.46,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.2,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 1,
+            "max_homopolymer": 4,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS"
+          ],
+          "snp_info": null,
+          "biophysical_score": 80.25,
+          "candidate_id": "ASO_09_C1_m49_m32",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 14,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": [
+              {
+                "accession": "XM_054368812",
+                "title": "PREDICTED: Homo sapiens arrestin beta 1 (ARRB1), transcript variant X5, mRNA",
+                "mm": 2
+              },
+              {
+                "accession": "XM_054368808",
+                "title": "PREDICTED: Homo sapiens arrestin beta 1 (ARRB1), transcript variant X1, mRNA",
+                "mm": 2
+              },
+              {
+                "accession": "XM_054368813",
+                "title": "PREDICTED: Homo sapiens arrestin beta 1 (ARRB1), transcript variant X6, mRNA",
+                "mm": 2
+              },
+              {
+                "accession": "XM_054368811",
+                "title": "PREDICTED: Homo sapiens arrestin beta 1 (ARRB1), transcript variant X4, mRNA",
+                "mm": 2
+              },
+              {
+                "accession": "XM_054368809",
+                "title": "PREDICTED: Homo sapiens arrestin beta 1 (ARRB1), transcript variant X2, mRNA",
+                "mm": 2
+              }
+            ]
+          }
+        },
+        {
+          "series": "C1_INTRON19_ISS_STERIC_BLOCKER",
+          "length": 19,
+          "genomic_start_1b": 25407151,
+          "genomic_end_1b": 25407169,
+          "rel_to_exon20": "-45..-27",
+          "target_pre_mrna_5to3": "CUUCGUGAGUUGACUUAAG",
+          "aso_seq_5to3_dna": "CTTAAGTCAACTCACGAAG",
+          "gc_pct": 42.1,
+          "dG37_dna_rna_kcal": -19.21,
+          "Tm_dna_rna_C": 46.7,
+          "dG37_2moe_ps_est_kcal": -22.63,
+          "Tm_2moe_ps_est_C": 61.9,
+          "target_mfe_kcal": -20.5,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -18.63,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -3.23,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 1,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [],
+          "snp_info": null,
+          "biophysical_score": 77.09,
+          "candidate_id": "ASO_10_C1_m45_m27",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C1_INTRON19_ISS_STERIC_BLOCKER",
+          "length": 18,
+          "genomic_start_1b": 25407153,
+          "genomic_end_1b": 25407170,
+          "rel_to_exon20": "-43..-26",
+          "target_pre_mrna_5to3": "UCGUGAGUUGACUUAAGA",
+          "aso_seq_5to3_dna": "TCTTAAGTCAACTCACGA",
+          "gc_pct": 38.9,
+          "dG37_dna_rna_kcal": -17.89,
+          "Tm_dna_rna_C": 44.7,
+          "dG37_2moe_ps_est_kcal": -21.13,
+          "Tm_2moe_ps_est_C": 59.1,
+          "target_mfe_kcal": -20.7,
+          "target_dg_open_kcal": 3.2,
+          "net_dG_eff_kcal": -17.93,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -3.23,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 1,
+            "max_homopolymer": 2,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [],
+          "snp_info": null,
+          "biophysical_score": 75.97,
+          "candidate_id": "ASO_11_C1_m43_m26",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        }
+      ],
+      "series_c3_exon20_skipping_top6": [
+        {
+          "candidate_id": "ASO_C3_5ss_-7_to_+11_L18",
+          "series": "C3_EXON20_5SS_SKIPPING_NMD_TOOL",
+          "length": 18,
+          "genomic_start_1b": 25407247,
+          "genomic_end_1b": 25407264,
+          "rel_to_exon20_donor": "-7..+11",
+          "target_pre_mrna_5to3": "UGGUCAGGUAUGGGCUUU",
+          "aso_seq_5to3_dna": "AAAGCCCATACCTGACCA",
+          "gc_pct": 50.0,
+          "dG37_dna_rna_kcal": -23.1,
+          "Tm_dna_rna_C": 57.9,
+          "dG37_2moe_ps_est_kcal": -26.34,
+          "Tm_2moe_ps_est_C": 72.3,
+          "target_mfe_kcal": -19.9,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -22.34,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "biophysical_score": 91.2,
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "candidate_id": "ASO_C3_5ss_-5_to_+13_L18",
+          "series": "C3_EXON20_5SS_SKIPPING_NMD_TOOL",
+          "length": 18,
+          "genomic_start_1b": 25407249,
+          "genomic_end_1b": 25407266,
+          "rel_to_exon20_donor": "-5..+13",
+          "target_pre_mrna_5to3": "GUCAGGUAUGGGCUUUGA",
+          "aso_seq_5to3_dna": "TCAAAGCCCATACCTGAC",
+          "gc_pct": 50.0,
+          "dG37_dna_rna_kcal": -22.49,
+          "Tm_dna_rna_C": 56.4,
+          "dG37_2moe_ps_est_kcal": -25.73,
+          "Tm_2moe_ps_est_C": 70.8,
+          "target_mfe_kcal": -19.9,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -21.73,
+          "aso_hairpin_mfe_kcal": -1.1,
+          "aso_homodimer_mfe_kcal": -0.81,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "biophysical_score": 91.2,
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "candidate_id": "ASO_C3_5ss_-7_to_+13_L20",
+          "series": "C3_EXON20_5SS_SKIPPING_NMD_TOOL",
+          "length": 20,
+          "genomic_start_1b": 25407247,
+          "genomic_end_1b": 25407266,
+          "rel_to_exon20_donor": "-7..+13",
+          "target_pre_mrna_5to3": "UGGUCAGGUAUGGGCUUUGA",
+          "aso_seq_5to3_dna": "TCAAAGCCCATACCTGACCA",
+          "gc_pct": 50.0,
+          "dG37_dna_rna_kcal": -25.5,
+          "Tm_dna_rna_C": 59.9,
+          "dG37_2moe_ps_est_kcal": -29.1,
+          "Tm_2moe_ps_est_C": 75.9,
+          "target_mfe_kcal": -19.9,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -25.1,
+          "aso_hairpin_mfe_kcal": -1.1,
+          "aso_homodimer_mfe_kcal": -0.81,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "biophysical_score": 91.2,
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "candidate_id": "ASO_C3_5ss_-7_to_+12_L19",
+          "series": "C3_EXON20_5SS_SKIPPING_NMD_TOOL",
+          "length": 19,
+          "genomic_start_1b": 25407247,
+          "genomic_end_1b": 25407265,
+          "rel_to_exon20_donor": "-7..+12",
+          "target_pre_mrna_5to3": "UGGUCAGGUAUGGGCUUUG",
+          "aso_seq_5to3_dna": "CAAAGCCCATACCTGACCA",
+          "gc_pct": 52.6,
+          "dG37_dna_rna_kcal": -24.0,
+          "Tm_dna_rna_C": 58.2,
+          "dG37_2moe_ps_est_kcal": -27.42,
+          "Tm_2moe_ps_est_C": 73.4,
+          "target_mfe_kcal": -19.9,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -23.42,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "biophysical_score": 88.86,
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "candidate_id": "ASO_C3_5ss_-6_to_+13_L19",
+          "series": "C3_EXON20_5SS_SKIPPING_NMD_TOOL",
+          "length": 19,
+          "genomic_start_1b": 25407248,
+          "genomic_end_1b": 25407266,
+          "rel_to_exon20_donor": "-6..+13",
+          "target_pre_mrna_5to3": "GGUCAGGUAUGGGCUUUGA",
+          "aso_seq_5to3_dna": "TCAAAGCCCATACCTGACC",
+          "gc_pct": 52.6,
+          "dG37_dna_rna_kcal": -24.6,
+          "Tm_dna_rna_C": 59.7,
+          "dG37_2moe_ps_est_kcal": -28.02,
+          "Tm_2moe_ps_est_C": 74.9,
+          "target_mfe_kcal": -19.9,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -24.02,
+          "aso_hairpin_mfe_kcal": -1.1,
+          "aso_homodimer_mfe_kcal": -0.81,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "biophysical_score": 88.86,
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "candidate_id": "ASO_C3_5ss_-6_to_+12_L18",
+          "series": "C3_EXON20_5SS_SKIPPING_NMD_TOOL",
+          "length": 18,
+          "genomic_start_1b": 25407248,
+          "genomic_end_1b": 25407265,
+          "rel_to_exon20_donor": "-6..+12",
+          "target_pre_mrna_5to3": "GGUCAGGUAUGGGCUUUG",
+          "aso_seq_5to3_dna": "CAAAGCCCATACCTGACC",
+          "gc_pct": 55.6,
+          "dG37_dna_rna_kcal": -23.1,
+          "Tm_dna_rna_C": 57.9,
+          "dG37_2moe_ps_est_kcal": -26.34,
+          "Tm_2moe_ps_est_C": 72.3,
+          "target_mfe_kcal": -19.9,
+          "target_dg_open_kcal": 3.1,
+          "net_dG_eff_kcal": -23.24,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -0.26,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 3,
+            "has_TGGC_flag": false
+          },
+          "biophysical_score": 88.14,
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        }
+      ],
+      "series_c2_allele_specific_top4_audit": [
+        {
+          "series": "C2_ALLELE_SPECIFIC_ALT_A",
+          "length": 19,
+          "genomic_start_1b": 25407203,
+          "genomic_end_1b": 25407221,
+          "rel_to_exon20": "ex20:8..26",
+          "target_pre_mrna_5to3": "GACCUUUAUAAUCAAAAAG",
+          "aso_seq_5to3_dna": "CTTTTTGATTATAAAGGTC",
+          "gc_pct": 26.3,
+          "dG37_dna_rna_kcal": -14.05,
+          "Tm_dna_rna_C": 35.8,
+          "dG37_2moe_ps_est_kcal": -17.47,
+          "Tm_2moe_ps_est_C": 51.0,
+          "target_mfe_kcal": -25.7,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -13.47,
+          "aso_hairpin_mfe_kcal": -1.1,
+          "aso_homodimer_mfe_kcal": -2.12,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 5,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS"
+          ],
+          "snp_info": {
+            "target_allele": "ALT_A",
+            "aso_5p_pos": 6,
+            "match_pair": "dT:rA (WC)",
+            "off_allele_pair": "dT:rG (wobble)",
+            "est_ddG_discrim_kcal": 1.6,
+            "wobble_caveat": "dT:rG wobble provides modest (~1.4-2.0 kcal/mol) single-mismatch selectivity; LNA/cEt wing or intentional +1/-1 secondary mismatch walk recommended for >10x allele selectivity."
+          },
+          "biophysical_score": 39.87,
+          "candidate_id": "ASO_12_C2_ex20_8_26",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C2_ALLELE_SPECIFIC_ALT_A",
+          "length": 20,
+          "genomic_start_1b": 25407202,
+          "genomic_end_1b": 25407221,
+          "rel_to_exon20": "ex20:7..26",
+          "target_pre_mrna_5to3": "AGACCUUUAUAAUCAAAAAG",
+          "aso_seq_5to3_dna": "CTTTTTGATTATAAAGGTCT",
+          "gc_pct": 25.0,
+          "dG37_dna_rna_kcal": -14.94,
+          "Tm_dna_rna_C": 37.1,
+          "dG37_2moe_ps_est_kcal": -18.54,
+          "Tm_2moe_ps_est_C": 53.1,
+          "target_mfe_kcal": -24.3,
+          "target_dg_open_kcal": 4.0,
+          "net_dG_eff_kcal": -14.54,
+          "aso_hairpin_mfe_kcal": -1.1,
+          "aso_homodimer_mfe_kcal": -2.12,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 5,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [
+            "PTBP1_ISS"
+          ],
+          "snp_info": {
+            "target_allele": "ALT_A",
+            "aso_5p_pos": 6,
+            "match_pair": "dT:rA (WC)",
+            "off_allele_pair": "dT:rG (wobble)",
+            "est_ddG_discrim_kcal": 1.6,
+            "wobble_caveat": "dT:rG wobble provides modest (~1.4-2.0 kcal/mol) single-mismatch selectivity; LNA/cEt wing or intentional +1/-1 secondary mismatch walk recommended for >10x allele selectivity."
+          },
+          "biophysical_score": 38.7,
+          "candidate_id": "ASO_13_C2_ex20_7_26",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C2_ALLELE_SPECIFIC_ALT_A",
+          "length": 18,
+          "genomic_start_1b": 25407207,
+          "genomic_end_1b": 25407224,
+          "rel_to_exon20": "ex20:12..29",
+          "target_pre_mrna_5to3": "UUUAUAAUCAAAAAGGAA",
+          "aso_seq_5to3_dna": "TTCCTTTTTGATTATAAA",
+          "gc_pct": 16.7,
+          "dG37_dna_rna_kcal": -10.55,
+          "Tm_dna_rna_C": 29.4,
+          "dG37_2moe_ps_est_kcal": -13.79,
+          "Tm_2moe_ps_est_C": 43.8,
+          "target_mfe_kcal": -25.7,
+          "target_dg_open_kcal": 1.3,
+          "net_dG_eff_kcal": -12.49,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -2.12,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 5,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [],
+          "snp_info": {
+            "target_allele": "ALT_A",
+            "aso_5p_pos": 9,
+            "match_pair": "dT:rA (WC)",
+            "off_allele_pair": "dT:rG (wobble)",
+            "est_ddG_discrim_kcal": 1.6,
+            "wobble_caveat": "dT:rG wobble provides modest (~1.4-2.0 kcal/mol) single-mismatch selectivity; LNA/cEt wing or intentional +1/-1 secondary mismatch walk recommended for >10x allele selectivity."
+          },
+          "biophysical_score": 37.17,
+          "candidate_id": "ASO_14_C2_ex20_12_29",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 2,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [
+              {
+                "accession": "XR_007066967",
+                "title": "PREDICTED: Homo sapiens uncharacterized LOC124904566 (LOC124904566), ncRNA",
+                "mm": 1
+              },
+              {
+                "accession": "XM_054349460",
+                "title": "PREDICTED: Homo sapiens adhesion G protein-coupled receptor L3 (ADGRL3), transcript varian",
+                "mm": 1
+              }
+            ],
+            "sample_2mm": []
+          }
+        },
+        {
+          "series": "C2_ALLELE_SPECIFIC_ALT_A",
+          "length": 18,
+          "genomic_start_1b": 25407208,
+          "genomic_end_1b": 25407225,
+          "rel_to_exon20": "ex20:13..30",
+          "target_pre_mrna_5to3": "UUAUAAUCAAAAAGGAAA",
+          "aso_seq_5to3_dna": "TTTCCTTTTTGATTATAA",
+          "gc_pct": 16.7,
+          "dG37_dna_rna_kcal": -9.75,
+          "Tm_dna_rna_C": 28.1,
+          "dG37_2moe_ps_est_kcal": -12.99,
+          "Tm_2moe_ps_est_C": 42.5,
+          "target_mfe_kcal": -24.3,
+          "target_dg_open_kcal": 1.3,
+          "net_dG_eff_kcal": -11.69,
+          "aso_hairpin_mfe_kcal": 0.0,
+          "aso_homodimer_mfe_kcal": -2.12,
+          "risks": {
+            "has_GGGG": false,
+            "GGG_count": 0,
+            "potential_G4_motif": false,
+            "CpG_count": 0,
+            "max_homopolymer": 5,
+            "has_TGGC_flag": false
+          },
+          "overlapped_rbp_motifs": [],
+          "snp_info": {
+            "target_allele": "ALT_A",
+            "aso_5p_pos": 10,
+            "match_pair": "dT:rA (WC)",
+            "off_allele_pair": "dT:rG (wobble)",
+            "est_ddG_discrim_kcal": 1.6,
+            "wobble_caveat": "dT:rG wobble provides modest (~1.4-2.0 kcal/mol) single-mismatch selectivity; LNA/cEt wing or intentional +1/-1 secondary mismatch walk recommended for >10x allele selectivity."
+          },
+          "biophysical_score": 37.17,
+          "candidate_id": "ASO_15_C2_ex20_13_30",
+          "transcriptome_offtargets_refseq_rna": {
+            "n_0mm_offtargets": 0,
+            "n_1mm_offtargets": 0,
+            "n_2mm_offtargets": 0,
+            "sample_0mm": [],
+            "sample_1mm": [],
+            "sample_2mm": []
+          }
+        }
+      ]
+    },
+    "recommended_experimental_validation_gate": [
+      "1. Dual-allele ANAPC4 Exon 19-20-21 splicing minigene (REF G vs ALT A at chr4:25407216) in SH-SY5Y / HEK293T +/- SRSF1 overexpression to confirm direct ESE-loss-driven Exon 20 skipping.",
+      "2. Human iPSC-derived glutamatergic neurons (isogenic rs34811474 G/G vs A/A) +/- cycloheximide (NMD blockade) + RT-ddPCR quantifying canonical (25406885-25407196, 25407253-25409697) vs DeltaExon20 (25406885-25409697) junctions and total ANAPC4 mRNA/protein.",
+      "3. Parallel dual-polarity ASO titration (Series C1 lead ANAPC4-ISS20-01 vs Series C3 lead ASO_C3_5ss_-7_to_+11_L18 + scrambled 2'-MOE/PS control) measuring PSI shift, APC/C-Cdh1 synaptic substrate turnover (e.g., GluA1/AMPAR, SnoN, Liprin-alpha), and cellular toxicity.",
+      "4. Whole-transcriptome RNA-seq + GRCh38 pre-mRNA intronic off-target validation before any in vivo CNS tool deployment."
+    ]
+  },
+  "canonical_jcs_sha256": "1467b71b6c8eda837f9452d74c33040979e8ddcaa77c39e53032a444bcaa8a7d",
+  "signature": {
+    "algorithm": "Ed25519-RFC8032-JCS",
+    "domain": "swarm-hunt:track-c-anapc4-splicing:v1",
+    "key_id": "fac71a31e36d3696",
+    "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+    "signature_hex": "5e14c4080c27209641d66577bf7e3fcbb8afda7d9422a925ab6d96ea480834ba04d8442718ab5544184cc768a32ccad2a37b6bbcd4c9a9db298fdea550e38d08",
+    "signed_at_utc": "2026-12-10T13:36:06Z"
+  }
+}

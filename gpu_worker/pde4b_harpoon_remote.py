@@ -554,8 +554,9 @@ def run_dock_sharded(
             return 0.0
 
     ncpu = os.cpu_count() or 8
-    if engine == "gnina":
-        n_shards = min(max(2, ncpu // 2), 8, len(records))
+    # For large 1,000-ligand libraries, 1 vCPU per process across all vCPUs avoids OpenMP contention (~35% faster)
+    if len(records) >= 200:
+        n_shards = min(ncpu, 12, len(records))
         cpus_per_worker = max(1, ncpu // n_shards)
     else:
         n_shards = min(max(2, ncpu // 2), 8, len(records))
@@ -651,34 +652,47 @@ def parse_docked_sdf(
     unbound_energies: dict[str, float] | None = None,
     compute_strain: bool = False,
 ) -> dict[str, dict[str, Any]]:
-    """Parse best pose per ligand from GNINA or Vina SDF; optionally compute MMFF94s docked strain."""
+    """Parse best pose per ligand directly from SDF text (never drops sulfoxides/boron on RDKit sanitize) and optionally compute MMFF94s strain."""
     from rdkit import Chem, RDLogger
     from rdkit.Chem import AllChem
 
     RDLogger.DisableLog("rdApp.*")
     best: dict[str, dict[str, Any]] = {}
-    best_mol: dict[str, Any] = {}
+    best_block: dict[str, str] = {}
+    tag_re = re.compile(r"^>\s+<([^>]+)>")
 
-    suppl = Chem.SDMolSupplier(str(sdf_path), removeHs=False, sanitize=True)
-    for mol in suppl:
-        if mol is None or not mol.HasProp("_Name"):
+    raw = sdf_path.read_text(encoding="utf-8", errors="ignore")
+    for block in raw.split("$$$$"):
+        lines = block.splitlines()
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        if not lines:
             continue
-        mid = mol.GetProp("_Name").strip()
+        mid = lines[0].strip()
         if not mid:
             continue
         rec: dict[str, Any] = {"id": mid}
-        for prop_name, key in (
-            ("CNNaffinity", "cnn_affinity"),
-            ("CNNscore", "cnn_score"),
-            ("minimizedAffinity", "vina_affinity_kcal"),
-        ):
-            if mol.HasProp(prop_name):
-                try:
-                    fv = float(mol.GetProp(prop_name))
-                    if math.isfinite(fv):
-                        rec[key] = round(fv, 4)
-                except ValueError:
-                    pass
+        i = 0
+        while i < len(lines):
+            m = tag_re.match(lines[i])
+            if m and i + 1 < len(lines):
+                tag = m.group(1).strip()
+                val_str = lines[i + 1].strip()
+                key_map = {
+                    "CNNaffinity": "cnn_affinity",
+                    "CNNscore": "cnn_score",
+                    "minimizedAffinity": "vina_affinity_kcal",
+                }
+                if tag in key_map:
+                    try:
+                        fv = float(val_str)
+                        if math.isfinite(fv):
+                            rec[key_map[tag]] = round(fv, 4)
+                    except ValueError:
+                        pass
+                i += 2
+            else:
+                i += 1
         if mode == "gnina" and "cnn_affinity" not in rec:
             continue
         if mode == "vina" and "vina_affinity_kcal" not in rec:
@@ -698,21 +712,27 @@ def parse_docked_sdf(
         if take:
             best[mid] = rec
             if compute_strain:
-                best_mol[mid] = mol
+                best_block[mid] = "\n".join(lines) + "\n"
 
     if compute_strain and unbound_energies:
-        for mid, mol in best_mol.items():
+        for mid, blk in best_block.items():
             e_unb = unbound_energies.get(mid)
             strain_kcal: float | None = None
             if e_unb is not None:
                 try:
-                    m_h = Chem.AddHs(mol, addCoords=True)
-                    if AllChem.MMFFHasAllMoleculeParams(m_h):
-                        props = AllChem.MMFFGetMoleculeProperties(m_h, mmffVariant="MMFF94s")
-                        if props is not None:
-                            ff = AllChem.MMFFGetMoleculeForceField(m_h, props)
-                            if ff is not None:
-                                strain_kcal = round(max(0.0, float(ff.CalcEnergy()) - e_unb), 3)
+                    mol = Chem.MolFromMolBlock(blk, removeHs=False, sanitize=True)
+                    if mol is None:
+                        mol = Chem.MolFromMolBlock(blk, removeHs=False, sanitize=False)
+                        if mol is not None:
+                            Chem.SanitizeMol(mol, catchErrors=True)
+                    if mol is not None:
+                        m_h = Chem.AddHs(mol, addCoords=True)
+                        if AllChem.MMFFHasAllMoleculeParams(m_h):
+                            props = AllChem.MMFFGetMoleculeProperties(m_h, mmffVariant="MMFF94s")
+                            if props is not None:
+                                ff = AllChem.MMFFGetMoleculeForceField(m_h, props)
+                                if ff is not None:
+                                    strain_kcal = round(max(0.0, float(ff.CalcEnergy()) - e_unb), 3)
                 except Exception:
                     strain_kcal = None
             best[mid]["docked_strain_kcal"] = strain_kcal
@@ -843,7 +863,7 @@ def run_boltz2_cached_batch(
     ligands: list[dict[str, str]],
     include_zn_mg: bool,
     diffusion_samples_affinity: int = 5,
-    chunk_size: int = 36,
+    chunk_size: int = 12,
 ) -> dict[str, dict[str, Any]]:
     """Run Boltz-2 locally using a pre-cached MSA (zero ColabFold API calls), chunked for resume safety."""
     cache_json = OUT / f"boltz_cache_{tag}.json"
@@ -1397,26 +1417,26 @@ def run_p3_screen(msa_4b_intact: Path, msa_4d_intact: Path) -> dict[str, Any]:
     n_ok, unbound_lib = build_3d_sdf(items, sdf_lib)
     log(f"P3 3D conformers ready: {n_ok}/{len(items)}")
 
-    # 1. Parallel sharded GNINA + Vina on intact 4MYQ A & 4WCU B
+    # 1. Parallel sharded GNINA + Vina on intact 4MYQ A & 4WCU B (4h timeout per 1,054-drug run)
     t_g4b = run_dock_sharded(
         receptor=WORK / "PDE4B_4MYQ_A_intact.pdb", ligand_sdf=sdf_lib,
         autobox_ligand=WORK / "PDE4B_4MYQ_A_19T.pdb", out_sdf=OUT / "p3_gnina_4b.sdf",
-        label="P3-GNINA-4B", engine="gnina", exhaustiveness=4, num_modes=3, timeout=5400,
+        label="P3-GNINA-4B", engine="gnina", exhaustiveness=4, num_modes=3, timeout=14400,
     )
     t_g4d = run_dock_sharded(
         receptor=WORK / "PDE4D_4WCU_B_intact.pdb", ligand_sdf=sdf_lib,
         autobox_ligand=WORK / "PDE4D_4WCU_B_3KQ.pdb", out_sdf=OUT / "p3_gnina_4d.sdf",
-        label="P3-GNINA-4D", engine="gnina", exhaustiveness=4, num_modes=3, timeout=5400,
+        label="P3-GNINA-4D", engine="gnina", exhaustiveness=4, num_modes=3, timeout=14400,
     )
     t_v4b = run_dock_sharded(
         receptor=WORK / "PDE4B_4MYQ_A_intact.pdb", ligand_sdf=sdf_lib,
         autobox_ligand=WORK / "PDE4B_4MYQ_A_19T.pdb", out_sdf=OUT / "p3_vina_4b.sdf",
-        label="P3-Vina-4B", engine="vina", exhaustiveness=4, num_modes=3, timeout=5400,
+        label="P3-Vina-4B", engine="vina", exhaustiveness=4, num_modes=3, timeout=14400,
     )
     t_v4d = run_dock_sharded(
         receptor=WORK / "PDE4D_4WCU_B_intact.pdb", ligand_sdf=sdf_lib,
         autobox_ligand=WORK / "PDE4D_4WCU_B_3KQ.pdb", out_sdf=OUT / "p3_vina_4d.sdf",
-        label="P3-Vina-4D", engine="vina", exhaustiveness=4, num_modes=3, timeout=5400,
+        label="P3-Vina-4D", engine="vina", exhaustiveness=4, num_modes=3, timeout=14400,
     )
 
     g4b = parse_docked_sdf(OUT / "p3_gnina_4b.sdf", mode="gnina", unbound_energies=unbound_lib, compute_strain=True)
@@ -1488,6 +1508,32 @@ def run_p3_screen(msa_4b_intact: Path, msa_4d_intact: Path) -> dict[str, Any]:
         f"P3 Union Triage: top50_4B={len(top50_4b)}, top50_delta={len(top50_delta)}, "
         f"unique_non_pde4_union={len(union_ids)} (+ nerandomilast = {len(boltz_p3_ligs)} total Boltz-2 ligands)"
     )
+    atomic_json(
+        OUT / "p3_triage_manifest.json",
+        {
+            "top50_4b": top50_4b,
+            "top50_delta": top50_delta,
+            "union_ids": union_ids,
+            "boltz_p3_ligs": boltz_p3_ligs,
+        },
+    )
+    if os.environ.get("PDE4B_STAGES") == "p4_p3dock":
+        log("[P3-DOCK-ONLY] Finished 1,054-drug docking + union triage manifest; returning before Boltz-2.")
+        return {"status": "DOCKING_AND_TRIAGE_COMPLETE", "union_triage_count": len(union_ids)}
+    if os.environ.get("PDE4B_STAGES") == "p3_boltz_4d":
+        log("[P3-BOLTZ-4D-ONLY] Running ONLY p3_4d_intact Boltz-2 batch...")
+        run_boltz2_cached_batch(
+            tag="p3_4d_intact", protein_seq=SEQ_PDE4D_INTACT, msa_path=msa_4d_intact,
+            ligands=boltz_p3_ligs, include_zn_mg=True, diffusion_samples_affinity=5,
+        )
+        return {"status": "P3_BOLTZ_4D_COMPLETE", "union_triage_count": len(union_ids)}
+    if os.environ.get("PDE4B_STAGES") == "p3_boltz_4b":
+        log("[P3-BOLTZ-4B-ONLY] Running ONLY p3_4b_intact Boltz-2 batch...")
+        run_boltz2_cached_batch(
+            tag="p3_4b_intact", protein_seq=SEQ_PDE4B_INTACT, msa_path=msa_4b_intact,
+            ligands=boltz_p3_ligs, include_zn_mg=True, diffusion_samples_affinity=5,
+        )
+        return {"status": "P3_BOLTZ_4B_COMPLETE", "union_triage_count": len(union_ids)}
 
     # 3. Boltz-2 (CR3 + ZN + MG, cached MSAs) on PDE4B and PDE4D
     write_status("RUNNING", "P3", f"Running Boltz-2 on {len(boltz_p3_ligs)} triaged CNS drugs (PDE4B & PDE4D)")
@@ -2123,6 +2169,19 @@ def main() -> int:
         tag="crhr1_7tm", protein_seq=SEQ_CRHR1_7TM,
         seed_smiles=p4_panel["manifest"]["actives"][0]["smiles"], include_zn_mg=False,
     )
+
+    stages_mode = os.environ.get("PDE4B_STAGES", "all").strip().lower()
+    log(f"=== EXECUTION MODE: PDE4B_STAGES={stages_mode} ===")
+
+    if stages_mode == "p4_p3dock":
+        p4 = run_p4_crhr1(p4_panel, msa_crhr1)
+        _ = run_p3_screen(msa_4b_intact, msa_4d_intact)
+        write_status("DONE", "P4_AND_P3DOCK_COMPLETE", f"P4={p4['p4_passed']} + P3 1054-drug docking complete")
+        return 0
+    if stages_mode in ("p3_boltz_4b", "p3_boltz_4d"):
+        _ = run_p3_screen(msa_4b_intact, msa_4d_intact)
+        write_status("DONE", f"{stages_mode.upper()}_COMPLETE", f"{stages_mode} complete")
+        return 0
 
     # Stage 2 & 3: P1 + P2
     p1, p2 = run_p1_and_p2(bench, msa_4b_intact, msa_4d_intact)

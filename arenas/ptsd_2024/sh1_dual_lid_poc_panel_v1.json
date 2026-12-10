@@ -1,0 +1,323 @@
+{
+  "manifest": {
+    "schema_version": "1.0",
+    "panel_id": "sh1_pde4b_dual_lid_protein_fep_poc_v1",
+    "parent_benchmark_id": "pde4b_selectivity_benchmark_v1",
+    "parent_benchmark_sha256": "2fc2ee48052a702525bf356d20d1c631eeb240238d7cde0cc6572cb6e39500a0",
+    "arena_id": "ptsd_2024",
+    "built_at_utc": "2026-12-10T13:33:31Z",
+    "maturity_status": "PRE_REGISTERED_PHYSICS_POC",
+    "disclaimer": "Strictly an isoform-selectivity biophysical capability benchmark (zero clinical or therapeutic claims). PDE4B genetic direction remains unresolved (highest_pip=0.035, gtex_brain eQTL=False); GRIA1 (PIP=0.33, 2 loci) leads causal PTSD genetics. Nerandomilast (FDA NDA 218764 / EMA EPAR, ~8.9x PDE4B-preferring) mitigates but does not eliminate PDE4D-linked emesis/GI/depression AEs. If you or a veteran you know is in crisis, call 988 and press 1 (Veterans Crisis Line).",
+    "thermodynamic_architecture": {
+      "method": "Protein-side single-residue alchemical FEP (OpenMM HREX/NES) + Dual-Lid Boltzmann partition function + GFN2-xTB/ALPB strain & 6A Zn2+/Mg2+-uOH- cluster polarization",
+      "sign_convention": "ddG_(4B-4D) = dG_bind(4B) - dG_bind(4D). Negative favors PDE4B; positive favors PDE4D. Selectivity score S = -ddG_(4B-4D) correlates positively with log10(IC50_4D / IC50_4B).",
+      "thermodynamic_cycle": "ddG_bind(4B->4D; L) = dG_alch_bound(L; 4B->4D) - dG_alch_apo(4B->4D); ddG_(4B-4D) = -ddG_bind(4B->4D; L).",
+      "cis_cr3_state": {
+        "pdb_4b": "4MYQ (Chain A, UniProt Q07343, co-ligand 19T/A-33)",
+        "pdb_4d": "4WCU (Chain B, UniProt Q08499, co-ligand 3KQ)",
+        "alchemical_mutation": "Leu674 (PDE4B) -> Gln594 (PDE4D) [neutral-to-neutral sidechain perturbation]",
+        "metals": [
+          "ZN2+",
+          "MG2+",
+          "bridging uOH-"
+        ]
+      },
+      "trans_ucr2_state": {
+        "pdb_4b": "3G45 (Chain A, UniProt Q07343 UCR2+cat, Tyr274 3.11 A to ligand 988)",
+        "pdb_4d": "3G4G (Chain A, UniProt Q08499 UCR2+cat, Phe196 [=Phe271 4D2/4D7] 3.29 A to D155871)",
+        "boltz2_homodimer_verification": "2x [UCR2+cat] homodimer co-folding with explicit ZN + MG + ligand",
+        "alchemical_mutation": "Tyr274 (PDE4B) -> Phe271 (PDE4D) [neutral-to-neutral phenolic -OH -> -H annihilation]"
+      },
+      "coupled_partition_function": "ddG_eff(4B->4D; L) = -RT * ln((1 + w_CR3*exp(-b*ddG_CR3) + w_UCR2*exp(-b*ddG_UCR2)) / (1 + w_CR3 + w_UCR2))",
+      "qm_corrections": {
+        "ligand_strain": "GFN2-xTB / ALPB(water) E(bound_pose) - E(relaxed_local_min)",
+        "metal_polarization": "GFN2-xTB / ALPB(water) 6A active-site Zn2+/Mg2+-uOH- coordination cluster interaction delta"
+      }
+    },
+    "static_cr3_only_baselines_on_12cpd_panel": {
+      "boltz2_affinity_pred_value_spearman_rho": 0.2098,
+      "gnina_cnn_affinity_spearman_rho": 0.0769,
+      "boltz2_affinity_prob_spearman_rho": -0.028,
+      "vina_physics_spearman_rho": -0.4406,
+      "best_static_cr3_engine": "boltz2_affinity_pred_value",
+      "best_static_cr3_spearman_rho": 0.2098,
+      "zatolmilast_static_cr3_failure": {
+        "experimental_log10_sr": -2.1704,
+        "experimental_ddg_4b_minus_4d_kcal": 2.961,
+        "boltz2_d_aff_val": 0.6464,
+        "gnina_d_cnn": 0.6622,
+        "vina_d_aff": 1.3426,
+        "note": "All 3 static CR3-only engines erroneously favor PDE4B for zatolmilast because the trans-UCR2 Tyr274/Phe271 lid is absent."
+      }
+    },
+    "pre_registered_kill_criterion": {
+      "min_spearman_rho_gain_over_best_static_cr3": 0.2,
+      "min_required_spearman_rho_on_12cpd": 0.4098,
+      "zatolmilast_min_ddg_4b_minus_4d_kcal": 1.2,
+      "compute_budget_usd_cap": 12.0,
+      "rule": "KILL SH-1 if dual-lid FEP fails to achieve Spearman rho >= +0.4098 across all 12 compounds OR fails to predict zatolmilast ddG_(4B-4D) >= +1.20 kcal/mol (favoring PDE4D)."
+    },
+    "counts": {
+      "total": 12,
+      "pde4b_selective": 4,
+      "pan_pde4": 4,
+      "pde4d_selective": 4
+    },
+    "panel": [
+      {
+        "chembl_id": "CHEMBL5171560",
+        "name": "CHEMBL5171560",
+        "class": "PDE4B_SELECTIVE",
+        "log10_sr": 2.9862,
+        "ic50_4b_nM": 3.2,
+        "ic50_4d_nM": 3100.0,
+        "shared_docs": [
+          "CHEMBL5154753"
+        ],
+        "smiles": "CCn1c(=O)c2c(c3ccc(C)nc31)O[C@@](C)(CCO)C[C@H]2C=C(C)C",
+        "boltz_d_aff_val": 0.3341,
+        "boltz_d_aff_prob": 0.0127,
+        "gnina_d_cnn": -0.0194,
+        "vina_d_aff": -0.8168,
+        "exp_ddg_4b_minus_4d_kcal": -4.074
+      },
+      {
+        "chembl_id": "CHEMBL3114956",
+        "name": "CHEMBL3114956",
+        "class": "PDE4B_SELECTIVE",
+        "log10_sr": 2.6368,
+        "ic50_4b_nM": 3.0,
+        "ic50_4d_nM": 1300.0,
+        "shared_docs": [
+          "CHEMBL3112394"
+        ],
+        "smiles": "COc1ccc(-c2nc3c(c(Nc4ccc(CC(=O)O)c(F)c4)n2)S(=O)(=O)CCC3)cc1Cl",
+        "boltz_d_aff_val": 0.3381,
+        "boltz_d_aff_prob": 0.0605,
+        "gnina_d_cnn": 1.1482,
+        "vina_d_aff": 0.7237,
+        "exp_ddg_4b_minus_4d_kcal": -3.597
+      },
+      {
+        "chembl_id": "CHEMBL1782306",
+        "name": "A-33 (4MYQ co-crystal ligand 19T)",
+        "class": "PDE4B_SELECTIVE",
+        "log10_sr": 1.7915,
+        "ic50_4b_nM": 29.776,
+        "ic50_4d_nM": 1842.525,
+        "shared_docs": [
+          "CHEMBL1782001",
+          "CHEMBL3351246"
+        ],
+        "smiles": "CCc1c(C)nc(-c2ccc(Cl)s2)nc1Nc1ccc(CC(=O)O)cc1",
+        "boltz_d_aff_val": 0.2325,
+        "boltz_d_aff_prob": 0.0244,
+        "gnina_d_cnn": 0.8772,
+        "vina_d_aff": 0.9177,
+        "exp_ddg_4b_minus_4d_kcal": -2.444
+      },
+      {
+        "chembl_id": "CHEMBL5314532",
+        "name": "NERANDOMILAST",
+        "class": "PDE4B_PREFERRING_CLINICAL_ANCHOR",
+        "log10_sr": 0.9481,
+        "ic50_4b_nM": 10.3,
+        "ic50_4d_nM": 91.4,
+        "shared_docs": [
+          "FDA_NDA_218764_JASCAYD_LABEL"
+        ],
+        "smiles": "[O-][S+]1CCc2nc(N3CCC(c4ncc(Cl)cn4)CC3)nc(NC3(CO)CCC3)c21",
+        "boltz_d_aff_val": 0.22,
+        "boltz_d_aff_prob": 0.0293,
+        "gnina_d_cnn": 0.5194,
+        "vina_d_aff": 0.1218,
+        "exp_ddg_4b_minus_4d_kcal": -1.293
+      },
+      {
+        "chembl_id": "CHEMBL514800",
+        "name": "APREMILAST",
+        "class": "PAN_PDE4",
+        "log10_sr": 0.354,
+        "ic50_4b_nM": 29.859,
+        "ic50_4d_nM": 67.458,
+        "shared_docs": [
+          "CHEMBL4393686",
+          "CHEMBL4396869"
+        ],
+        "smiles": "CCOc1cc([C@@H](CS(C)(=O)=O)N2C(=O)c3cccc(NC(C)=O)c3C2=O)ccc1OC",
+        "boltz_d_aff_val": 0.2091,
+        "boltz_d_aff_prob": -0.0316,
+        "gnina_d_cnn": -0.3139,
+        "vina_d_aff": 0.053,
+        "exp_ddg_4b_minus_4d_kcal": -0.483
+      },
+      {
+        "chembl_id": "CHEMBL193240",
+        "name": "ROFLUMILAST",
+        "class": "PAN_PDE4",
+        "log10_sr": 0.0354,
+        "ic50_4b_nM": 0.995,
+        "ic50_4d_nM": 1.079,
+        "shared_docs": [
+          "CHEMBL1828553",
+          "CHEMBL2016435",
+          "CHEMBL3351837",
+          "CHEMBL4184310",
+          "CHEMBL4196041",
+          "CHEMBL4393686",
+          "CHEMBL4425088",
+          "CHEMBL4706524",
+          "CHEMBL4725222",
+          "CHEMBL5236544",
+          "CHEMBL5385892",
+          "CHEMBL5614392",
+          "CHEMBL6103568"
+        ],
+        "smiles": "O=C(Nc1c(Cl)cncc1Cl)c1ccc(OC(F)F)c(OCC2CC2)c1",
+        "boltz_d_aff_val": 0.0732,
+        "boltz_d_aff_prob": 0.0043,
+        "gnina_d_cnn": -0.224,
+        "vina_d_aff": 0.8587,
+        "exp_ddg_4b_minus_4d_kcal": -0.048
+      },
+      {
+        "chembl_id": "CHEMBL19449",
+        "name": "IBUDILAST",
+        "class": "PAN_PDE4",
+        "log10_sr": -0.0643,
+        "ic50_4b_nM": 192.499,
+        "ic50_4d_nM": 166.0,
+        "shared_docs": [
+          "CHEMBL1157355",
+          "CHEMBL4725222",
+          "CHEMBL5723035"
+        ],
+        "smiles": "CC(C)C(=O)c1c(C(C)C)nn2ccccc12",
+        "boltz_d_aff_val": 0.0584,
+        "boltz_d_aff_prob": 0.045,
+        "gnina_d_cnn": 0.2388,
+        "vina_d_aff": 1.0914,
+        "exp_ddg_4b_minus_4d_kcal": 0.088
+      },
+      {
+        "chembl_id": "CHEMBL63",
+        "name": "ROLIPRAM",
+        "class": "PAN_PDE4",
+        "log10_sr": -0.1145,
+        "ic50_4b_nM": 520.059,
+        "ic50_4d_nM": 399.515,
+        "shared_docs": [
+          "CHEMBL1131452",
+          "CHEMBL1138125",
+          "CHEMBL1141501",
+          "CHEMBL1151934",
+          "CHEMBL1157355",
+          "CHEMBL1255195",
+          "CHEMBL2169806",
+          "CHEMBL3217415",
+          "CHEMBL3351837",
+          "CHEMBL3352280",
+          "CHEMBL3627623",
+          "CHEMBL3875154",
+          "CHEMBL3992548",
+          "CHEMBL4043220",
+          "CHEMBL4184310",
+          "CHEMBL4251656",
+          "CHEMBL4265881",
+          "CHEMBL4265882",
+          "CHEMBL4304825",
+          "CHEMBL4393686",
+          "CHEMBL4425088",
+          "CHEMBL4706524",
+          "CHEMBL4725427",
+          "CHEMBL4732047",
+          "CHEMBL4765459",
+          "CHEMBL5614392"
+        ],
+        "smiles": "COc1ccc(C2CNC(=O)C2)cc1OC1CCCC1",
+        "boltz_d_aff_val": 0.1652,
+        "boltz_d_aff_prob": 0.0272,
+        "gnina_d_cnn": 0.0623,
+        "vina_d_aff": 1.0885,
+        "exp_ddg_4b_minus_4d_kcal": 0.156
+      },
+      {
+        "chembl_id": "CHEMBL1221434",
+        "name": "CHEMBL1221434",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "log10_sr": -1.8751,
+        "ic50_4b_nM": 45.0,
+        "ic50_4d_nM": 0.6,
+        "shared_docs": [
+          "CHEMBL1221357"
+        ],
+        "smiles": "CC(C)(O)CCc1ccc(OCc2cc(-c3cccc(OC(F)F)c3)c3ncccc3c2)cc1",
+        "boltz_d_aff_val": -0.0712,
+        "boltz_d_aff_prob": 0.0775,
+        "gnina_d_cnn": 0.4852,
+        "vina_d_aff": 1.4874,
+        "exp_ddg_4b_minus_4d_kcal": 2.558
+      },
+      {
+        "chembl_id": "CHEMBL4541964",
+        "name": "ZATOLMILAST",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "log10_sr": -2.1718,
+        "ic50_4b_nM": 2013.0,
+        "ic50_4d_nM": 13.554,
+        "shared_docs": [
+          "CHEMBL4396869"
+        ],
+        "smiles": "O=C(O)Cc1ccc(Cc2cc(-c3cccc(Cl)c3)nc(C(F)(F)F)c2)cc1",
+        "boltz_d_aff_val": 0.6464,
+        "boltz_d_aff_prob": 0.0958,
+        "gnina_d_cnn": 0.6622,
+        "vina_d_aff": 1.3426,
+        "exp_ddg_4b_minus_4d_kcal": 2.963
+      },
+      {
+        "chembl_id": "CHEMBL204449",
+        "name": "CHEMBL204449",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "log10_sr": -2.3406,
+        "ic50_4b_nM": 413.673,
+        "ic50_4d_nM": 1.888,
+        "shared_docs": [
+          "CHEMBL1138125"
+        ],
+        "smiles": "C[C@@H](NC(=O)c1cccnc1Oc1ccc(F)cc1)c1cccs1",
+        "boltz_d_aff_val": -0.1039,
+        "boltz_d_aff_prob": -0.0826,
+        "gnina_d_cnn": 0.2876,
+        "vina_d_aff": 1.6459,
+        "exp_ddg_4b_minus_4d_kcal": 3.193
+      },
+      {
+        "chembl_id": "CHEMBL380321",
+        "name": "CHEMBL380321",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "log10_sr": -2.6021,
+        "ic50_4b_nM": 40.0,
+        "ic50_4d_nM": 0.1,
+        "shared_docs": [
+          "CHEMBL1147684"
+        ],
+        "smiles": "CC(C)(C#N)c1cc(-c2cccc(CN(C(=O)Nc3ccccc3)c3ccc(S(C)(=O)=O)cc3)c2)c2ncccc2c1",
+        "boltz_d_aff_val": 0.5167,
+        "boltz_d_aff_prob": 0.0169,
+        "gnina_d_cnn": 0.0758,
+        "vina_d_aff": -1.5682,
+        "exp_ddg_4b_minus_4d_kcal": 3.55
+      }
+    ]
+  },
+  "canonical_jcs_sha256": "76d7ce8a9738174363d18b7dc5dd1775e23f1ee271dc0814df7fedee2dededb3",
+  "signature": {
+    "algorithm": "Ed25519-RFC8032-JCS",
+    "domain": "swarm-hunt:sh1-dual-lid-poc-panel:v1",
+    "key_id": "fac71a31e36d3696",
+    "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+    "signature_hex": "d06e8939e526f44ec0cba067fda746d378c066533f6cfaff7fef9f53148193dcd5332e05a8904cd9b6efccecafcb3aa71506fbcb38e59fefe8aafdbcdddb410a",
+    "signed_at_utc": "2026-12-10T13:33:32Z"
+  }
+}

@@ -3,9 +3,9 @@
 Safety & Accounting Guarantees:
   - Enforces Colab Pro+ compute balance > 500.0 CU before provisioning and after teardown.
   - Snapshots pre-existing runtimes via list_runtimes and NEVER touches any runtime it did not create.
-  - Waits for pre-existing Colab runtimes to finish before provisioning (respecting the 2-runtime limit).
-  - Uses 100% pure HTTPS Colab MCP (`https://colaboratory.googleapis.com/mcp`) + Jupyter Contents REST API
-    (zero WebSockets, zero browser, zero reCAPTCHA; polls status/log via Contents GET to avoid RPM waste).
+  - Syncs cached MSAs and per-stage/per-chunk Boltz-2 checkpoints to local Windows disk every few
+    minutes so a Colab preemption NEVER loses completed work, and re-uploads cached checkpoints on resume.
+  - Detects vanished/preempted runtimes within ~2 minutes (never hangs silently).
   - Guarantees `delete_runtime(ONLY_OUR_RUNTIME_NAME)` in `finally:` and checks `colab usage` on exit.
 """
 
@@ -35,6 +35,7 @@ CU_FLOOR = 500.0
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ARENA_DIR = REPO_ROOT / "arenas" / "ptsd_2024"
+CACHE_DIR = REPO_ROOT / "data" / "gpu_work" / "pde4b_cache"
 OUT_LOCAL = ARENA_DIR / "pde4b_campaign_results"
 OUT_DRIVE = Path(r"g:\My Drive\swarm-hunt\pde4b_campaign_results")
 
@@ -192,13 +193,13 @@ def contents_put(conn_url: str, token: str, remote_path: str, raw_bytes: bytes) 
 def contents_get(conn_url: str, token: str, remote_path: str) -> bytes | None:
     quoted = quote(remote_path.strip("/"), safe="/")
     url = f"{conn_url.rstrip('/')}/api/contents/{quoted}"
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             resp = requests.get(
                 url,
                 params={"content": "1", "authuser": "0", "colab-runtime-proxy-token": token},
                 headers={"X-Colab-Client-Agent": "colab-cli", "X-Colab-Runtime-Proxy-Token": token},
-                timeout=(30, 180),
+                timeout=(20, 120),
             )
             if resp.status_code == 404:
                 return None
@@ -208,26 +209,89 @@ def contents_get(conn_url: str, token: str, remote_path: str) -> bytes | None:
                 return base64.b64decode(d["content"])
             return str(d.get("content", "")).encode("utf-8")
         except requests.RequestException:
-            if attempt + 1 >= 3:
+            if attempt + 1 >= 2:
                 return None
-            time.sleep(4 * (attempt + 1))
+            time.sleep(3)
     return None
+
+
+def contents_list(conn_url: str, token: str, remote_dir: str) -> list[str]:
+    quoted = quote(remote_dir.strip("/"), safe="/")
+    url = f"{conn_url.rstrip('/')}/api/contents/{quoted}"
+    try:
+        resp = requests.get(
+            url,
+            params={"content": "1", "authuser": "0", "colab-runtime-proxy-token": token},
+            headers={"X-Colab-Client-Agent": "colab-cli", "X-Colab-Runtime-Proxy-Token": token},
+            timeout=(20, 60),
+        )
+        if resp.status_code != 200:
+            return []
+        d = resp.json()
+        return [str(x["name"]) for x in (d.get("content") or []) if isinstance(x, dict) and x.get("type") == "file"]
+    except Exception:
+        return []
+
+
+def sync_checkpoints_down(conn_url: str, token: str, synced_sizes: dict[str, int]) -> None:
+    """Pull cached MSAs and completed stage/Boltz-2 JSON checkpoints to local Windows disk."""
+    msa_local = CACHE_DIR / "msa_cache"
+    out_cache = CACHE_DIR / "out"
+    msa_local.mkdir(parents=True, exist_ok=True)
+    out_cache.mkdir(parents=True, exist_ok=True)
+
+    for fn in contents_list(conn_url, token, "/content/pde4b_gpu/msa_cache"):
+        if not fn.endswith((".csv", ".a3m")):
+            continue
+        key = f"msa/{fn}"
+        if key in synced_sizes:
+            continue
+        raw = contents_get(conn_url, token, f"/content/pde4b_gpu/msa_cache/{fn}")
+        if raw and len(raw) > 200:
+            (msa_local / fn).write_bytes(raw)
+            synced_sizes[key] = len(raw)
+            print(f"  [SYNC-DOWN] Cached MSA {fn} ({len(raw)//1024} KB) saved locally!", flush=True)
+
+    for fn in contents_list(conn_url, token, "/content/out"):
+        if not (
+            (fn.endswith(".json") and (fn.startswith("boltz_cache_") or fn in ("p1_results.json", "p2_results.json", "p3_results.json", "p3_triage_manifest.json", "p4_results.json", "pde4b_campaign_results_v1.json")))
+            or (fn.endswith(".sdf") and fn.startswith(("p1_", "p2_", "p3_", "p4_")))
+            or (fn.endswith(".csv") and fn.startswith("p3_"))
+        ):
+            continue
+        raw = contents_get(conn_url, token, f"/content/out/{fn}")
+        dst_p = out_cache / fn
+        if raw and synced_sizes.get(f"out/{fn}") != len(raw):
+            if dst_p.exists() and dst_p.stat().st_size >= len(raw):
+                synced_sizes[f"out/{fn}"] = len(raw)
+                continue
+            dst_p.write_bytes(raw)
+            synced_sizes[f"out/{fn}"] = len(raw)
+            print(f"  [SYNC-DOWN] Saved checkpoint {fn} ({len(raw)//1024} KB) locally!", flush=True)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Swarm Hunt PDE4B CR3 Harpoon Pure-HTTPS Colab GPU Runner")
     parser.add_argument("--attach-runtime", default=None, help="Attach to an already-allocated dedicated runtime name")
     parser.add_argument("--wait-for-zero-active", action="store_true", help="Wait until Active assignments == 0 before provisioning")
-    parser.add_argument("--max-active-to-start", type=int, default=0, help="Start once Active assignments <= this count (default 0)")
+    parser.add_argument("--max-active-to-start", type=int, default=1, help="Start once Active assignments <= this count (default 1)")
     parser.add_argument("--wait-poll-sec", type=int, default=60, help="Seconds between slot checks while waiting (default 60)")
     parser.add_argument("--max-wait-sec", type=int, default=14400, help="Max seconds to wait for pre-existing runtimes (default 4h)")
-    parser.add_argument("--max-run-sec", type=int, default=25200, help="Max GPU campaign wall-clock seconds (default 7h)")
+    parser.add_argument("--max-run-sec", type=int, default=28800, help="Max GPU campaign wall-clock seconds (default 8h)")
     parser.add_argument("--keep-on-error", action="store_true", help="Do not delete runtime on error (off by default)")
+    parser.add_argument("--stages", default="all", help="Stage mode: all, p4_p3dock, p3_boltz_4b, p3_boltz_4d")
+    parser.add_argument(
+        "--probe-order",
+        default="A100:SHAPE_HIGHMEM,L4:SHAPE_STANDARD,T4:SHAPE_HIGHMEM,T4:SHAPE_STANDARD",
+        help="Comma-separated ACCEL:SHAPE probe list (default avoids burst-probing unavailable tiers)",
+    )
     args = parser.parse_args()
 
     bal, active = check_cu_and_active("PRE-FLIGHT")
     mcp = ColabMCP()
     preexisting_names = {r["name"] for r in (mcp.call("list_runtimes", {}).get("runtimes") or [])}
+    if args.attach_runtime:
+        preexisting_names.discard(args.attach_runtime)
     print(f"[PRE-FLIGHT] Pre-existing runtimes snapshot (NEVER touched): {sorted(preexisting_names)}", flush=True)
 
     if not args.attach_runtime:
@@ -260,17 +324,15 @@ def main() -> int:
             else:
                 session_name = mcp.call("create_session", {"parent": our_runtime, "sessionId": "pde4b-harpoon"}, timeout=90)["name"]
         else:
-            # Prefer high-vCPU/VRAM GPUs (A100/H100/G4/L4; never 2-vCPU T4 STANDARD)
             probe_order = [
-                ("A100", "SHAPE_HIGHMEM"),
-                ("A100", "SHAPE_STANDARD"),
-                ("H100", "SHAPE_STANDARD"),
-                ("G4", "SHAPE_STANDARD"),
-                ("L4", "SHAPE_STANDARD"),
-                ("T4", "SHAPE_HIGHMEM"),
+                tuple(item.strip().split(":", 1))
+                for item in args.probe_order.split(",")
+                if ":" in item
             ]
             rt: dict[str, Any] | None = None
-            for accel, shape in probe_order:
+            for idx_p, (accel, shape) in enumerate(probe_order):
+                if idx_p > 0:
+                    time.sleep(5)
                 try:
                     print(f"Provisioning Colab GPU runtime: {accel} ({shape})...", flush=True)
                     rt = mcp.call(
@@ -280,7 +342,7 @@ def main() -> int:
                             "runtime": {"runtimeSpec": {"variant": "VARIANT_GPU", "accelerator": accel, "shape": shape}},
                         },
                         timeout=240,
-                        retries=2,
+                        retries=1,
                     )
                     our_runtime = rt["name"]
                     print(f"Allocated runtime: {our_runtime} ({accel} / {shape})", flush=True)
@@ -299,7 +361,7 @@ def main() -> int:
         conn_url, token = _get_conn()
         token_fetched_at = time.time()
 
-        for dpath in ("/content/pde4b_gpu", "/content/out"):
+        for dpath in ("/content/pde4b_gpu", "/content/pde4b_gpu/msa_cache", "/content/out"):
             contents_mkdir(conn_url, token, dpath)
 
         uploads = [
@@ -310,12 +372,21 @@ def main() -> int:
             (ARENA_DIR / "cns_repurposing_library_v1.smi", "/content/pde4b_gpu/cns_repurposing_library_v1.smi"),
             (ARENA_DIR / "cns_repurposing_library_v1_full.json", "/content/pde4b_gpu/cns_repurposing_library_v1_full.json"),
         ]
+        # Re-upload any previously cached MSAs and checkpoints from local Windows cache (zero lost work on resume!)
+        if (CACHE_DIR / "msa_cache").exists():
+            for p in sorted((CACHE_DIR / "msa_cache").iterdir()):
+                if p.is_file() and p.suffix in (".csv", ".a3m"):
+                    uploads.append((p, f"/content/pde4b_gpu/msa_cache/{p.name}"))
+        if (CACHE_DIR / "out").exists():
+            for p in sorted((CACHE_DIR / "out").iterdir()):
+                if p.is_file() and p.suffix in (".json", ".sdf"):
+                    uploads.append((p, f"/content/out/{p.name}"))
+
         for local_p, remote_p in uploads:
             raw = local_p.read_bytes()
             print(f"Uploading {local_p.name} ({len(raw)/1024:.1f} KB) -> {remote_p}", flush=True)
             contents_put(conn_url, token, remote_p, raw)
 
-        # Launch remote worker cleanly in background via ONE execute_code call
         launch_code = (
             "import subprocess, os, signal, time\n"
             "from pathlib import Path\n"
@@ -327,39 +398,78 @@ def main() -> int:
             "        time.sleep(2)\n"
             "    except Exception:\n"
             "        pass\n"
+            "env = dict(os.environ)\n"
+            f"env['PDE4B_STAGES'] = {args.stages!r}\n"
             "log_fh = open('/content/out/campaign.log', 'a', encoding='utf-8', buffering=1)\n"
-            "proc = subprocess.Popen(['python3', '-u', '/content/pde4b_gpu/pde4b_harpoon_remote.py'], stdout=log_fh, stderr=subprocess.STDOUT, start_new_session=True)\n"
+            "proc = subprocess.Popen(['python3', '-u', '/content/pde4b_gpu/pde4b_harpoon_remote.py'], env=env, stdout=log_fh, stderr=subprocess.STDOUT, start_new_session=True)\n"
             "pid_f.write_text(str(proc.pid))\n"
-            "print(f'LAUNCHED_PID={proc.pid}')\n"
+            "print(f'LAUNCHED_PID={proc.pid} STAGES={env[\"PDE4B_STAGES\"]}')\n"
         )
         res = mcp.call("execute_code", {"session": session_name, "code": launch_code, "executionId": str(uuid.uuid4())}, timeout=90)
         print(f"Launch response: {json.dumps(res)[:300]}", flush=True)
 
-        # Poll /content/out/status.json and /content/out/campaign.log via pure HTTPS Contents API (zero execute_code RPM waste!)
         t_run0 = time.time()
         last_log_len = 0
         last_cu_check = time.time()
+        last_sync = time.time()
+        last_keepalive = time.time()
+        consec_poll_misses = 0
+        synced_sizes: dict[str, int] = {}
 
         while True:
             time.sleep(25)
-            # Refresh Colab proxy token every 40 minutes
+            # Lightweight execute_code keepalive every 5 min so Colab's idle-kernel reaper NEVER kills our VM!
+            if time.time() - last_keepalive >= 300:
+                try:
+                    mcp.call(
+                        "execute_code",
+                        {
+                            "session": session_name,
+                            "code": "import os; print('KEEPALIVE_OK', os.path.exists('/content/out/status.json'))",
+                            "executionId": str(uuid.uuid4()),
+                        },
+                        timeout=60,
+                        retries=2,
+                    )
+                    last_keepalive = time.time()
+                except Exception as ka_exc:
+                    print(f"  [KEEPALIVE NOTE] {ka_exc}", flush=True)
+
             if time.time() - token_fetched_at > 2400:
                 conn_url, token = _get_conn()
                 token_fetched_at = time.time()
 
-            # Check CU floor every 30 minutes
             if time.time() - last_cu_check > 1800:
                 check_cu_and_active("MID-RUN")
                 last_cu_check = time.time()
 
             log_bytes = contents_get(conn_url, token, "/content/out/campaign.log")
+            st_bytes = contents_get(conn_url, token, "/content/out/status.json")
+
+            if log_bytes is None and st_bytes is None:
+                consec_poll_misses += 1
+                if consec_poll_misses >= 4:
+                    # Verify whether runtime was reclaimed/preempted by Colab
+                    live = {r["name"] for r in (mcp.call("list_runtimes", {}).get("runtimes") or [])}
+                    if our_runtime not in live:
+                        raise RuntimeError(f"Colab runtime {our_runtime} was reclaimed/disconnected by Colab! Checkpoints synced locally in {CACHE_DIR}")
+                    # Refresh proxy token in case token expired early
+                    conn_url, token = _get_conn()
+                    token_fetched_at = time.time()
+                    consec_poll_misses = 0
+            else:
+                consec_poll_misses = 0
+
             if log_bytes and len(log_bytes) > last_log_len:
                 delta = log_bytes[last_log_len:].decode("utf-8", errors="replace")
                 last_log_len = len(log_bytes)
                 for ln in delta.splitlines():
                     print(f"  [REMOTE] {ln}", flush=True)
 
-            st_bytes = contents_get(conn_url, token, "/content/out/status.json")
+            if time.time() - last_sync >= 150:
+                sync_checkpoints_down(conn_url, token, synced_sizes)
+                last_sync = time.time()
+
             if st_bytes:
                 try:
                     st = json.loads(st_bytes.decode("utf-8"))
@@ -367,13 +477,20 @@ def main() -> int:
                     st = {}
                 state_str = st.get("state")
                 if state_str == "DONE":
+                    sync_checkpoints_down(conn_url, token, synced_sizes)
                     print(f"[COMPLETE] Remote worker signaled DONE: {st}", flush=True)
                     break
                 if state_str == "ERROR":
+                    sync_checkpoints_down(conn_url, token, synced_sizes)
                     raise RuntimeError(f"Remote worker failed: {st}")
 
             if time.time() - t_run0 > args.max_run_sec:
+                sync_checkpoints_down(conn_url, token, synced_sizes)
                 raise TimeoutError(f"Campaign exceeded max-run-sec ({args.max_run_sec}s)")
+
+        if args.stages != "all":
+            print(f"[STAGE-ONLY COMPLETE] Synced all outputs for stages={args.stages} to {CACHE_DIR}", flush=True)
+            return 0
 
         # Download final bundle zip + unpack cleanly to local repo & Google Drive
         bundle_bytes = contents_get(conn_url, token, "/content/out/pde4b_campaign_bundle.zip")
