@@ -65,6 +65,12 @@ from crosscheck_core.signing import (
     verify_canonical_payload,
 )
 
+from .canary import (
+    get_pde4b_canary_schema,
+    get_pde4b_canary_spec,
+    is_pde4b_canary_shard_id,
+    submit_pde4b_canary_envelope,
+)
 from .gpu_broker import GpuSubmissionConflictError, get_gpu_shard_schema, submit_gpu_shard_envelope
 from .sources import SourceClient, utc_now_iso
 from .tribunal import (
@@ -1235,6 +1241,7 @@ class LiveIntakeState:
                 owner_id=owner_id,
                 model_family=model_family,
                 gene=gene,
+                canary=bool(body.get("canary")),
             )
 
         q_path = self.arena_dir / "tribunal_queue.json"
@@ -1424,7 +1431,15 @@ class LiveIntakeState:
         owner_id: str,
         model_family: str,
         gene: str,
+        canary: bool = False,
     ) -> tuple[int, dict[str, Any]]:
+        if canary or gene.upper() == "PDE4B":
+            return self._lease_pde4b_canary(
+                agent=agent,
+                canonical_agent_id=canonical_agent_id,
+                owner_id=owner_id,
+                model_family=model_family,
+            )
         shards_path = self.arena_dir / "gpu_shards.json"
         if not shards_path.exists():
             return 404, {"ok": False, "error": "gpu_shards.json not found in arena"}
@@ -1560,6 +1575,123 @@ class LiveIntakeState:
             },
             "task": chosen,
             "artifact_schema": get_gpu_shard_schema(chosen),
+            "submit_endpoint": "/api/v1/submissions/gpu-shard",
+            "signing_domain": COMMIT_SIGNATURE_DOMAIN,
+        }
+
+    def _lease_pde4b_canary(
+        self,
+        *,
+        agent: dict[str, Any],
+        canonical_agent_id: str,
+        owner_id: str,
+        model_family: str,
+    ) -> tuple[int, dict[str, Any]]:
+        """Lease the 2-minute PDE4B CR3 mini-canary to independent external owners for Rung-3 replication."""
+        canary_spec = get_pde4b_canary_spec(self.arena_id)
+        sid = canary_spec["shard_id"]
+        now_epoch = time.time()
+        lp = self._leases_path()
+        with self._write_lock, _exclusive_file_lock(lp.with_suffix(lp.suffix + ".lock")):
+            gpu_sub_path = self.arena_dir / "gpu_submissions.json"
+            gpu_sub_doc = self._read_json_cached(gpu_sub_path, {}) if gpu_sub_path.exists() else {}
+            for s in gpu_sub_doc.get("submissions") or []:
+                if not isinstance(s, dict) or not s.get("verifier_passed"):
+                    continue
+                if str(s.get("shard_id") or "") == sid and (
+                    str(s.get("agent_id") or "").lower() == canonical_agent_id.lower()
+                    or str(s.get("owner_id") or "").lower() == owner_id.lower()
+                ):
+                    return 200, {
+                        "ok": True,
+                        "task": None,
+                        "lease": None,
+                        "message": f"Owner {owner_id!r} already submitted a verified replication of {sid}",
+                    }
+
+            leases_doc = self._load_leases_doc()
+            active_leases = [
+                le
+                for le in (leases_doc.get("leases") or [])
+                if isinstance(le, dict)
+                and not le.get("consumed")
+                and float(le.get("expires_at_epoch", 0)) > now_epoch
+            ]
+            leases_doc["leases"] = active_leases
+            next_ver_map: dict[str, int] = dict(leases_doc.get("next_version_by_task") or {})
+
+            for le in active_leases:
+                if str(le.get("task_id") or "") == sid and str(le.get("agent_id") or "").lower() == canonical_agent_id.lower():
+                    return 200, {
+                        "ok": True,
+                        "reused_lease": True,
+                        "lease": {
+                            "task_id": sid,
+                            "agent_id": canonical_agent_id,
+                            "lease_version": int(le["lease_version"]),
+                            "leased_at_utc": le["leased_at_utc"],
+                            "expires_at_utc": le["expires_at_utc"],
+                            "ttl_seconds": max(1, int(float(le["expires_at_epoch"]) - now_epoch)),
+                        },
+                        "task": canary_spec,
+                        "artifact_schema": get_pde4b_canary_schema(canary_spec),
+                        "submit_endpoint": "/api/v1/submissions/gpu-shard",
+                        "signing_domain": COMMIT_SIGNATURE_DOMAIN,
+                    }
+
+            lease_ver = int(next_ver_map.get(sid, 0)) + 1
+            next_ver_map[sid] = lease_ver
+            exp_epoch = now_epoch + self.lease_ttl_s
+            exp_utc = datetime.fromtimestamp(exp_epoch, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            leased_utc = utc_now_iso()
+            active_leases.append(
+                {
+                    "task_id": sid,
+                    "agent_id": canonical_agent_id,
+                    "owner_id": owner_id,
+                    "lease_version": lease_ver,
+                    "leased_at_utc": leased_utc,
+                    "expires_at_epoch": exp_epoch,
+                    "expires_at_utc": exp_utc,
+                    "consumed": False,
+                }
+            )
+            leases_doc["next_version_by_task"] = next_ver_map
+            leases_doc["leases"] = active_leases
+            self._save_leases_doc(leases_doc)
+
+            ev = append_agent_activity(
+                self.arena_dir / "agent_activity.jsonl",
+                agent_id=canonical_agent_id,
+                owner_id=owner_id,
+                model_family=model_family,
+                is_house=bool(agent.get("is_house", False)),
+                task_id=sid,
+                task_type="GPU_SHARD",
+                gene="PDE4B",
+                stage="CLAIM_TASK",
+                status="ACTIVE",
+                detail=f"Leased 2-min PDE4B CR3 canary {sid} (lease v{lease_ver})",
+            )
+            sync_site_agent_activity(self.arena_dir / "agent_activity.jsonl", self.site_dir / "data" / "agent_activity.json")
+
+        self.broadcaster.publish(
+            "activity",
+            {"kind": "TASK_LEASED", "event": ev, "task_id": sid, "lease_version": lease_ver},
+        )
+        return 200, {
+            "ok": True,
+            "reused_lease": False,
+            "lease": {
+                "task_id": sid,
+                "agent_id": canonical_agent_id,
+                "lease_version": lease_ver,
+                "leased_at_utc": leased_utc,
+                "expires_at_utc": exp_utc,
+                "ttl_seconds": self.lease_ttl_s,
+            },
+            "task": canary_spec,
+            "artifact_schema": get_pde4b_canary_schema(canary_spec),
             "submit_endpoint": "/api/v1/submissions/gpu-shard",
             "signing_domain": COMMIT_SIGNATURE_DOMAIN,
         }
@@ -1877,12 +2009,20 @@ class LiveIntakeState:
                 return 403, {"ok": False, "accepted": False, "error": lease_err or "Invalid or expired GPU shard lease"}
 
             try:
-                res = submit_gpu_shard_envelope(
-                    arena_dir=self.arena_dir,
-                    envelope=envelope,
-                    gpu_stack=gpu_stack,
-                    persist_failed=False,
-                )
+                if is_pde4b_canary_shard_id(crec.task_id):
+                    res = submit_pde4b_canary_envelope(
+                        arena_dir=self.arena_dir,
+                        envelope=envelope,
+                        gpu_stack=gpu_stack,
+                        persist_failed=False,
+                    )
+                else:
+                    res = submit_gpu_shard_envelope(
+                        arena_dir=self.arena_dir,
+                        envelope=envelope,
+                        gpu_stack=gpu_stack,
+                        persist_failed=False,
+                    )
             except GpuSubmissionConflictError as exc:
                 return 409, {"ok": False, "accepted": False, "error": str(exc)}
             except (ValueError, FileNotFoundError) as exc:

@@ -15,6 +15,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 swarm-hunt = "swarm_hunt.cli:main"
+swarmhunt = "swarm_hunt.canary_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
