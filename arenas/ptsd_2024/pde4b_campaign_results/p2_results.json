@@ -1,0 +1,52 @@
+{
+  "bet_id": "P2",
+  "winning_p1_engine": "boltz2_affinity_pred_value",
+  "winning_engine_rho_intact": 0.163,
+  "winning_engine_rho_ablated": 0.2408,
+  "winning_engine_delta_rho": -0.0778,
+  "p2_passed": false,
+  "ablated_engines": {
+    "vina": {
+      "n": 34,
+      "n_pos_4b_sel": 12,
+      "n_neg_pan_or_4d": 22,
+      "rho": -0.0798,
+      "p_two_sided": 0.6536,
+      "roc_auc": 0.5114,
+      "passes_p1": false
+    },
+    "gnina_cnn_affinity": {
+      "n": 34,
+      "n_pos_4b_sel": 12,
+      "n_neg_pan_or_4d": 22,
+      "rho": -0.0437,
+      "p_two_sided": 0.806,
+      "roc_auc": 0.5947,
+      "passes_p1": false
+    },
+    "boltz2_affinity_pred_value": {
+      "n": 34,
+      "n_pos_4b_sel": 12,
+      "n_neg_pan_or_4d": 22,
+      "rho": 0.2408,
+      "p_two_sided": 0.1701,
+      "roc_auc": 0.7235,
+      "passes_p1": false
+    },
+    "boltz2_affinity_prob": {
+      "n": 34,
+      "n_pos_4b_sel": 12,
+      "n_neg_pan_or_4d": 22,
+      "rho": 0.2248,
+      "p_two_sided": 0.2012,
+      "roc_auc": 0.6667,
+      "passes_p1": false
+    }
+  },
+  "delta_rho_by_engine": {
+    "vina": -0.0652,
+    "gnina_cnn_affinity": 0.0654,
+    "boltz2_affinity_pred_value": -0.0778,
+    "boltz2_affinity_prob": -0.1143
+  }
+}

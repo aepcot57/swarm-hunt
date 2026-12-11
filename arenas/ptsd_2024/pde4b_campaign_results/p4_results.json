@@ -1,0 +1,746 @@
+{
+  "bet_id": "P4",
+  "target": "CRHR1 (4K5Y Chain A / UniProt P34998 104..373)",
+  "clinical_failure_note": "Retrospective clinical-failure negative control: CRF1 antagonists (verucerfont, pexacerfont, crinecerfont) failed Phase 2 PTSD/MDD/AUD despite confirmed human receptor binding — structural enrichment does NOT imply clinical translation.",
+  "n_actives": 10,
+  "n_decoys": 50,
+  "max_decoy_ecfp4_tanimoto_to_actives": 0.2462,
+  "tanimoto_swaps": [],
+  "docking": {
+    "vina": {
+      "n_actives": 10,
+      "n_decoys": 50,
+      "roc_auc": 0.75,
+      "ef10": 0.0,
+      "top_5_ids": [
+        "DEC_CHEMBL10098",
+        "DEC_CHEMBL349811",
+        "DEC_CHEMBL441588",
+        "DEC_CHEMBL27507",
+        "DEC_CHEMBL85"
+      ],
+      "top_5_is_active": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "gnina_cnn_affinity": {
+      "n_actives": 10,
+      "n_decoys": 50,
+      "roc_auc": 0.882,
+      "ef10": 3.0,
+      "top_5_ids": [
+        "ACT_CHEMBL291657",
+        "DEC_CHEMBL10098",
+        "DEC_CHEMBL274392",
+        "DEC_CHEMBL441588",
+        "ACT_CHEMBL2221286"
+      ],
+      "top_5_is_active": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "dock_gate_passed": true,
+    "elapsed_sec": {
+      "vina": 750.2,
+      "gnina": 759.1
+    }
+  },
+  "boltz2": {
+    "n_actives_scored": 10,
+    "n_negatives_scored": 50,
+    "max_active_iptm": {
+      "id": "ACT_CHEMBL341820",
+      "value": 0.9489
+    },
+    "max_negative_iptm": {
+      "id": "DEC_CHEMBL716",
+      "value": 0.9449
+    },
+    "iptm_margin": 0.004,
+    "iptm_passed": true,
+    "max_active_affinity_prob": {
+      "id": "ACT_CHEMBL296641",
+      "value": 0.9475
+    },
+    "max_negative_affinity_prob": {
+      "id": "DEC_CHEMBL29609",
+      "value": 0.6605
+    },
+    "affinity_prob_margin": 0.287,
+    "affinity_prob_passed": true,
+    "boltz2_gate_passed": true,
+    "diagnostic_roc_auc_iptm": 0.632,
+    "diagnostic_roc_auc_affinity_prob": 0.827
+  },
+  "p4_passed": true,
+  "per_ligand": [
+    {
+      "id": "ACT_CHEMBL1287935",
+      "name": "VERUCERFONT",
+      "role": "ACTIVE",
+      "vina_kcal": -10.6512,
+      "gnina_cnn_aff": 7.8104,
+      "boltz2_iptm": 0.5758,
+      "boltz2_ligand_iptm": 0.5758,
+      "boltz2_aff_prob": 0.7354,
+      "boltz2_aff_val": -1.4781
+    },
+    {
+      "id": "ACT_CHEMBL482950",
+      "name": "PEXACERFONT",
+      "role": "ACTIVE",
+      "vina_kcal": -9.879,
+      "gnina_cnn_aff": 7.0831,
+      "boltz2_iptm": 0.774,
+      "boltz2_ligand_iptm": 0.774,
+      "boltz2_aff_prob": 0.8571,
+      "boltz2_aff_val": -1.4753
+    },
+    {
+      "id": "ACT_CHEMBL291657",
+      "name": "CRINECERFONT",
+      "role": "ACTIVE",
+      "vina_kcal": -10.126,
+      "gnina_cnn_aff": 8.3355,
+      "boltz2_iptm": 0.8439,
+      "boltz2_ligand_iptm": 0.8439,
+      "boltz2_aff_prob": 0.2931,
+      "boltz2_aff_val": -0.9075
+    },
+    {
+      "id": "ACT_CHEMBL270948",
+      "name": "CP-376395",
+      "role": "ACTIVE",
+      "vina_kcal": -9.4441,
+      "gnina_cnn_aff": 7.2719,
+      "boltz2_iptm": 0.9468,
+      "boltz2_ligand_iptm": 0.9468,
+      "boltz2_aff_prob": 0.644,
+      "boltz2_aff_val": -1.4162
+    },
+    {
+      "id": "ACT_CHEMBL296641",
+      "name": "ANTALARMIN",
+      "role": "ACTIVE",
+      "vina_kcal": -10.4627,
+      "gnina_cnn_aff": 7.5713,
+      "boltz2_iptm": 0.9155,
+      "boltz2_ligand_iptm": 0.9155,
+      "boltz2_aff_prob": 0.9475,
+      "boltz2_aff_val": -2.1336
+    },
+    {
+      "id": "ACT_CHEMBL2221286",
+      "name": "DMP-696",
+      "role": "ACTIVE",
+      "vina_kcal": -8.9069,
+      "gnina_cnn_aff": 7.8367,
+      "boltz2_iptm": 0.93,
+      "boltz2_ligand_iptm": 0.93,
+      "boltz2_aff_prob": 0.2359,
+      "boltz2_aff_val": -0.4369
+    },
+    {
+      "id": "ACT_CHEMBL1819077",
+      "name": "ONO-2333MS",
+      "role": "ACTIVE",
+      "vina_kcal": -8.6766,
+      "gnina_cnn_aff": 7.3847,
+      "boltz2_iptm": 0.8858,
+      "boltz2_ligand_iptm": 0.8858,
+      "boltz2_aff_prob": 0.8487,
+      "boltz2_aff_val": -2.4179
+    },
+    {
+      "id": "ACT_CHEMBL498311",
+      "name": "CHEMBL498311",
+      "role": "ACTIVE",
+      "vina_kcal": -10.5376,
+      "gnina_cnn_aff": 7.7605,
+      "boltz2_iptm": 0.8442,
+      "boltz2_ligand_iptm": 0.8442,
+      "boltz2_aff_prob": 0.8265,
+      "boltz2_aff_val": -2.2485
+    },
+    {
+      "id": "ACT_CHEMBL1836947",
+      "name": "CHEMBL1836947",
+      "role": "ACTIVE",
+      "vina_kcal": -10.5738,
+      "gnina_cnn_aff": 7.7379,
+      "boltz2_iptm": 0.9415,
+      "boltz2_ligand_iptm": 0.9415,
+      "boltz2_aff_prob": 0.4546,
+      "boltz2_aff_val": -1.3597
+    },
+    {
+      "id": "ACT_CHEMBL341820",
+      "name": "CHEMBL341820",
+      "role": "ACTIVE",
+      "vina_kcal": -9.7632,
+      "gnina_cnn_aff": 7.7787,
+      "boltz2_iptm": 0.9489,
+      "boltz2_ligand_iptm": 0.9489,
+      "boltz2_aff_prob": 0.9151,
+      "boltz2_aff_val": -1.7324
+    },
+    {
+      "id": "DEC_CHEMBL41194",
+      "name": "PRATOSARTAN",
+      "role": "DECOY",
+      "vina_kcal": -10.2928,
+      "gnina_cnn_aff": 7.6105,
+      "boltz2_iptm": 0.9159,
+      "boltz2_ligand_iptm": 0.9159,
+      "boltz2_aff_prob": 0.1532,
+      "boltz2_aff_val": -0.1569
+    },
+    {
+      "id": "DEC_CHEMBL70611",
+      "name": "AZALANSTAT",
+      "role": "DECOY",
+      "vina_kcal": -9.3126,
+      "gnina_cnn_aff": 7.6461,
+      "boltz2_iptm": 0.8889,
+      "boltz2_ligand_iptm": 0.8889,
+      "boltz2_aff_prob": 0.2651,
+      "boltz2_aff_val": 0.0363
+    },
+    {
+      "id": "DEC_CHEMBL1200865",
+      "name": "LOTEPREDNOL ETABONATE",
+      "role": "DECOY",
+      "vina_kcal": -6.3673,
+      "gnina_cnn_aff": 6.9176,
+      "boltz2_iptm": 0.8543,
+      "boltz2_ligand_iptm": 0.8543,
+      "boltz2_aff_prob": 0.2822,
+      "boltz2_aff_val": -0.3435
+    },
+    {
+      "id": "DEC_CHEMBL1201328",
+      "name": "CARPHENAZINE",
+      "role": "DECOY",
+      "vina_kcal": -8.7081,
+      "gnina_cnn_aff": 7.0052,
+      "boltz2_iptm": 0.8233,
+      "boltz2_ligand_iptm": 0.8233,
+      "boltz2_aff_prob": 0.4762,
+      "boltz2_aff_val": 0.2641
+    },
+    {
+      "id": "DEC_CHEMBL308954",
+      "name": "ETRAVIRINE",
+      "role": "DECOY",
+      "vina_kcal": -8.4927,
+      "gnina_cnn_aff": 7.3517,
+      "boltz2_iptm": 0.7379,
+      "boltz2_ligand_iptm": 0.7379,
+      "boltz2_aff_prob": 0.327,
+      "boltz2_aff_val": -2.2868
+    },
+    {
+      "id": "DEC_CHEMBL716",
+      "name": "QUETIAPINE",
+      "role": "DECOY",
+      "vina_kcal": -6.2862,
+      "gnina_cnn_aff": 6.2607,
+      "boltz2_iptm": 0.9449,
+      "boltz2_ligand_iptm": 0.9449,
+      "boltz2_aff_prob": 0.2187,
+      "boltz2_aff_val": 0.9264
+    },
+    {
+      "id": "DEC_CHEMBL252556",
+      "name": "IDEBENONE",
+      "role": "DECOY",
+      "vina_kcal": -7.7583,
+      "gnina_cnn_aff": 6.6328,
+      "boltz2_iptm": 0.8621,
+      "boltz2_ligand_iptm": 0.8621,
+      "boltz2_aff_prob": 0.3491,
+      "boltz2_aff_val": 0.1634
+    },
+    {
+      "id": "DEC_CHEMBL1503",
+      "name": "OMEPRAZOLE",
+      "role": "DECOY",
+      "vina_kcal": -8.584,
+      "gnina_cnn_aff": 6.9533,
+      "boltz2_iptm": 0.8312,
+      "boltz2_ligand_iptm": 0.8312,
+      "boltz2_aff_prob": 0.4261,
+      "boltz2_aff_val": 0.9279
+    },
+    {
+      "id": "DEC_CHEMBL1201256",
+      "name": "TRIMETHOBENZAMIDE",
+      "role": "DECOY",
+      "vina_kcal": -7.8173,
+      "gnina_cnn_aff": 6.195,
+      "boltz2_iptm": 0.8695,
+      "boltz2_ligand_iptm": 0.8695,
+      "boltz2_aff_prob": 0.0797,
+      "boltz2_aff_val": 0.7246
+    },
+    {
+      "id": "DEC_CHEMBL715",
+      "name": "OLANZAPINE",
+      "role": "DECOY",
+      "vina_kcal": -8.2573,
+      "gnina_cnn_aff": 6.0757,
+      "boltz2_iptm": 0.8412,
+      "boltz2_ligand_iptm": 0.8412,
+      "boltz2_aff_prob": 0.3504,
+      "boltz2_aff_val": 0.1231
+    },
+    {
+      "id": "DEC_CHEMBL269174",
+      "name": "CHEMBL269174",
+      "role": "DECOY",
+      "vina_kcal": -10.3511,
+      "gnina_cnn_aff": 7.4928,
+      "boltz2_iptm": 0.8945,
+      "boltz2_ligand_iptm": 0.8945,
+      "boltz2_aff_prob": 0.3731,
+      "boltz2_aff_val": -0.3468
+    },
+    {
+      "id": "DEC_CHEMBL10098",
+      "name": "CHEMBL10098",
+      "role": "DECOY",
+      "vina_kcal": -11.8674,
+      "gnina_cnn_aff": 7.9213,
+      "boltz2_iptm": 0.8561,
+      "boltz2_ligand_iptm": 0.8561,
+      "boltz2_aff_prob": 0.4302,
+      "boltz2_aff_val": 0.0085
+    },
+    {
+      "id": "DEC_CHEMBL9455",
+      "name": "CHEMBL9455",
+      "role": "DECOY",
+      "vina_kcal": -10.6794,
+      "gnina_cnn_aff": 7.3613,
+      "boltz2_iptm": 0.8583,
+      "boltz2_ligand_iptm": 0.8583,
+      "boltz2_aff_prob": 0.3046,
+      "boltz2_aff_val": 0.2362
+    },
+    {
+      "id": "DEC_CHEMBL274392",
+      "name": "CHEMBL274392",
+      "role": "DECOY",
+      "vina_kcal": -8.96,
+      "gnina_cnn_aff": 7.8482,
+      "boltz2_iptm": 0.9426,
+      "boltz2_ligand_iptm": 0.9426,
+      "boltz2_aff_prob": 0.4304,
+      "boltz2_aff_val": -0.188
+    },
+    {
+      "id": "DEC_CHEMBL441588",
+      "name": "CHEMBL441588",
+      "role": "DECOY",
+      "vina_kcal": -11.3704,
+      "gnina_cnn_aff": 7.8454,
+      "boltz2_iptm": 0.7611,
+      "boltz2_ligand_iptm": 0.7611,
+      "boltz2_aff_prob": 0.461,
+      "boltz2_aff_val": -0.7095
+    },
+    {
+      "id": "DEC_CHEMBL274799",
+      "name": "CHEMBL274799",
+      "role": "DECOY",
+      "vina_kcal": -8.2569,
+      "gnina_cnn_aff": 6.9293,
+      "boltz2_iptm": 0.8613,
+      "boltz2_ligand_iptm": 0.8613,
+      "boltz2_aff_prob": 0.4873,
+      "boltz2_aff_val": 0.9697
+    },
+    {
+      "id": "DEC_CHEMBL54893",
+      "name": "UC 781",
+      "role": "DECOY",
+      "vina_kcal": -8.8402,
+      "gnina_cnn_aff": 6.639,
+      "boltz2_iptm": 0.7476,
+      "boltz2_ligand_iptm": 0.7476,
+      "boltz2_aff_prob": 0.4551,
+      "boltz2_aff_val": -0.5875
+    },
+    {
+      "id": "DEC_CHEMBL465",
+      "name": "DRONABINOL",
+      "role": "DECOY",
+      "vina_kcal": -7.9852,
+      "gnina_cnn_aff": 6.6378,
+      "boltz2_iptm": 0.8198,
+      "boltz2_ligand_iptm": 0.8198,
+      "boltz2_aff_prob": 0.6329,
+      "boltz2_aff_val": -1.1776
+    },
+    {
+      "id": "DEC_CHEMBL267227",
+      "name": "DELTA-8-TETRAHYDROCANNABINOL",
+      "role": "DECOY",
+      "vina_kcal": -8.6929,
+      "gnina_cnn_aff": 6.6932,
+      "boltz2_iptm": 0.7951,
+      "boltz2_ligand_iptm": 0.7951,
+      "boltz2_aff_prob": 0.5938,
+      "boltz2_aff_val": -1.2041
+    },
+    {
+      "id": "DEC_CHEMBL8652",
+      "name": "CHEMBL8652",
+      "role": "DECOY",
+      "vina_kcal": -7.8005,
+      "gnina_cnn_aff": 7.046,
+      "boltz2_iptm": 0.8969,
+      "boltz2_ligand_iptm": 0.8969,
+      "boltz2_aff_prob": 0.5572,
+      "boltz2_aff_val": -0.2784
+    },
+    {
+      "id": "DEC_CHEMBL479",
+      "name": "THIORIDAZINE",
+      "role": "DECOY",
+      "vina_kcal": -8.6933,
+      "gnina_cnn_aff": 6.5101,
+      "boltz2_iptm": 0.8618,
+      "boltz2_ligand_iptm": 0.8618,
+      "boltz2_aff_prob": 0.423,
+      "boltz2_aff_val": 0.086
+    },
+    {
+      "id": "DEC_CHEMBL1200438",
+      "name": "TIOCONAZOLE",
+      "role": "DECOY",
+      "vina_kcal": -7.8898,
+      "gnina_cnn_aff": 7.2982,
+      "boltz2_iptm": 0.71,
+      "boltz2_ligand_iptm": 0.71,
+      "boltz2_aff_prob": 0.4922,
+      "boltz2_aff_val": -0.7677
+    },
+    {
+      "id": "DEC_CHEMBL277592",
+      "name": "ITAZIGREL",
+      "role": "DECOY",
+      "vina_kcal": -8.6508,
+      "gnina_cnn_aff": 6.7669,
+      "boltz2_iptm": 0.848,
+      "boltz2_ligand_iptm": 0.848,
+      "boltz2_aff_prob": 0.5347,
+      "boltz2_aff_val": 0.0181
+    },
+    {
+      "id": "DEC_CHEMBL125",
+      "name": "MILTEFOSINE",
+      "role": "DECOY",
+      "vina_kcal": -6.6494,
+      "gnina_cnn_aff": 6.4313,
+      "boltz2_iptm": 0.6806,
+      "boltz2_ligand_iptm": 0.6806,
+      "boltz2_aff_prob": 0.2475,
+      "boltz2_aff_val": 1.4543
+    },
+    {
+      "id": "DEC_CHEMBL808",
+      "name": "ECONAZOLE",
+      "role": "DECOY",
+      "vina_kcal": -8.8868,
+      "gnina_cnn_aff": 7.2713,
+      "boltz2_iptm": 0.8855,
+      "boltz2_ligand_iptm": 0.8855,
+      "boltz2_aff_prob": 0.5055,
+      "boltz2_aff_val": -0.2908
+    },
+    {
+      "id": "DEC_CHEMBL282121",
+      "name": "MEBEVERINE",
+      "role": "DECOY",
+      "vina_kcal": -8.7435,
+      "gnina_cnn_aff": 6.3701,
+      "boltz2_iptm": 0.8932,
+      "boltz2_ligand_iptm": 0.8932,
+      "boltz2_aff_prob": 0.0707,
+      "boltz2_aff_val": 0.5874
+    },
+    {
+      "id": "DEC_CHEMBL14376",
+      "name": "ILOPERIDONE",
+      "role": "DECOY",
+      "vina_kcal": -10.0937,
+      "gnina_cnn_aff": 7.0598,
+      "boltz2_iptm": 0.8482,
+      "boltz2_ligand_iptm": 0.8482,
+      "boltz2_aff_prob": 0.1122,
+      "boltz2_aff_val": -0.0301
+    },
+    {
+      "id": "DEC_CHEMBL6966",
+      "name": "VERAPAMIL",
+      "role": "DECOY",
+      "vina_kcal": -8.4432,
+      "gnina_cnn_aff": 7.3419,
+      "boltz2_iptm": 0.8665,
+      "boltz2_ligand_iptm": 0.8665,
+      "boltz2_aff_prob": 0.1122,
+      "boltz2_aff_val": 0.854
+    },
+    {
+      "id": "DEC_CHEMBL85",
+      "name": "RISPERIDONE",
+      "role": "DECOY",
+      "vina_kcal": -11.1438,
+      "gnina_cnn_aff": 7.4999,
+      "boltz2_iptm": 0.9315,
+      "boltz2_ligand_iptm": 0.9315,
+      "boltz2_aff_prob": 0.5557,
+      "boltz2_aff_val": -1.228
+    },
+    {
+      "id": "DEC_CHEMBL364804",
+      "name": "GW-406381",
+      "role": "DECOY",
+      "vina_kcal": -9.1513,
+      "gnina_cnn_aff": 7.25,
+      "boltz2_iptm": 0.8805,
+      "boltz2_ligand_iptm": 0.8805,
+      "boltz2_aff_prob": 0.1671,
+      "boltz2_aff_val": 0.4496
+    },
+    {
+      "id": "DEC_CHEMBL1584",
+      "name": "PIPERACETAZINE",
+      "role": "DECOY",
+      "vina_kcal": -9.6094,
+      "gnina_cnn_aff": 6.9261,
+      "boltz2_iptm": 0.7802,
+      "boltz2_ligand_iptm": 0.7802,
+      "boltz2_aff_prob": 0.3086,
+      "boltz2_aff_val": 0.7849
+    },
+    {
+      "id": "DEC_CHEMBL551978",
+      "name": "DROTAVERINE",
+      "role": "DECOY",
+      "vina_kcal": -9.1132,
+      "gnina_cnn_aff": 6.8475,
+      "boltz2_iptm": 0.766,
+      "boltz2_ligand_iptm": 0.766,
+      "boltz2_aff_prob": 0.5472,
+      "boltz2_aff_val": 0.4926
+    },
+    {
+      "id": "DEC_CHEMBL24038",
+      "name": "RAGAGLITAZAR",
+      "role": "DECOY",
+      "vina_kcal": -9.8415,
+      "gnina_cnn_aff": 6.7526,
+      "boltz2_iptm": 0.8868,
+      "boltz2_ligand_iptm": 0.8868,
+      "boltz2_aff_prob": 0.3271,
+      "boltz2_aff_val": 0.3246
+    },
+    {
+      "id": "DEC_CHEMBL349811",
+      "name": "TULOPAFANT",
+      "role": "DECOY",
+      "vina_kcal": -11.4733,
+      "gnina_cnn_aff": 7.2397,
+      "boltz2_iptm": 0.9005,
+      "boltz2_ligand_iptm": 0.9005,
+      "boltz2_aff_prob": 0.4883,
+      "boltz2_aff_val": -0.4928
+    },
+    {
+      "id": "DEC_CHEMBL181954",
+      "name": "NAVEGLITAZAR",
+      "role": "DECOY",
+      "vina_kcal": -9.0126,
+      "gnina_cnn_aff": 6.4632,
+      "boltz2_iptm": 0.8567,
+      "boltz2_ligand_iptm": 0.8567,
+      "boltz2_aff_prob": 0.3148,
+      "boltz2_aff_val": 0.761
+    },
+    {
+      "id": "DEC_CHEMBL29609",
+      "name": "PLECONARIL",
+      "role": "DECOY",
+      "vina_kcal": -9.8205,
+      "gnina_cnn_aff": 7.2182,
+      "boltz2_iptm": 0.94,
+      "boltz2_ligand_iptm": 0.94,
+      "boltz2_aff_prob": 0.6605,
+      "boltz2_aff_val": -0.4966
+    },
+    {
+      "id": "DEC_CHEMBL51149",
+      "name": "GALLOPAMIL",
+      "role": "DECOY",
+      "vina_kcal": -8.1345,
+      "gnina_cnn_aff": 7.1842,
+      "boltz2_iptm": 0.7257,
+      "boltz2_ligand_iptm": 0.7257,
+      "boltz2_aff_prob": 0.1785,
+      "boltz2_aff_val": 0.1671
+    },
+    {
+      "id": "DEC_CHEMBL119385",
+      "name": "NEFLAMAPIMOD",
+      "role": "DECOY",
+      "vina_kcal": -10.1796,
+      "gnina_cnn_aff": 7.5464,
+      "boltz2_iptm": 0.808,
+      "boltz2_ligand_iptm": 0.808,
+      "boltz2_aff_prob": 0.2261,
+      "boltz2_aff_val": 0.163
+    },
+    {
+      "id": "DEC_CHEMBL161350",
+      "name": "FOSARILATE",
+      "role": "DECOY",
+      "vina_kcal": -7.5356,
+      "gnina_cnn_aff": 5.5066,
+      "boltz2_iptm": 0.9044,
+      "boltz2_ligand_iptm": 0.9044,
+      "boltz2_aff_prob": 0.1555,
+      "boltz2_aff_val": 0.5421
+    },
+    {
+      "id": "DEC_CHEMBL2308885",
+      "name": "CLOBETASONE BUTYRATE",
+      "role": "DECOY",
+      "vina_kcal": -4.8568,
+      "gnina_cnn_aff": 7.2722,
+      "boltz2_iptm": 0.7441,
+      "boltz2_ligand_iptm": 0.7441,
+      "boltz2_aff_prob": 0.2189,
+      "boltz2_aff_val": -0.9682
+    },
+    {
+      "id": "DEC_CHEMBL50588",
+      "name": "EMETINE",
+      "role": "DECOY",
+      "vina_kcal": -6.4725,
+      "gnina_cnn_aff": 6.9151,
+      "boltz2_iptm": 0.9321,
+      "boltz2_ligand_iptm": 0.9321,
+      "boltz2_aff_prob": 0.3655,
+      "boltz2_aff_val": 0.3126
+    },
+    {
+      "id": "DEC_CHEMBL726",
+      "name": "FLUPHENAZINE",
+      "role": "DECOY",
+      "vina_kcal": -9.9489,
+      "gnina_cnn_aff": 6.696,
+      "boltz2_iptm": 0.9124,
+      "boltz2_ligand_iptm": 0.9124,
+      "boltz2_aff_prob": 0.2931,
+      "boltz2_aff_val": 0.6127
+    },
+    {
+      "id": "DEC_CHEMBL503",
+      "name": "LOVASTATIN",
+      "role": "DECOY",
+      "vina_kcal": -8.378,
+      "gnina_cnn_aff": 6.6619,
+      "boltz2_iptm": 0.7048,
+      "boltz2_ligand_iptm": 0.7048,
+      "boltz2_aff_prob": 0.2753,
+      "boltz2_aff_val": -0.2586
+    },
+    {
+      "id": "DEC_CHEMBL34234",
+      "name": "IBROLIPIM",
+      "role": "DECOY",
+      "vina_kcal": -8.397,
+      "gnina_cnn_aff": 6.4083,
+      "boltz2_iptm": 0.8171,
+      "boltz2_ligand_iptm": 0.8171,
+      "boltz2_aff_prob": 0.3696,
+      "boltz2_aff_val": 0.5791
+    },
+    {
+      "id": "DEC_CHEMBL567",
+      "name": "PERPHENAZINE",
+      "role": "DECOY",
+      "vina_kcal": -9.1338,
+      "gnina_cnn_aff": 6.4016,
+      "boltz2_iptm": 0.6787,
+      "boltz2_ligand_iptm": 0.6787,
+      "boltz2_aff_prob": 0.3174,
+      "boltz2_aff_val": 0.6677
+    },
+    {
+      "id": "DEC_CHEMBL39516",
+      "name": "FOSTEDIL",
+      "role": "DECOY",
+      "vina_kcal": -8.7962,
+      "gnina_cnn_aff": 5.5993,
+      "boltz2_iptm": 0.7769,
+      "boltz2_ligand_iptm": 0.7769,
+      "boltz2_aff_prob": 0.3378,
+      "boltz2_aff_val": 0.6317
+    },
+    {
+      "id": "DEC_CHEMBL27507",
+      "name": "ZAMIFENACIN",
+      "role": "DECOY",
+      "vina_kcal": -11.2581,
+      "gnina_cnn_aff": 6.7286,
+      "boltz2_iptm": 0.9146,
+      "boltz2_ligand_iptm": 0.9146,
+      "boltz2_aff_prob": 0.2985,
+      "boltz2_aff_val": 0.261
+    },
+    {
+      "id": "DEC_CHEMBL422",
+      "name": "TRIFLUOPERAZINE",
+      "role": "DECOY",
+      "vina_kcal": -9.7661,
+      "gnina_cnn_aff": 6.5626,
+      "boltz2_iptm": 0.9253,
+      "boltz2_ligand_iptm": 0.9253,
+      "boltz2_aff_prob": 0.2992,
+      "boltz2_aff_val": 0.7711
+    },
+    {
+      "id": "DEC_CHEMBL96153",
+      "name": "TERIKALANT",
+      "role": "DECOY",
+      "vina_kcal": -9.5254,
+      "gnina_cnn_aff": 6.3255,
+      "boltz2_iptm": 0.9181,
+      "boltz2_ligand_iptm": 0.9181,
+      "boltz2_aff_prob": 0.1698,
+      "boltz2_aff_val": 0.6197
+    },
+    {
+      "id": "DEC_CHEMBL110691",
+      "name": "CHLORMADINONE ACETATE",
+      "role": "DECOY",
+      "vina_kcal": -5.5499,
+      "gnina_cnn_aff": 6.5283,
+      "boltz2_iptm": 0.8794,
+      "boltz2_ligand_iptm": 0.8794,
+      "boltz2_aff_prob": 0.3186,
+      "boltz2_aff_val": -0.3311
+    }
+  ]
+}

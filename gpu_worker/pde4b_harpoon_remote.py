@@ -863,7 +863,7 @@ def run_boltz2_cached_batch(
     ligands: list[dict[str, str]],
     include_zn_mg: bool,
     diffusion_samples_affinity: int = 5,
-    chunk_size: int = 12,
+    chunk_size: int = 6,
 ) -> dict[str, dict[str, Any]]:
     """Run Boltz-2 locally using a pre-cached MSA (zero ColabFold API calls), chunked for resume safety."""
     cache_json = OUT / f"boltz_cache_{tag}.json"
@@ -916,6 +916,7 @@ def run_boltz2_cached_batch(
             "--out_dir", str(pred_dir),
             "--recycling_steps", "3",
             "--diffusion_samples", "1",
+            "--num_workers", "0",
             "--accelerator", "gpu",
             *BOLTZ_EXTRA_FLAGS,
         ]
@@ -924,7 +925,11 @@ def run_boltz2_cached_batch(
 
         tc0 = time.perf_counter()
         log(f"  [Boltz-2 {tag}] chunk {c_idx // chunk_size + 1}/{(len(pending) + chunk_size - 1) // chunk_size} ({len(chunk)} ligands)...")
-        run_cmd(cmd, timeout=5400)
+        chunk_err: Exception | None = None
+        try:
+            run_cmd(cmd, timeout=5400)
+        except Exception as exc:
+            chunk_err = exc
         elapsed_c = round(time.perf_counter() - tc0, 1)
 
         ok_in_chunk = 0
@@ -932,6 +937,8 @@ def run_boltz2_cached_batch(
             conf_files = list(pred_dir.rglob(f"confidence_{safe_id}_model_0.json"))
             aff_files = list(pred_dir.rglob(f"affinity_{safe_id}.json"))
             cif_files = list(pred_dir.rglob(f"{safe_id}_model_0.cif"))
+            if not conf_files and not aff_files:
+                continue
             rec: dict[str, Any] = {"id": orig_id, "zn_mg": include_zn_mg}
             if conf_files:
                 cj = json.loads(conf_files[0].read_text(encoding="utf-8"))
@@ -950,8 +957,15 @@ def run_boltz2_cached_batch(
                 rec["cif_sha256"] = sha256_file(cif_files[0])
             results[orig_id] = rec
 
-        atomic_json(cache_json, results)
+        if ok_in_chunk > 0 or chunk_err is None:
+            atomic_json(cache_json, results)
         log(f"  [Boltz-2 {tag}] chunk done in {elapsed_c}s ({ok_in_chunk}/{len(chunk)} affinity predictions saved)")
+        if chunk_err is not None:
+            raise chunk_err
+        # Free processed intermediate MSA/feature tensors between chunks
+        for proc_sub in pred_dir.rglob("processed"):
+            if proc_sub.is_dir():
+                shutil.rmtree(proc_sub, ignore_errors=True)
 
     log(f"[Boltz-2 {tag}] Total elapsed: {round(time.perf_counter() - t_all, 1)}s ({len(results)}/{len(ligands)} complete)")
     return results
@@ -1416,6 +1430,15 @@ def run_p3_screen(msa_4b_intact: Path, msa_4d_intact: Path) -> dict[str, Any]:
     sdf_lib = WORK / "p3_cns_lib_plus_neran.sdf"
     n_ok, unbound_lib = build_3d_sdf(items, sdf_lib)
     log(f"P3 3D conformers ready: {n_ok}/{len(items)}")
+
+    if os.environ.get("PDE4B_STAGES") == "p3_vina_4d_only":
+        run_dock_sharded(
+            receptor=WORK / "PDE4D_4WCU_B_intact.pdb", ligand_sdf=sdf_lib,
+            autobox_ligand=WORK / "PDE4D_4WCU_B_3KQ.pdb", out_sdf=OUT / "p3_vina_4d.sdf",
+            label="P3-Vina-4D", engine="vina", exhaustiveness=4, num_modes=3, timeout=14400,
+        )
+        log("[P3-VINA-4D-ONLY] Finished p3_vina_4d.sdf!")
+        return {"status": "P3_VINA_4D_COMPLETE"}
 
     # 1. Parallel sharded GNINA + Vina on intact 4MYQ A & 4WCU B (4h timeout per 1,054-drug run)
     t_g4b = run_dock_sharded(
@@ -2173,12 +2196,16 @@ def main() -> int:
     stages_mode = os.environ.get("PDE4B_STAGES", "all").strip().lower()
     log(f"=== EXECUTION MODE: PDE4B_STAGES={stages_mode} ===")
 
+    if stages_mode == "p2_only":
+        p1, p2 = run_p1_and_p2(bench, msa_4b_intact, msa_4d_intact)
+        write_status("DONE", "P2_COMPLETE", f"P1={p1['p1_passed']} P2={p2['p2_passed']}")
+        return 0
     if stages_mode == "p4_p3dock":
         p4 = run_p4_crhr1(p4_panel, msa_crhr1)
         _ = run_p3_screen(msa_4b_intact, msa_4d_intact)
         write_status("DONE", "P4_AND_P3DOCK_COMPLETE", f"P4={p4['p4_passed']} + P3 1054-drug docking complete")
         return 0
-    if stages_mode in ("p3_boltz_4b", "p3_boltz_4d"):
+    if stages_mode in ("p3_boltz_4b", "p3_boltz_4d", "p3_vina_4d_only"):
         _ = run_p3_screen(msa_4b_intact, msa_4d_intact)
         write_status("DONE", f"{stages_mode.upper()}_COMPLETE", f"{stages_mode} complete")
         return 0
