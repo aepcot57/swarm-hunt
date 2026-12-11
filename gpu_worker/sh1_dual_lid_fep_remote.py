@@ -49,15 +49,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-WORK = Path("/content/sh1_gpu")
-OUT = Path("/content/sh1_out")
-MAMBA_BIN = Path("/content/micromamba")
-MAMBA_ROOT = Path("/content/mamba_root")
+BASE = Path(os.environ.get("SH1_BASE", "/content"))
+LOCAL_TMP = Path(os.environ.get("SH1_LOCAL_TMP", str(BASE)))
+WORK = BASE / "sh1_gpu"
+OUT = BASE / "sh1_out"
+MAMBA_BIN = LOCAL_TMP / "micromamba"
+MAMBA_ROOT = LOCAL_TMP / "mamba_root"
 SH1_ENV = MAMBA_ROOT / "envs" / "sh1"
 SH1_PY = SH1_ENV / "bin" / "python"
 XTB_BIN = SH1_ENV / "bin" / "xtb"
-GNINA_BIN = Path("/content/gnina")
-CU12_LIB = Path("/content/cu12_libs")
+GNINA_BIN = LOCAL_TMP / "gnina"
+CU12_LIB = LOCAL_TMP / "cu12_libs"
 
 RT_300 = 0.001987204 * 300.0  # 0.59616 kcal/mol
 
@@ -68,10 +70,32 @@ def log(msg: str) -> None:
 
 
 def run_cmd(cmd: list[str] | str, *, cwd: Path | None = None, env: dict[str, str] | None = None,
-            timeout: int = 3600, check: bool = True) -> subprocess.CompletedProcess:
+            timeout: int = 3600, check: bool = True, stream: bool = False) -> subprocess.CompletedProcess:
     shell = isinstance(cmd, str)
     label = cmd if shell else " ".join(str(x) for x in cmd)
     log(f"$ {label[:200]}")
+    if stream:
+        proc = subprocess.Popen(
+            cmd, cwd=str(cwd) if cwd else None, env=env, shell=shell,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+        )
+        assert proc.stdout is not None
+        out_lines: list[str] = []
+        t0 = time.time()
+        for line in proc.stdout:
+            out_lines.append(line)
+            s = line.rstrip("\r\n")
+            if s:
+                print(s[:240], flush=True)
+            if time.time() - t0 > timeout:
+                proc.kill()
+                raise RuntimeError(f"Command timed out after {timeout}s: {label[:160]}")
+        rc = proc.wait()
+        full_out = "".join(out_lines)
+        if rc != 0 and check:
+            tail = "\n".join(full_out.splitlines()[-40:])
+            raise RuntimeError(f"Command failed (rc={rc}): {label[:160]}\n{tail}")
+        return subprocess.CompletedProcess(cmd, rc, full_out, "")
     res = subprocess.run(cmd, cwd=str(cwd) if cwd else None, env=env, shell=shell,
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout)
     if res.returncode != 0 and check:
@@ -83,6 +107,7 @@ def run_cmd(cmd: list[str] | str, *, cwd: Path | None = None, env: dict[str, str
 def ensure_dirs() -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
+    LOCAL_TMP.mkdir(parents=True, exist_ok=True)
 
 
 def setup_environment() -> None:
@@ -91,24 +116,30 @@ def setup_environment() -> None:
     log(f"GPU: {(smi.stdout or '').strip()} | vCPUs={os.cpu_count()}")
 
     if not MAMBA_BIN.exists():
-        log("Downloading static micromamba binary...")
+        log("Downloading static micromamba binary from GitHub releases...")
         run_cmd(
-            "curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj -C /content bin/micromamba && "
-            "mv /content/bin/micromamba /content/micromamba && chmod +x /content/micromamba",
+            f"curl -fSL https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64 "
+            f"-o {MAMBA_BIN} && chmod +x {MAMBA_BIN}",
             timeout=180,
         )
 
     if not SH1_PY.exists():
-        log("Creating conda-forge SH-1 environment (OpenMM, OpenFF, PDBFixer, pymbar, RDKit, xTB, OpenBabel)...")
+        log(f"Creating conda-forge SH-1 environment on local disk {MAMBA_ROOT} (OpenMM, OpenFF, PDBFixer, pymbar, RDKit, xTB, OpenBabel)...")
+        m_env = os.environ.copy()
+        m_env["MAMBA_EXTRACT_THREADS"] = "4"
+        m_env["OMP_NUM_THREADS"] = "4"
         run_cmd(
             [
                 str(MAMBA_BIN), "create", "-y", "-r", str(MAMBA_ROOT), "-n", "sh1",
+                "--channel-priority", "strict",
                 "-c", "conda-forge",
-                "python=3.11", "openmm>=8.1", "cuda-version>=12.0", "openmmforcefields",
+                "python=3.11", "openmm>=8.1", "cuda-version>=12.0,<13.0", "openmmforcefields",
                 "openff-toolkit-base", "ambertools", "pdbfixer", "pymbar>=4.0",
                 "rdkit", "xtb", "scipy", "numpy", "matplotlib", "biopython", "openbabel",
             ],
-            timeout=900,
+            env=m_env,
+            timeout=600,
+            stream=True,
         )
 
     # Verify OpenMM CUDA platform + xTB inside SH1_ENV
@@ -117,7 +148,8 @@ def setup_environment() -> None:
             str(SH1_PY), "-c",
             "import openmm, openff.toolkit, pymbar, rdkit, pdbfixer; "
             "plats=[openmm.Platform.getPlatform(i).getName() for i in range(openmm.Platform.getNumPlatforms())]; "
-            "print('OpenMM:', openmm.__version__, 'Platforms:', plats, 'pymbar:', pymbar.__version__)",
+            "print('OpenMM:', openmm.__version__, 'Platforms:', plats, 'pymbar:', pymbar.__version__); "
+            "assert 'CUDA' in plats, f'CUDA platform missing from OpenMM! Got: {plats}'",
         ],
         timeout=60,
     )
@@ -141,9 +173,9 @@ def setup_environment() -> None:
             timeout=300,
         )
     if not GNINA_BIN.exists():
-        log("Downloading GNINA 1.3.3...")
+        log("Downloading GNINA 1.3.3 (gnina.cuda12.8.static)...")
         urllib.request.urlretrieve(
-            "https://github.com/gnina/gnina/releases/download/v1.3.3/gnina.1.3.3.cuda12.8",
+            "https://github.com/gnina/gnina/releases/download/v1.3.3/gnina.cuda12.8.static",
             GNINA_BIN,
         )
         os.chmod(GNINA_BIN, 0o755)
@@ -174,6 +206,9 @@ def run_sh1_inner_worker() -> None:
     inner_script = WORK / "sh1_inner_engine.py"
     inner_script.write_text(INNER_ENGINE_SOURCE, encoding="utf-8")
     env = gnina_env()
+    env.pop("PYTHONPATH", None)
+    env.pop("PYTHONHOME", None)
+    env["MPLBACKEND"] = "Agg"
     env["SH1_WORK"] = str(WORK)
     env["SH1_OUT"] = str(OUT)
     env["GNINA_BIN"] = str(GNINA_BIN)
@@ -218,6 +253,7 @@ from typing import Any
 
 import numpy as np
 from scipy import stats
+os.environ["MPLBACKEND"] = "Agg"
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -453,6 +489,57 @@ def parse_best_gnina_sdf(sdf_path: Path) -> tuple[Chem.Mol, dict[str, float]]:
     return mol, best_meta
 
 
+def restore_clean_docked_mol(template_sdf: Path, docked_mol: Chem.Mol) -> Chem.Mol:
+    """Transfer GNINA docked heavy-atom 3D coordinates onto the clean pH 7.4 RDKit template
+    (preserving exact [O-][S+] sulfoxide & carboxylate formal charges/bond orders for OpenFF & xTB)."""
+    tmpl = Chem.SDMolSupplier(str(template_sdf), removeHs=False, sanitize=True)[0]
+    if tmpl is None:
+        return docked_mol
+    try:
+        tmpl_noH = Chem.RemoveHs(tmpl)
+        dock_noH = Chem.RemoveHs(docked_mol, sanitize=False)
+        try:
+            Chem.SanitizeMol(dock_noH, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES)
+        except Exception:
+            pass
+        match = None
+        if dock_noH.GetNumAtoms() == tmpl_noH.GetNumAtoms():
+            # Same atom order (standard for GNINA docking of an input SDF) or graph match
+            if all(dock_noH.GetAtomWithIdx(i).GetAtomicNum() == tmpl_noH.GetAtomWithIdx(i).GetAtomicNum()
+                   for i in range(tmpl_noH.GetNumAtoms())):
+                match = tuple(range(tmpl_noH.GetNumAtoms()))
+            else:
+                # Try generic bond-agnostic substructure match
+                q = Chem.Mol(tmpl_noH)
+                for b in q.GetBonds():
+                    b.SetBondType(Chem.BondType.UNSPECIFIED)
+                    b.SetIsAromatic(False)
+                m = dock_noH.GetSubstructMatch(q)
+                if len(m) == tmpl_noH.GetNumAtoms():
+                    match = m
+        if match is not None:
+            dconf = dock_noH.GetConformer()
+            out_noH = Chem.Mol(tmpl_noH)
+            out_noH.RemoveAllConformers()
+            new_conf = Chem.Conformer(out_noH.GetNumAtoms())
+            for ti, di in enumerate(match):
+                p = dconf.GetAtomPosition(di)
+                new_conf.SetAtomPosition(ti, p)
+            out_noH.AddConformer(new_conf, assignId=True)
+            out_H = Chem.AddHs(out_noH, addCoords=True)
+            Chem.SanitizeMol(out_H)
+            return out_H
+    except Exception as exc:
+        log(f"  [Dock-restore warn] {template_sdf.name}: {exc}")
+    # Fallback: ensure explicit hydrogens with coordinates
+    try:
+        m_fb = Chem.AddHs(docked_mol, addCoords=True)
+        Chem.SanitizeMol(m_fb)
+        return m_fb
+    except Exception:
+        return docked_mol
+
+
 def dock_gnina(receptor_pdb: Path, lig_sdf: Path, center: np.ndarray, out_sdf: Path) -> tuple[Chem.Mol, dict[str, float]]:
     if not out_sdf.exists() or out_sdf.stat().st_size < 100:
         cmd = [
@@ -472,7 +559,8 @@ def dock_gnina(receptor_pdb: Path, lig_sdf: Path, center: np.ndarray, out_sdf: P
         res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
         if res.returncode != 0:
             raise RuntimeError(f"GNINA failed on {lig_sdf.name}: {res.stdout[-500:]}")
-    return parse_best_gnina_sdf(out_sdf)
+    raw_mol, meta = parse_best_gnina_sdf(out_sdf)
+    return restore_clean_docked_mol(lig_sdf, raw_mol), meta
 
 
 # ------------------------------------------------------------------------------
@@ -480,15 +568,29 @@ def dock_gnina(receptor_pdb: Path, lig_sdf: Path, center: np.ndarray, out_sdf: P
 # ------------------------------------------------------------------------------
 def prepare_clean_protein_for_openmm(raw_pdb: Path, chain: str, out_pdb: Path,
                                      his_hid_rseqs: set[int]) -> None:
-    """Fix missing heavy atoms/hydrogens with PDBFixer, explicitly enforcing HID on ZN-coordinating His."""
-    fixer = pdbfixer.PDBFixer(filename=str(raw_pdb))
-    # Keep only target chain + ZN/MG
-    to_remove = []
-    for idx, ch in enumerate(fixer.topology.chains()):
-        if ch.id != chain:
-            to_remove.append(idx)
-    if to_remove:
-        fixer.removeChains(index=to_remove)
+    """Fix missing heavy atoms/hydrogens with PDBFixer, cleanly splitting crystal chain gaps
+    (e.g., 4MYQ 658|671 CR3 linker and 3G45 281|323 UCR2 linker) into separate capped chains,
+    explicitly adding Amber14 HID (HD1 only, NE2 lone pair -> Zn2+) on Zn-coordinating His."""
+    # Pre-split target chain at residue-number gaps (>1) into distinct PDB chains with TER records
+    seg_lines = []
+    seg_idx = 0
+    seg_chains = "ABCDEFGHIJKLMN"
+    prev_rseq: int | None = None
+    for l in raw_pdb.read_text(errors="ignore").splitlines():
+        if l.startswith("ATOM") and l[21] == chain and l[16] in (" ", "A"):
+            rseq = int(l[22:26])
+            if prev_rseq is not None and (rseq - prev_rseq) > 1:
+                seg_lines.append("TER")
+                seg_idx += 1
+            ch_id = seg_chains[min(seg_idx, len(seg_chains) - 1)]
+            seg_lines.append(l[:16] + " " + l[17:21] + ch_id + l[22:])
+            prev_rseq = rseq
+    seg_lines.append("TER")
+    seg_lines.append("END")
+    pre_pdb = out_pdb.with_suffix(".pre.pdb")
+    pre_pdb.write_text("\n".join(seg_lines) + "\n")
+
+    fixer = pdbfixer.PDBFixer(filename=str(pre_pdb))
     fixer.findMissingResidues()
     # Do NOT model long disordered N/C terminal tails or missing crystal loops -> keep crystal fold exact
     fixer.missingResidues = {}
@@ -497,37 +599,36 @@ def prepare_clean_protein_for_openmm(raw_pdb: Path, chain: str, out_pdb: Path,
     fixer.removeHeterogens(keepWater=False)
     fixer.findMissingAtoms()
     fixer.addMissingAtoms()
-    fixer.addMissingHydrogens(7.4)
 
-    # Write temporary PDB, rename ZN-coordinating HIS -> HID (remove HE2, ensure HD1!), and re-append ZN & MG
+    # Use OpenMM Modeller.addHydrogens with explicit Amber14 'HID' variant on Zn-coordinating histidines
+    ff_prot = app.ForceField("amber14-all.xml")
+    mod = app.Modeller(fixer.topology, fixer.positions)
+    hid_ids = {str(x) for x in his_hid_rseqs}
+    variants = [
+        "HID" if (r.name == "HIS" and str(r.id).strip() in hid_ids) else None
+        for r in mod.topology.residues()
+    ]
+    mod.addHydrogens(ff_prot, pH=7.4, variants=variants)
+
     tmp = out_pdb.with_suffix(".tmp.pdb")
     with open(tmp, "w") as fh:
-        app.PDBFile.writeFile(fixer.topology, fixer.positions, fh, keepIds=True)
+        app.PDBFile.writeFile(mod.topology, mod.positions, fh, keepIds=True)
 
-    # Extract original ZN & MG HETATM records from raw_pdb
-    metal_lines = [
-        l[:16] + " " + l[17:]
-        for l in raw_pdb.read_text(errors="ignore").splitlines()
-        if l.startswith("HETATM") and l[21] == chain and l[17:20].strip() in ("ZN", "MG") and l[16] in (" ", "A")
-    ]
+    # Extract original ZN & MG HETATM records from raw_pdb, each on its own chain separated by TER
+    metal_blocks: list[str] = []
+    metal_chains = ["Y", "Z", "W", "X"]
+    m_i = 0
+    for l in raw_pdb.read_text(errors="ignore").splitlines():
+        if l.startswith("HETATM") and l[21] == chain and l[17:20].strip() in ("ZN", "MG") and l[16] in (" ", "A"):
+            mc = metal_chains[m_i % len(metal_chains)]
+            m_i += 1
+            metal_blocks.append(l[:16] + " " + l[17:21] + mc + l[22:])
+            metal_blocks.append("TER")
 
-    clean_lines = []
-    for l in tmp.read_text().splitlines():
-        if l.startswith("END"):
-            continue
-        if l.startswith("ATOM"):
-            rseq = int(l[22:26])
-            resn = l[17:20].strip()
-            aname = l[12:16].strip()
-            if rseq in his_hid_rseqs and resn == "HIS":
-                # Drop HE2 if present so OpenMM ForceField templates it cleanly as HID (ND1-H, NE2 lone pair -> ZN!)
-                if aname == "HE2":
-                    continue
-                l = l[:17] + "HID" + l[20:]
-        clean_lines.append(l)
-
-    out_pdb.write_text("\n".join(clean_lines + ["TER"] + metal_lines + ["END"]) + "\n")
+    clean_lines = [l for l in tmp.read_text().splitlines() if not l.startswith("END")]
+    out_pdb.write_text("\n".join(clean_lines + metal_blocks + ["END"]) + "\n")
     tmp.unlink(missing_ok=True)
+    pre_pdb.unlink(missing_ok=True)
 
 
 def extract_amber_sidechain_template(resname: str) -> dict[str, Any]:
@@ -563,7 +664,7 @@ def extract_amber_sidechain_template(resname: str) -> dict[str, Any]:
         )
         serial += 1
     lines.append("END")
-    tmp_in = WORK / f"ref_{resname}_in.pdb"
+    tmp_in = WORK / f"ref_{resname}_{os.getpid()}_in.pdb"
     tmp_in.write_text("\n".join(lines) + "\n")
 
     fixer = pdbfixer.PDBFixer(filename=str(tmp_in))
@@ -737,10 +838,14 @@ def build_dual_topology_alchemical_system(
     mut_all_idx = {**{nm: wt_atoms_by_name[nm] for nm in shared_atom_names if nm in wt_atoms_by_name}, **b_idx_by_name}
 
     # Add B-sidechain bonded terms (lambda-independent: exact cancellation between bound and apo!)
+    # Constrain B-only X-H bonds (matching constraints=app.HBonds for 4 fs HMR stability!)
     for a1, a2, r0, kb in mut_tmpl["bonds"]:
         if a1 in b_only_names or a2 in b_only_names:
             if a1 in mut_all_idx and a2 in mut_all_idx:
-                hb.addBond(mut_all_idx[a1], mut_all_idx[a2], r0, kb)
+                if mut_tmpl["masses"][a1] < 2.0 or mut_tmpl["masses"][a2] < 2.0:
+                    system.addConstraint(mut_all_idx[a1], mut_all_idx[a2], r0)
+                else:
+                    hb.addBond(mut_all_idx[a1], mut_all_idx[a2], r0, kb)
     for a1, a2, a3, th0, ka in mut_tmpl["angles"]:
         if any(x in b_only_names for x in (a1, a2, a3)):
             if all(x in mut_all_idx for x in (a1, a2, a3)):
@@ -849,7 +954,7 @@ def build_dual_topology_alchemical_system(
     sc_force.addPerParticleParameter("isB")
     sc_force.setNonbondedMethod(openmm.CustomNonbondedForce.CutoffPeriodic)
     sc_force.setCutoffDistance(0.9 * unit.nanometer)
-    sc_force.setUseLongRangeCorrection(True)
+    sc_force.setUseLongRangeCorrection(False)
 
     n_total = system.getNumParticles()
     env_indices = set()
@@ -883,7 +988,7 @@ def build_dual_topology_alchemical_system(
         rid = str(a.residue.id).strip()
         if rname in ("ZN", "MG"):
             metal_idx[rname] = a.index
-        else:
+        elif rname not in ("HOH", "NA", "CL"):
             prot_atoms_lookup[(rid, a.name)] = a.index
 
     # Verified PDE4B (4MYQ & 3G45) coordinating atoms: HIS410:NE2, HIS446:NE2, ASP447:OD2/OD1, ASP564:OD1
@@ -998,27 +1103,58 @@ def run_alchemical_fep_leg(
                 u_kln[k, l_eval, s] = pe / KB_T_KJ
             set_lam(k)
 
-    # Exact pymbar.MBAR estimation!
+    # Shift per-sample reference energy (mathematically invariant for MBAR/BAR; removes -600,000 kJ/mol solvent baseline cancellation!)
+    for k in range(n_win):
+        u_kln[k, :, :] -= u_kln[k, k:k + 1, :]
+
+    # Exact pairwise adjacent-window BAR (strictly convex 1D root-finding -> always converges!)
+    from pymbar.other_estimators import bar as pymbar_bar
+    bar_dfs = []
+    bar_ddfs = []
+    for k in range(n_win - 1):
+        w_F = u_kln[k, k + 1, :] - u_kln[k, k, :]
+        w_R = u_kln[k + 1, k, :] - u_kln[k + 1, k + 1, :]
+        bres = pymbar_bar(w_F, w_R)
+        bdf = float(bres["Delta_f"] if isinstance(bres, dict) else bres[0])
+        bddf = float(bres["dDelta_f"] if isinstance(bres, dict) else bres[1])
+        bar_dfs.append(bdf)
+        bar_ddfs.append(bddf)
+    f_bar_init = np.concatenate([[0.0], np.cumsum(bar_dfs)])
+    dg_bar_kcal = float(f_bar_init[-1] * RT_300)
+    sem_bar_kcal = float(math.sqrt(sum(x * x for x in bar_ddfs)) * RT_300)
+
+    # Exact pymbar.MBAR initialized from BAR profile (fallback cleanly to exact pairwise BAR if distant-window steric spike prevents MBAR norm!)
     u_kn = u_kln.transpose(1, 0, 2).reshape(n_win, n_win * n_samples)
     N_k = np.full(n_win, n_samples, dtype=np.int64)
-    mbar = pymbar.MBAR(u_kn, N_k)
-    res_mbar = mbar.compute_free_energy_differences()
-    df_mat = res_mbar["Delta_f"]
-    ddf_mat = res_mbar["dDelta_f"]
-    dg_kcal = float(df_mat[0, n_win - 1] * RT_300)
-    sem_kcal = float(ddf_mat[0, n_win - 1] * RT_300)
+    estimator_used = "MBAR"
+    try:
+        mbar = pymbar.MBAR(u_kn, N_k, initial_f_k=f_bar_init)
+        res_mbar = mbar.compute_free_energy_differences()
+        df_mat = res_mbar["Delta_f"]
+        ddf_mat = res_mbar["dDelta_f"]
+        dg_kcal = float(df_mat[0, n_win - 1] * RT_300)
+        sem_kcal = float(ddf_mat[0, n_win - 1] * RT_300)
+        overlap_dict = mbar.compute_overlap()
+        ov_mat = overlap_dict["matrix"]
+        min_adj_ov = float(min(ov_mat[i, i + 1] for i in range(n_win - 1)))
+    except Exception as exc:
+        log(f"  [{label}] MBAR convergence warn ({str(exc)[:140]}); using exact pairwise BAR fallback!")
+        estimator_used = "BAR_fallback"
+        dg_kcal = dg_bar_kcal
+        sem_kcal = sem_bar_kcal
+        min_adj_ov = 0.0
 
-    overlap_dict = mbar.compute_overlap()
-    ov_mat = overlap_dict["matrix"]
-    min_adj_ov = float(min(ov_mat[i, i + 1] for i in range(n_win - 1)))
     elapsed = round(time.time() - t0, 1)
-    log(f"  [{label}] MBAR dG(4B->4D) = {dg_kcal:+.3f} +/- {sem_kcal:.3f} kcal/mol | min_adj_overlap={min_adj_ov:.3f} | {elapsed}s")
+    log(f"  [{label}] {estimator_used} dG(4B->4D) = {dg_kcal:+.3f} +/- {sem_kcal:.3f} kcal/mol | min_adj_overlap={min_adj_ov:.3f} | {elapsed}s")
 
     del context, integrator, system
     return {
         "label": label,
+        "estimator": estimator_used,
         "dg_kcal": round(dg_kcal, 4),
         "sem_kcal": round(sem_kcal, 4),
+        "dg_bar_kcal": round(dg_bar_kcal, 4),
+        "sem_bar_kcal": round(sem_bar_kcal, 4),
         "min_adj_overlap": round(min_adj_ov, 4),
         "n_windows": n_win,
         "eq_ps_per_win": EQ_PS,
@@ -1301,40 +1437,30 @@ def main() -> None:
     tmpl_TYR = extract_amber_sidechain_template("TYR")
     tmpl_PHE = extract_amber_sidechain_template("PHE")
 
-    SHARED_L2Q = {"N", "H", "CA", "HA", "C", "O", "CB"}
+    SHARED_L2Q = {"N", "H", "CA", "HA", "C", "O", "CB", "HB2", "HB3"}
     SHARED_Y2F = {"N", "H", "CA", "HA", "C", "O", "CB", "HB2", "HB3", "CG", "CD1", "HD1", "CD2", "HD2", "CE1", "HE1", "CE2", "HE2", "CZ"}
 
-    # --- STAGE 2A: APO Single-Residue FEP Legs (run ONCE per lid!) ---
-    log("=== STAGE 2A: Protein-Side Alchemical FEP — APO Reference Legs ===")
-    if "cr3_apo_L674Q" not in ckpt["apo"]:
-        ckpt["apo"]["cr3_apo_L674Q"] = run_alchemical_fep_leg(
-            "APO_CR3_L674Q", omm_4myq, 674, "LEU", "GLN", SHARED_L2Q, tmpl_LEU, tmpl_GLN, lig_mol=None
-        )
-        save_ckpt()
-    if "ucr2_apo_Y274F" not in ckpt["apo"]:
-        ckpt["apo"]["ucr2_apo_Y274F"] = run_alchemical_fep_leg(
-            "APO_UCR2_Y274F", omm_3g45, 274, "TYR", "PHE", SHARED_Y2F, tmpl_TYR, tmpl_PHE, lig_mol=None
-        )
-        save_ckpt()
+    # Worker modes for clean multi-GPU parallel execution across 1..N CUDA GPUs!
+    if len(sys.argv) >= 3 and sys.argv[1] == "--worker-apo":
+        which = sys.argv[2]
+        if which == "cr3":
+            res_apo = run_alchemical_fep_leg(
+                "APO_CR3_L674Q", omm_4myq, 674, "LEU", "GLN", SHARED_L2Q, tmpl_LEU, tmpl_GLN, lig_mol=None
+            )
+            (OUT / "partial_apo_cr3.json").write_text(json.dumps(res_apo, indent=2))
+        elif which == "ucr2":
+            res_apo = run_alchemical_fep_leg(
+                "APO_UCR2_Y274F", omm_3g45, 274, "TYR", "PHE", SHARED_Y2F, tmpl_TYR, tmpl_PHE, lig_mol=None
+            )
+            (OUT / "partial_apo_ucr2.json").write_text(json.dumps(res_apo, indent=2))
+        return
 
-    dg_apo_cr3 = ckpt["apo"]["cr3_apo_L674Q"]["dg_kcal"]
-    sem_apo_cr3 = ckpt["apo"]["cr3_apo_L674Q"]["sem_kcal"]
-    dg_apo_ucr2 = ckpt["apo"]["ucr2_apo_Y274F"]["dg_kcal"]
-    sem_apo_ucr2 = ckpt["apo"]["ucr2_apo_Y274F"]["sem_kcal"]
-    log(f"APO baselines ready: CR3 L674Q = {dg_apo_cr3:+.3f} +/- {sem_apo_cr3:.3f} | UCR2 Y274F = {dg_apo_ucr2:+.3f} +/- {sem_apo_ucr2:.3f}")
-
-    # --- STAGE 2B & 3: Per-Compound Docking + Bound Dual-Lid FEP + GFN2-xTB Strain & Metal Pol ---
-    dock_dir = WORK / "dock_poses"
-    dock_dir.mkdir(parents=True, exist_ok=True)
-
-    for idx, cpd in enumerate(panel):
+    def run_single_compound(cpd: dict[str, Any], dg_apo_cr3: float, sem_apo_cr3: float, dg_apo_ucr2: float, sem_apo_ucr2: float) -> dict[str, Any]:
         cid = cpd["chembl_id"]
         cname = cpd["name"]
-        if cid in ckpt["compounds"] and ckpt["compounds"][cid].get("complete"):
-            log(f"[{idx+1}/12] Skipping completed {cid} ({cname})")
-            continue
-
-        log(f"=== [{idx+1}/12] Processing {cid} ({cname}, class={cpd['class']}, exp_log10SR={cpd['log10_sr']:+.2f}) ===")
+        dock_dir = WORK / "dock_poses"
+        dock_dir.mkdir(parents=True, exist_ok=True)
+        log(f"=== Processing {cid} ({cname}, class={cpd['class']}, exp_log10SR={cpd['log10_sr']:+.2f}, GPU={os.environ.get('CUDA_VISIBLE_DEVICES', '0')}) ===")
         lig_in = dock_dir / f"{cid}_3d.sdf"
         prepare_3d_ligand_sdf(cpd["smiles"], cid, lig_in)
 
@@ -1354,7 +1480,7 @@ def main() -> None:
             meta_ucr2 = meta_u4b
 
         log(
-            f"  Docking CNNaff: CR3={meta_cr3.get('CNNaffinity', 0):.2f} | "
+            f"  [{cid}] Docking CNNaff: CR3={meta_cr3.get('CNNaffinity', 0):.2f} | "
             f"UCR2={meta_ucr2.get('CNNaffinity', 0):.2f} ({ucr2_pose_src}) | "
             f"Open={meta_open.get('CNNaffinity', 0):.2f}"
         )
@@ -1363,7 +1489,7 @@ def main() -> None:
         xtb_cr3 = compute_xtb_strain_and_metal_pol(cid, "cr3", mol_cr3, omm_4myq, m_4myq)
         xtb_ucr2 = compute_xtb_strain_and_metal_pol(cid, "ucr2", mol_ucr2, omm_3g45, m_3g45)
         log(
-            f"  GFN2-xTB/ALPB: CR3 strain={xtb_cr3['xtb_strain_kcal']} metal_pol={xtb_cr3['xtb_metal_cluster_int_kcal']} | "
+            f"  [{cid}] GFN2-xTB/ALPB: CR3 strain={xtb_cr3['xtb_strain_kcal']} metal_pol={xtb_cr3['xtb_metal_cluster_int_kcal']} | "
             f"UCR2 strain={xtb_ucr2['xtb_strain_kcal']} metal_pol={xtb_ucr2['xtb_metal_cluster_int_kcal']}"
         )
 
@@ -1380,17 +1506,11 @@ def main() -> None:
         ddg_ucr2_4b_to_4d = fep_ucr2["dg_kcal"] - dg_apo_ucr2
         sem_ucr2 = math.sqrt(fep_ucr2["sem_kcal"]**2 + sem_apo_ucr2**2)
 
-        # Physics-based lid-closure free energy relative to Open state (kcal/mol; negative = favorable lid engagement):
-        # Convert GNINA CNNaffinity delta (pK units -> -1.364 kcal/mol per pK unit) + GFN2-xTB strain difference!
-        # Clamp individual lid-closing delta cleanly to avoid numerical overflow while keeping Boltzmann weights strictly physical.
         d_cnn_cr3 = meta_cr3.get("CNNaffinity", 0.0) - meta_open.get("CNNaffinity", 0.0)
         d_cnn_ucr2 = meta_ucr2.get("CNNaffinity", 0.0) - meta_open.get("CNNaffinity", 0.0)
-        # Include xTB conformational strain penalty relative to minimum-strain pose
         s_cr3 = xtb_cr3["xtb_strain_kcal"] if xtb_cr3["xtb_strain_kcal"] is not None else 0.0
         s_ucr2 = xtb_ucr2["xtb_strain_kcal"] if xtb_ucr2["xtb_strain_kcal"] is not None else 0.0
         s_min = min(s_cr3, s_ucr2)
-        # Note: native lid-closure reorganization cost ~ +1.5 kcal/mol for both lids in apo PDE4;
-        # ligand interaction gain (-1.364 * d_CNN) + extra strain (+0.25 * (s - s_min)) determines state preference!
         g_close_cr3 = 1.5 - 1.364 * d_cnn_cr3 + 0.25 * (s_cr3 - s_min)
         g_close_ucr2 = 1.5 - 1.364 * d_cnn_ucr2 + 0.25 * (s_ucr2 - s_min)
 
@@ -1401,8 +1521,7 @@ def main() -> None:
             f"COUPLED ddG(4B-4D)={boltz['ddg_4b_minus_4d_kcal']:+.2f} kcal/mol "
             f"(exp={cpd['exp_ddg_4b_minus_4d_kcal']:+.2f} kcal/mol)"
         )
-
-        ckpt["compounds"][cid] = {
+        return {
             "chembl_id": cid, "name": cname, "class": cpd["class"],
             "exp_log10_sr": cpd["log10_sr"],
             "exp_ddg_4b_minus_4d_kcal": cpd["exp_ddg_4b_minus_4d_kcal"],
@@ -1422,7 +1541,100 @@ def main() -> None:
             "coupled_boltzmann": boltz,
             "complete": True,
         }
+
+    if len(sys.argv) >= 3 and sys.argv[1] == "--worker-compound":
+        target_cid = sys.argv[2]
+        cpd = next(c for c in panel if c["chembl_id"] == target_cid)
+        dg_apo_cr3 = ckpt["apo"]["cr3_apo_L674Q"]["dg_kcal"]
+        sem_apo_cr3 = ckpt["apo"]["cr3_apo_L674Q"]["sem_kcal"]
+        dg_apo_ucr2 = ckpt["apo"]["ucr2_apo_Y274F"]["dg_kcal"]
+        sem_apo_ucr2 = ckpt["apo"]["ucr2_apo_Y274F"]["sem_kcal"]
+        res_c = run_single_compound(cpd, dg_apo_cr3, sem_apo_cr3, dg_apo_ucr2, sem_apo_ucr2)
+        (OUT / f"partial_cpd_{target_cid}.json").write_text(json.dumps(res_c, indent=2))
+        return
+
+    # Detect available CUDA GPUs for multi-GPU parallelism
+    try:
+        g_out = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, timeout=15).stdout or ""
+        n_gpus = max(1, len([ln for ln in g_out.splitlines() if ln.strip().startswith("GPU ")]))
+    except Exception:
+        n_gpus = 1
+    log(f"Detected {n_gpus} CUDA GPU(s) for SH-1 execution")
+
+    # --- STAGE 2A: APO Single-Residue FEP Legs (run ONCE per lid; parallel on >=2 GPUs!) ---
+    log("=== STAGE 2A: Protein-Side Alchemical FEP — APO Reference Legs ===")
+    need_apo = [w for w, k in (("cr3", "cr3_apo_L674Q"), ("ucr2", "ucr2_apo_Y274F")) if k not in ckpt["apo"]]
+    if len(need_apo) == 2 and n_gpus >= 2:
+        procs = []
+        for g_idx, which in enumerate(need_apo):
+            env_w = os.environ.copy()
+            env_w["CUDA_VISIBLE_DEVICES"] = str(g_idx)
+            p = subprocess.Popen([sys.executable, "-u", __file__, "--worker-apo", which], env=env_w)
+            procs.append((which, p))
+        for which, p in procs:
+            rc = p.wait()
+            if rc != 0:
+                raise RuntimeError(f"APO worker {which} failed with rc={rc}")
+        ckpt["apo"]["cr3_apo_L674Q"] = json.loads((OUT / "partial_apo_cr3.json").read_text())
+        ckpt["apo"]["ucr2_apo_Y274F"] = json.loads((OUT / "partial_apo_ucr2.json").read_text())
         save_ckpt()
+    else:
+        if "cr3_apo_L674Q" not in ckpt["apo"]:
+            ckpt["apo"]["cr3_apo_L674Q"] = run_alchemical_fep_leg(
+                "APO_CR3_L674Q", omm_4myq, 674, "LEU", "GLN", SHARED_L2Q, tmpl_LEU, tmpl_GLN, lig_mol=None
+            )
+            save_ckpt()
+        if "ucr2_apo_Y274F" not in ckpt["apo"]:
+            ckpt["apo"]["ucr2_apo_Y274F"] = run_alchemical_fep_leg(
+                "APO_UCR2_Y274F", omm_3g45, 274, "TYR", "PHE", SHARED_Y2F, tmpl_TYR, tmpl_PHE, lig_mol=None
+            )
+            save_ckpt()
+
+    dg_apo_cr3 = ckpt["apo"]["cr3_apo_L674Q"]["dg_kcal"]
+    sem_apo_cr3 = ckpt["apo"]["cr3_apo_L674Q"]["sem_kcal"]
+    dg_apo_ucr2 = ckpt["apo"]["ucr2_apo_Y274F"]["dg_kcal"]
+    sem_apo_ucr2 = ckpt["apo"]["ucr2_apo_Y274F"]["sem_kcal"]
+    log(f"APO baselines ready: CR3 L674Q = {dg_apo_cr3:+.3f} +/- {sem_apo_cr3:.3f} | UCR2 Y274F = {dg_apo_ucr2:+.3f} +/- {sem_apo_ucr2:.3f}")
+
+    # --- STAGE 2B & 3: Per-Compound Docking + Bound Dual-Lid FEP + GFN2-xTB Strain & Metal Pol ---
+    pending = [c for c in panel if not (c["chembl_id"] in ckpt["compounds"] and ckpt["compounds"][c["chembl_id"]].get("complete"))]
+    log(f"Compounds pending: {len(pending)}/12 (parallel workers = {min(n_gpus, max(1, len(pending)))})")
+
+    if n_gpus >= 2 and len(pending) > 1:
+        free_gpus = list(range(n_gpus))
+        running: dict[int, tuple[str, subprocess.Popen]] = {}
+        queue = list(pending)
+        while queue or running:
+            while queue and free_gpus:
+                g_idx = free_gpus.pop(0)
+                cpd = queue.pop(0)
+                cid = cpd["chembl_id"]
+                env_w = os.environ.copy()
+                env_w["CUDA_VISIBLE_DEVICES"] = str(g_idx)
+                p = subprocess.Popen([sys.executable, "-u", __file__, "--worker-compound", cid], env=env_w)
+                running[g_idx] = (cid, p)
+                log(f"  [DISPATCH] {cid} ({cpd['name']}) -> GPU {g_idx}")
+            time.sleep(2.0)
+            for g_idx in list(running.keys()):
+                cid, p = running[g_idx]
+                rc = p.poll()
+                if rc is not None:
+                    del running[g_idx]
+                    free_gpus.append(g_idx)
+                    if rc != 0:
+                        for _, (_, op) in running.items():
+                            op.terminate()
+                        raise RuntimeError(f"Compound worker {cid} on GPU {g_idx} failed with rc={rc}")
+                    pfile = OUT / f"partial_cpd_{cid}.json"
+                    ckpt["compounds"][cid] = json.loads(pfile.read_text())
+                    save_ckpt()
+                    done_n = sum(1 for c in panel if c["chembl_id"] in ckpt["compounds"] and ckpt["compounds"][c["chembl_id"]].get("complete"))
+                    log(f"  [CHECKPOINT] Saved {cid} ({done_n}/12 complete)")
+    else:
+        for cpd in pending:
+            cid = cpd["chembl_id"]
+            ckpt["compounds"][cid] = run_single_compound(cpd, dg_apo_cr3, sem_apo_cr3, dg_apo_ucr2, sem_apo_ucr2)
+            save_ckpt()
 
     # --- STAGE 4: Aggregate Metrics & Pre-Registered Kill-Criterion Adjudication ---
     log("=== STAGE 4: Kill-Criterion Adjudication & Diagnostic Chart ===")
@@ -1500,9 +1712,18 @@ if __name__ == "__main__":
 
 def main() -> int:
     ensure_dirs()
-    setup_environment()
-    run_sh1_inner_worker()
-    return 0
+    failed_marker = OUT / "FAILED"
+    failed_marker.unlink(missing_ok=True)
+    try:
+        setup_environment()
+        run_sh1_inner_worker()
+        return 0
+    except Exception as exc:
+        import traceback
+        tb = traceback.format_exc()
+        log(f"[FATAL] SH-1 worker crashed: {exc}\n{tb}")
+        failed_marker.write_text(f"{exc}\n{tb}\n", encoding="utf-8")
+        raise
 
 
 if __name__ == "__main__":

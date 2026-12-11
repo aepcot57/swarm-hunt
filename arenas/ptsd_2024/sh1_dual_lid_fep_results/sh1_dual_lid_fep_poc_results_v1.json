@@ -1,0 +1,1295 @@
+{
+  "manifest": {
+    "schema_version": "1.0",
+    "results_id": "sh1_dual_lid_fep_poc_results_v1",
+    "panel_id": "sh1_pde4b_dual_lid_protein_fep_poc_v1",
+    "panel_canonical_jcs_sha256": "76d7ce8a9738174363d18b7dc5dd1775e23f1ee271dc0814df7fedee2dededb3",
+    "completed_at_utc": "2026-12-11T02:55:33Z",
+    "disclaimer": "Strictly an isoform-selectivity biophysical capability benchmark (zero clinical or therapeutic claims). PDE4B genetic direction remains unresolved (highest_pip=0.035, gtex_brain eQTL=False); GRIA1 (PIP=0.33, 2 loci) leads causal PTSD genetics. Nerandomilast (FDA NDA 218764 / EMA EPAR, ~8.9x PDE4B-preferring) mitigates but does not eliminate PDE4D-linked emesis/GI/depression AEs. If you or a veteran you know is in crisis, call 988 and press 1 (Veterans Crisis Line).",
+    "apo_reference_legs": {
+      "cr3_apo_L674Q": {
+        "label": "APO_CR3_L674Q",
+        "dg_kcal": 0.9005,
+        "sem_kcal": 0.4941,
+        "min_adj_overlap": 0.041,
+        "n_windows": 12,
+        "eq_ps_per_win": 30.0,
+        "prod_ps_per_win": 100.0,
+        "elapsed_s": 192.5,
+        "system_meta": {
+          "n_particles": 45136,
+          "n_a_only": 10,
+          "n_b_only": 8,
+          "n_metal_bonds": 6,
+          "n_distant_ca_restraints": 312
+        }
+      },
+      "ucr2_apo_Y274F": {
+        "label": "APO_UCR2_Y274F",
+        "dg_kcal": 8.6763,
+        "sem_kcal": 0.0775,
+        "min_adj_overlap": 0.0924,
+        "n_windows": 12,
+        "eq_ps_per_win": 30.0,
+        "prod_ps_per_win": 100.0,
+        "elapsed_s": 198.6,
+        "system_meta": {
+          "n_particles": 49216,
+          "n_a_only": 2,
+          "n_b_only": 1,
+          "n_metal_bonds": 6,
+          "n_distant_ca_restraints": 328
+        }
+      }
+    },
+    "metrics": {
+      "dual_lid_spearman_rho": 0.5664,
+      "dual_lid_spearman_p": 0.054842,
+      "cr3_only_fep_spearman_rho": 0.5105,
+      "cr3_only_fep_spearman_p": 0.089914,
+      "ucr2_only_fep_spearman_rho": 0.3147,
+      "ucr2_only_fep_spearman_p": 0.319139,
+      "best_static_cr3_spearman_rho": 0.2098,
+      "spearman_rho_gain_over_best_static_cr3": 0.3566,
+      "zatolmilast_coupled_ddg_4b_minus_4d_kcal": 0.0371,
+      "zatolmilast_ucr2_ddg_4b_minus_4d_kcal": 0.1012,
+      "zatolmilast_cr3_ddg_4b_minus_4d_kcal": -2.2941
+    },
+    "kill_criterion_adjudication": {
+      "required_min_spearman_rho": 0.4098,
+      "required_zatolmilast_min_ddg_4b_minus_4d_kcal": 1.2,
+      "passes_spearman_rho_gate": true,
+      "passes_zatolmilast_gate": false,
+      "verdict": "KILL"
+    },
+    "per_compound_results": [
+      {
+        "chembl_id": "CHEMBL5171560",
+        "name": "CHEMBL5171560",
+        "class": "PDE4B_SELECTIVE",
+        "exp_log10_sr": 2.9862,
+        "exp_ddg_4b_minus_4d_kcal": -4.074,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -8.49172,
+            "CNNscore": 0.7840502858,
+            "CNNaffinity": 8.0812616348
+          },
+          "open": {
+            "minimizedAffinity": -8.95149,
+            "CNNscore": 0.9108731747,
+            "CNNaffinity": 7.6960682869
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -2.59841,
+            "CNNscore": 0.4955123365,
+            "CNNaffinity": 7.2703323364
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -4.67139,
+            "CNNscore": 0.5884241462,
+            "CNNaffinity": 7.580432415
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 23.575,
+            "xtb_metal_cluster_int_kcal": -3.387,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 18.269,
+            "xtb_metal_cluster_int_kcal": -3.709,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL5171560_CR3_L674Q",
+          "dg_kcal": 4.5276,
+          "sem_kcal": 0.3496,
+          "min_adj_overlap": 0.1043,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 189.5,
+          "system_meta": {
+            "n_particles": 45187,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 244
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL5171560_UCR2_Y274F",
+          "dg_kcal": 8.3026,
+          "sem_kcal": 0.1061,
+          "min_adj_overlap": 0.1031,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 195.3,
+          "system_meta": {
+            "n_particles": 49267,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 267
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": 3.6271,
+        "sem_cr3_kcal": 0.6053,
+        "ddg_ucr2_4b_to_4d_kcal": -0.3737,
+        "sem_ucr2_kcal": 0.1314,
+        "g_close_cr3_kcal": 2.3011,
+        "g_close_ucr2_kcal": 1.6577,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": -0.0179,
+          "ddg_4b_minus_4d_kcal": 0.0179,
+          "selectivity_score_4b_pref": -0.0179,
+          "p_open_4b": 0.9233,
+          "p_cr3_4b": 0.0195,
+          "p_ucr2_4b": 0.0572,
+          "p_open_4d": 0.896,
+          "p_cr3_4d": 0.0,
+          "p_ucr2_4d": 0.104
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL3114956",
+        "name": "CHEMBL3114956",
+        "class": "PDE4B_SELECTIVE",
+        "exp_log10_sr": 2.6368,
+        "exp_ddg_4b_minus_4d_kcal": -3.597,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -10.77729,
+            "CNNscore": 0.9435368776,
+            "CNNaffinity": 8.6421880722
+          },
+          "open": {
+            "minimizedAffinity": -8.46605,
+            "CNNscore": 0.4085351825,
+            "CNNaffinity": 7.4920926094
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -9.66307,
+            "CNNscore": 0.6480902433,
+            "CNNaffinity": 8.4627571106
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -9.49214,
+            "CNNscore": 0.7795712948,
+            "CNNaffinity": 8.6089296341
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 27.301,
+            "xtb_metal_cluster_int_kcal": -5.382,
+            "lig_formal_charge": -1,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 94.435,
+            "xtb_metal_cluster_int_kcal": -26.662,
+            "lig_formal_charge": -1,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL3114956_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 4.6617,
+          "sem_kcal": 0.2828,
+          "dg_bar_kcal": 5.6024,
+          "sem_bar_kcal": 0.2701,
+          "min_adj_overlap": 0.1784,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 186.1,
+          "system_meta": {
+            "n_particles": 45209,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 242
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL3114956_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 9.0083,
+          "sem_kcal": 0.1355,
+          "dg_bar_kcal": 8.7106,
+          "sem_bar_kcal": 0.1621,
+          "min_adj_overlap": 0.107,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.6,
+          "system_meta": {
+            "n_particles": 49505,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 257
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": 3.7612,
+        "sem_cr3_kcal": 0.5693,
+        "ddg_ucr2_4b_to_4d_kcal": 0.332,
+        "sem_ucr2_kcal": 0.1561,
+        "g_close_cr3_kcal": -0.0687,
+        "g_close_ucr2_kcal": 16.7601,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": 0.4474,
+          "ddg_4b_minus_4d_kcal": -0.4474,
+          "selectivity_score_4b_pref": 0.4474,
+          "p_open_4b": 0.4712,
+          "p_cr3_4b": 0.5288,
+          "p_ucr2_4b": 0.0,
+          "p_open_4d": 0.998,
+          "p_cr3_4d": 0.002,
+          "p_ucr2_4d": 0.0
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL1782306",
+        "name": "A-33 (4MYQ co-crystal ligand 19T)",
+        "class": "PDE4B_SELECTIVE",
+        "exp_log10_sr": 1.7915,
+        "exp_ddg_4b_minus_4d_kcal": -2.444,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -9.73365,
+            "CNNscore": 0.9490265846,
+            "CNNaffinity": 8.1859331131
+          },
+          "open": {
+            "minimizedAffinity": -7.47951,
+            "CNNscore": 0.843309164,
+            "CNNaffinity": 7.3004441261
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -8.98054,
+            "CNNscore": 0.8107048273,
+            "CNNaffinity": 8.0687990189
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -10.33708,
+            "CNNscore": 0.9581273198,
+            "CNNaffinity": 8.3537712097
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 20.974,
+            "xtb_metal_cluster_int_kcal": -7.413,
+            "lig_formal_charge": -1,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 30.607,
+            "xtb_metal_cluster_int_kcal": -11.121,
+            "lig_formal_charge": -1,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL1782306_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 1.8905,
+          "sem_kcal": 0.43,
+          "dg_bar_kcal": 2.0421,
+          "sem_bar_kcal": 0.3994,
+          "min_adj_overlap": 0.062,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 188.4,
+          "system_meta": {
+            "n_particles": 45204,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 247
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL1782306_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 8.5305,
+          "sem_kcal": 0.1038,
+          "dg_bar_kcal": 8.2627,
+          "sem_bar_kcal": 0.1314,
+          "min_adj_overlap": 0.0982,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.8,
+          "system_meta": {
+            "n_particles": 49497,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 261
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": 0.99,
+        "sem_cr3_kcal": 0.655,
+        "ddg_ucr2_4b_to_4d_kcal": -0.1458,
+        "sem_ucr2_kcal": 0.1295,
+        "g_close_cr3_kcal": 0.2922,
+        "g_close_ucr2_kcal": 2.4715,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": 0.2143,
+          "ddg_4b_minus_4d_kcal": -0.2143,
+          "selectivity_score_4b_pref": 0.2143,
+          "p_open_4b": 0.6141,
+          "p_cr3_4b": 0.3762,
+          "p_ucr2_4b": 0.0097,
+          "p_open_4d": 0.8798,
+          "p_cr3_4d": 0.1024,
+          "p_ucr2_4d": 0.0178
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL5314532",
+        "name": "NERANDOMILAST",
+        "class": "PDE4B_PREFERRING_CLINICAL_ANCHOR",
+        "exp_log10_sr": 0.9481,
+        "exp_ddg_4b_minus_4d_kcal": -1.293,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -9.08964,
+            "CNNscore": 0.7656467557,
+            "CNNaffinity": 8.4761943817
+          },
+          "open": {
+            "minimizedAffinity": -7.88531,
+            "CNNscore": 0.8088282347,
+            "CNNaffinity": 8.1083364487
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -8.28878,
+            "CNNscore": 0.6828485131,
+            "CNNaffinity": 8.5299301147
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -7.36476,
+            "CNNscore": 0.3946355283,
+            "CNNaffinity": 8.4048881531
+          },
+          "ucr2_selected_src": "3G45_direct"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 61.742,
+            "xtb_metal_cluster_int_kcal": -15.878,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 48.794,
+            "xtb_metal_cluster_int_kcal": -12.526,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL5314532_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 0.1101,
+          "sem_kcal": 0.407,
+          "dg_bar_kcal": -0.224,
+          "sem_bar_kcal": 0.3984,
+          "min_adj_overlap": 0.0696,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 189.0,
+          "system_meta": {
+            "n_particles": 45218,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 232
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL5314532_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 8.3874,
+          "sem_kcal": 0.1046,
+          "dg_bar_kcal": 8.4723,
+          "sem_bar_kcal": 0.1554,
+          "min_adj_overlap": 0.1025,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.6,
+          "system_meta": {
+            "n_particles": 49511,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 260
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": -0.7904,
+        "sem_cr3_kcal": 0.6401,
+        "ddg_ucr2_4b_to_4d_kcal": -0.2889,
+        "sem_ucr2_kcal": 0.1302,
+        "g_close_cr3_kcal": 4.2352,
+        "g_close_ucr2_kcal": 0.9249,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": -0.0627,
+          "ddg_4b_minus_4d_kcal": 0.0627,
+          "selectivity_score_4b_pref": -0.0627,
+          "p_open_4b": 0.8246,
+          "p_cr3_4b": 0.0007,
+          "p_ucr2_4b": 0.1748,
+          "p_open_4d": 0.7423,
+          "p_cr3_4d": 0.0023,
+          "p_ucr2_4d": 0.2554
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL514800",
+        "name": "APREMILAST",
+        "class": "PAN_PDE4",
+        "exp_log10_sr": 0.354,
+        "exp_ddg_4b_minus_4d_kcal": -0.483,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -9.47279,
+            "CNNscore": 0.9352531433,
+            "CNNaffinity": 7.855451107
+          },
+          "open": {
+            "minimizedAffinity": -8.45397,
+            "CNNscore": 0.8890249133,
+            "CNNaffinity": 7.6944890022
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -8.54543,
+            "CNNscore": 0.7593693733,
+            "CNNaffinity": 7.6953430176
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -8.40049,
+            "CNNscore": 0.7369046211,
+            "CNNaffinity": 7.963116169
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 41.353,
+            "xtb_metal_cluster_int_kcal": -5.323,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 77.551,
+            "xtb_metal_cluster_int_kcal": -10.833,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL514800_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 0.2572,
+          "sem_kcal": 0.3602,
+          "dg_bar_kcal": 0.3553,
+          "sem_bar_kcal": 0.3466,
+          "min_adj_overlap": 0.1044,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 191.4,
+          "system_meta": {
+            "n_particles": 45219,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 232
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL514800_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 10.087,
+          "sem_kcal": 0.167,
+          "dg_bar_kcal": 9.9479,
+          "sem_bar_kcal": 0.1674,
+          "min_adj_overlap": 0.0983,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.2,
+          "system_meta": {
+            "n_particles": 49512,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 258
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": -0.6433,
+        "sem_cr3_kcal": 0.6115,
+        "ddg_ucr2_4b_to_4d_kcal": 1.4107,
+        "sem_ucr2_kcal": 0.1841,
+        "g_close_cr3_kcal": 1.2804,
+        "g_close_ucr2_kcal": 10.1831,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": -0.1102,
+          "ddg_4b_minus_4d_kcal": 0.1102,
+          "selectivity_score_4b_pref": -0.1102,
+          "p_open_4b": 0.8955,
+          "p_cr3_4b": 0.1045,
+          "p_ucr2_4b": 0.0,
+          "p_open_4d": 0.7444,
+          "p_cr3_4d": 0.2556,
+          "p_ucr2_4d": 0.0
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL193240",
+        "name": "ROFLUMILAST",
+        "class": "PAN_PDE4",
+        "exp_log10_sr": 0.0354,
+        "exp_ddg_4b_minus_4d_kcal": -0.048,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -9.13534,
+            "CNNscore": 0.9640544653,
+            "CNNaffinity": 8.6655683517
+          },
+          "open": {
+            "minimizedAffinity": -7.87872,
+            "CNNscore": 0.9306935668,
+            "CNNaffinity": 8.3290472031
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -9.87297,
+            "CNNscore": 0.982450366,
+            "CNNaffinity": 8.6632633209
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -9.73024,
+            "CNNscore": 0.9704409242,
+            "CNNaffinity": 8.822552681
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 62.887,
+            "xtb_metal_cluster_int_kcal": -12.271,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 73.749,
+            "xtb_metal_cluster_int_kcal": -14.453,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL193240_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 2.8356,
+          "sem_kcal": 0.4725,
+          "dg_bar_kcal": 3.274,
+          "sem_bar_kcal": 0.4639,
+          "min_adj_overlap": 0.0372,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 186.8,
+          "system_meta": {
+            "n_particles": 45203,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 240
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL193240_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 8.6871,
+          "sem_kcal": 0.0901,
+          "dg_bar_kcal": 8.9553,
+          "sem_bar_kcal": 0.1082,
+          "min_adj_overlap": 0.0988,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.2,
+          "system_meta": {
+            "n_particles": 49496,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 263
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": 1.9351,
+        "sem_cr3_kcal": 0.6837,
+        "ddg_ucr2_4b_to_4d_kcal": 0.0108,
+        "sem_ucr2_kcal": 0.1188,
+        "g_close_cr3_kcal": 1.041,
+        "g_close_ucr2_kcal": 3.5424,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": 0.0916,
+          "ddg_4b_minus_4d_kcal": -0.0916,
+          "selectivity_score_4b_pref": 0.0916,
+          "p_open_4b": 0.8496,
+          "p_cr3_4b": 0.1482,
+          "p_ucr2_4b": 0.0022,
+          "p_open_4d": 0.9907,
+          "p_cr3_4d": 0.0067,
+          "p_ucr2_4d": 0.0026
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL19449",
+        "name": "IBUDILAST",
+        "class": "PAN_PDE4",
+        "exp_log10_sr": -0.0643,
+        "exp_ddg_4b_minus_4d_kcal": 0.088,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -8.2466,
+            "CNNscore": 0.9744341969,
+            "CNNaffinity": 6.9871430397
+          },
+          "open": {
+            "minimizedAffinity": -7.37773,
+            "CNNscore": 0.9326028228,
+            "CNNaffinity": 6.6944999695
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -8.19534,
+            "CNNscore": 0.97199893,
+            "CNNaffinity": 6.9696354866
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -8.66494,
+            "CNNscore": 0.9738830924,
+            "CNNaffinity": 7.0764393806
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 24.782,
+            "xtb_metal_cluster_int_kcal": -1.311,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 18.371,
+            "xtb_metal_cluster_int_kcal": -1.196,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL19449_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 0.0382,
+          "sem_kcal": 0.3621,
+          "dg_bar_kcal": 0.3581,
+          "sem_bar_kcal": 0.3425,
+          "min_adj_overlap": 0.1253,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 188.7,
+          "system_meta": {
+            "n_particles": 45201,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 253
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL19449_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 9.316,
+          "sem_kcal": 0.1233,
+          "dg_bar_kcal": 9.8219,
+          "sem_bar_kcal": 0.1449,
+          "min_adj_overlap": 0.0996,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.8,
+          "system_meta": {
+            "n_particles": 49494,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 280
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": -0.8623,
+        "sem_cr3_kcal": 0.6126,
+        "ddg_ucr2_4b_to_4d_kcal": 0.6397,
+        "sem_ucr2_kcal": 0.1456,
+        "g_close_cr3_kcal": 2.7036,
+        "g_close_ucr2_kcal": 0.979,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": 0.0477,
+          "ddg_4b_minus_4d_kcal": -0.0477,
+          "selectivity_score_4b_pref": 0.0477,
+          "p_open_4b": 0.8304,
+          "p_cr3_4b": 0.0089,
+          "p_ucr2_4b": 0.1607,
+          "p_open_4d": 0.8995,
+          "p_cr3_4d": 0.041,
+          "p_ucr2_4d": 0.0595
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL63",
+        "name": "ROLIPRAM",
+        "class": "PAN_PDE4",
+        "exp_log10_sr": -0.1145,
+        "exp_ddg_4b_minus_4d_kcal": 0.156,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -9.083,
+            "CNNscore": 0.9572847486,
+            "CNNaffinity": 7.0771541595
+          },
+          "open": {
+            "minimizedAffinity": -8.04413,
+            "CNNscore": 0.949303329,
+            "CNNaffinity": 6.4632778168
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -9.0911,
+            "CNNscore": 0.8656264544,
+            "CNNaffinity": 7.2867984772
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -9.31581,
+            "CNNscore": 0.8996507525,
+            "CNNaffinity": 7.1780076027
+          },
+          "ucr2_selected_src": "3G45_direct"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 36.547,
+            "xtb_metal_cluster_int_kcal": -4.815,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 12.482,
+            "xtb_metal_cluster_int_kcal": -8.686,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL63_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": -2.419,
+          "sem_kcal": 0.4931,
+          "dg_bar_kcal": -2.2559,
+          "sem_bar_kcal": 0.4405,
+          "min_adj_overlap": 0.0451,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 188.9,
+          "system_meta": {
+            "n_particles": 45204,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 252
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL63_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 9.4129,
+          "sem_kcal": 0.15,
+          "dg_bar_kcal": 9.1919,
+          "sem_bar_kcal": 0.1514,
+          "min_adj_overlap": 0.1044,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 191.4,
+          "system_meta": {
+            "n_particles": 49497,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 267
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": -3.3195,
+        "sem_cr3_kcal": 0.6981,
+        "ddg_ucr2_4b_to_4d_kcal": 0.7366,
+        "sem_ucr2_kcal": 0.1688,
+        "g_close_cr3_kcal": 6.6789,
+        "g_close_ucr2_kcal": 0.3767,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": 0.1667,
+          "ddg_4b_minus_4d_kcal": -0.1667,
+          "selectivity_score_4b_pref": 0.1667,
+          "p_open_4b": 0.6529,
+          "p_cr3_4b": 0.0,
+          "p_ucr2_4b": 0.3471,
+          "p_open_4d": 0.8635,
+          "p_cr3_4d": 0.0031,
+          "p_ucr2_4d": 0.1334
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL1221434",
+        "name": "CHEMBL1221434",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "exp_log10_sr": -1.8751,
+        "exp_ddg_4b_minus_4d_kcal": 2.558,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -10.33309,
+            "CNNscore": 0.9165278077,
+            "CNNaffinity": 8.2079763412
+          },
+          "open": {
+            "minimizedAffinity": -10.69832,
+            "CNNscore": 0.7637463808,
+            "CNNaffinity": 7.7223548889
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -11.89499,
+            "CNNscore": 0.9740283489,
+            "CNNaffinity": 8.4754066467
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -13.28655,
+            "CNNscore": 0.9839223027,
+            "CNNaffinity": 8.6104383469
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 57.362,
+            "xtb_metal_cluster_int_kcal": -7.302,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 54.269,
+            "xtb_metal_cluster_int_kcal": -3.282,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL1221434_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 0.0946,
+          "sem_kcal": 0.707,
+          "dg_bar_kcal": 0.6413,
+          "sem_bar_kcal": 0.5669,
+          "min_adj_overlap": 0.0163,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 188.0,
+          "system_meta": {
+            "n_particles": 45224,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 233
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL1221434_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 7.956,
+          "sem_kcal": 0.126,
+          "dg_bar_kcal": 8.9287,
+          "sem_bar_kcal": 0.1546,
+          "min_adj_overlap": 0.1083,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.3,
+          "system_meta": {
+            "n_particles": 49514,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 258
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": -0.8059,
+        "sem_cr3_kcal": 0.8625,
+        "ddg_ucr2_4b_to_4d_kcal": -0.7203,
+        "sem_ucr2_kcal": 0.1479,
+        "g_close_cr3_kcal": 1.6109,
+        "g_close_ucr2_kcal": 0.2887,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": -0.4053,
+          "ddg_4b_minus_4d_kcal": 0.4053,
+          "selectivity_score_4b_pref": -0.4053,
+          "p_open_4b": 0.5941,
+          "p_cr3_4b": 0.0398,
+          "p_ucr2_4b": 0.3661,
+          "p_open_4d": 0.301,
+          "p_cr3_4d": 0.078,
+          "p_ucr2_4d": 0.621
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL4541964",
+        "name": "ZATOLMILAST",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "exp_log10_sr": -2.1718,
+        "exp_ddg_4b_minus_4d_kcal": 2.963,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -11.85264,
+            "CNNscore": 0.9786320925,
+            "CNNaffinity": 7.6778492928
+          },
+          "open": {
+            "minimizedAffinity": -10.39136,
+            "CNNscore": 0.598020196,
+            "CNNaffinity": 6.7807693481
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -11.35701,
+            "CNNscore": 0.9335691929,
+            "CNNaffinity": 7.7804427147
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -12.03296,
+            "CNNscore": 0.9662999511,
+            "CNNaffinity": 8.0220222473
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 26.168,
+            "xtb_metal_cluster_int_kcal": -6.126,
+            "lig_formal_charge": -1,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 21.746,
+            "xtb_metal_cluster_int_kcal": -5.774,
+            "lig_formal_charge": -1,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL4541964_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 3.1946,
+          "sem_kcal": 0.3764,
+          "dg_bar_kcal": 3.7351,
+          "sem_bar_kcal": 0.3394,
+          "min_adj_overlap": 0.105,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 185.6,
+          "system_meta": {
+            "n_particles": 45203,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 246
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL4541964_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 8.5751,
+          "sem_kcal": 0.0649,
+          "dg_bar_kcal": 8.2516,
+          "sem_bar_kcal": 0.1099,
+          "min_adj_overlap": 0.092,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 193.1,
+          "system_meta": {
+            "n_particles": 49496,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 267
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": 2.2941,
+        "sem_cr3_kcal": 0.6211,
+        "ddg_ucr2_4b_to_4d_kcal": -0.1012,
+        "sem_ucr2_kcal": 0.1011,
+        "g_close_cr3_kcal": 1.3819,
+        "g_close_ucr2_kcal": -0.1931,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": -0.0371,
+          "ddg_4b_minus_4d_kcal": 0.0371,
+          "selectivity_score_4b_pref": -0.0371,
+          "p_open_4b": 0.4031,
+          "p_cr3_4b": 0.0397,
+          "p_ucr2_4b": 0.5572,
+          "p_open_4d": 0.3787,
+          "p_cr3_4d": 0.0008,
+          "p_ucr2_4d": 0.6205
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL204449",
+        "name": "CHEMBL204449",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "exp_log10_sr": -2.3406,
+        "exp_ddg_4b_minus_4d_kcal": 3.193,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -9.71575,
+            "CNNscore": 0.9556702971,
+            "CNNaffinity": 7.7711715698
+          },
+          "open": {
+            "minimizedAffinity": -8.45238,
+            "CNNscore": 0.849912107,
+            "CNNaffinity": 7.4146895409
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -9.84922,
+            "CNNscore": 0.9562471509,
+            "CNNaffinity": 7.8292965889
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -10.3632,
+            "CNNscore": 0.9761956334,
+            "CNNaffinity": 8.0608453751
+          },
+          "ucr2_selected_src": "3G4G_superposed_to_3G45"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 15.044,
+            "xtb_metal_cluster_int_kcal": -2.226,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 16.96,
+            "xtb_metal_cluster_int_kcal": -2.386,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL204449_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": -1.3962,
+          "sem_kcal": 0.3812,
+          "dg_bar_kcal": -1.3944,
+          "sem_bar_kcal": 0.3383,
+          "min_adj_overlap": 0.1236,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 188.9,
+          "system_meta": {
+            "n_particles": 45202,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 249
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL204449_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 8.1155,
+          "sem_kcal": 0.1182,
+          "dg_bar_kcal": 8.3334,
+          "sem_bar_kcal": 0.131,
+          "min_adj_overlap": 0.1056,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 193.4,
+          "system_meta": {
+            "n_particles": 49495,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 268
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": -2.2967,
+        "sem_cr3_kcal": 0.6241,
+        "ddg_ucr2_4b_to_4d_kcal": -0.5608,
+        "sem_ucr2_kcal": 0.1413,
+        "g_close_cr3_kcal": 1.0138,
+        "g_close_ucr2_kcal": 1.0976,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": -1.1982,
+          "ddg_4b_minus_4d_kcal": 1.1982,
+          "selectivity_score_4b_pref": -1.1982,
+          "p_open_4b": 0.7456,
+          "p_cr3_4b": 0.1361,
+          "p_ucr2_4b": 0.1183,
+          "p_open_4d": 0.0999,
+          "p_cr3_4d": 0.8595,
+          "p_ucr2_4d": 0.0406
+        },
+        "complete": true
+      },
+      {
+        "chembl_id": "CHEMBL380321",
+        "name": "CHEMBL380321",
+        "class": "PDE4D_SELECTIVE_REVERSE_CONTROL",
+        "exp_log10_sr": -2.6021,
+        "exp_ddg_4b_minus_4d_kcal": 3.55,
+        "docking": {
+          "cr3": {
+            "minimizedAffinity": -11.86092,
+            "CNNscore": 0.7287806273,
+            "CNNaffinity": 8.7822179794
+          },
+          "open": {
+            "minimizedAffinity": -11.93874,
+            "CNNscore": 0.8410520554,
+            "CNNaffinity": 8.8461236954
+          },
+          "ucr2_4b": {
+            "minimizedAffinity": -7.37924,
+            "CNNscore": 0.7035841942,
+            "CNNaffinity": 8.8560190201
+          },
+          "ucr2_4d": {
+            "minimizedAffinity": -5.90717,
+            "CNNscore": 0.4472693801,
+            "CNNaffinity": 8.9169082642
+          },
+          "ucr2_selected_src": "3G45_direct"
+        },
+        "xtb_qm": {
+          "cr3": {
+            "xtb_strain_kcal": 42.939,
+            "xtb_metal_cluster_int_kcal": -6.62,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          },
+          "ucr2": {
+            "xtb_strain_kcal": 32.189,
+            "xtb_metal_cluster_int_kcal": 65.248,
+            "lig_formal_charge": 0,
+            "cluster_n_atoms": 42
+          }
+        },
+        "fep_cr3_L674Q": {
+          "label": "CHEMBL380321_CR3_L674Q",
+          "estimator": "MBAR",
+          "dg_kcal": 1.0882,
+          "sem_kcal": 0.3991,
+          "dg_bar_kcal": 1.2987,
+          "sem_bar_kcal": 0.3737,
+          "min_adj_overlap": 0.073,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 185.1,
+          "system_meta": {
+            "n_particles": 45235,
+            "n_a_only": 10,
+            "n_b_only": 8,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 225
+          }
+        },
+        "fep_ucr2_Y274F": {
+          "label": "CHEMBL380321_UCR2_Y274F",
+          "estimator": "MBAR",
+          "dg_kcal": 8.0503,
+          "sem_kcal": 0.1049,
+          "dg_bar_kcal": 8.0386,
+          "sem_bar_kcal": 0.1242,
+          "min_adj_overlap": 0.1054,
+          "n_windows": 12,
+          "eq_ps_per_win": 30.0,
+          "prod_ps_per_win": 100.0,
+          "elapsed_s": 192.2,
+          "system_meta": {
+            "n_particles": 49528,
+            "n_a_only": 2,
+            "n_b_only": 1,
+            "n_metal_bonds": 6,
+            "n_distant_ca_restraints": 237
+          }
+        },
+        "ddg_cr3_4b_to_4d_kcal": 0.1877,
+        "sem_cr3_kcal": 0.6352,
+        "ddg_ucr2_4b_to_4d_kcal": -0.626,
+        "sem_ucr2_kcal": 0.1304,
+        "g_close_cr3_kcal": 4.2747,
+        "g_close_ucr2_kcal": 1.4865,
+        "coupled_boltzmann": {
+          "ddg_bind_4b_to_4d_kcal": -0.0789,
+          "ddg_4b_minus_4d_kcal": 0.0789,
+          "selectivity_score_4b_pref": -0.0789,
+          "p_open_4b": 0.923,
+          "p_cr3_4b": 0.0007,
+          "p_ucr2_4b": 0.0763,
+          "p_open_4d": 0.8086,
+          "p_cr3_4d": 0.0005,
+          "p_ucr2_4d": 0.1909
+        },
+        "complete": true
+      }
+    ]
+  },
+  "canonical_jcs_sha256": "caba7d87d3a4fcf8e9bbd8b3562351258e6c87120d5236df5223c9a47b4b61e3",
+  "signature": {
+    "algorithm": "Ed25519-RFC8032-JCS",
+    "domain": "swarm-hunt:sh1-dual-lid-fep-poc-results:v1",
+    "key_id": "fac71a31e36d3696",
+    "pubkey_hex": "eff27b4dbc9a39f52d55760b9a8b19b5e61931e28cbe69812c6eeb40372f9648",
+    "signature_hex": "425ad1a11ca2c26b1d7c31cdc49fbba04a00a21c218ef526dd0de69df5634c0776aa4480f97636d35c4e7f3b85aaf78db988a737089e9c313ccf7c4a278d8500",
+    "signed_at_utc": "2026-12-11T02:59:08Z"
+  }
+}
